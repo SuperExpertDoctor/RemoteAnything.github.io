@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>终端与文件传输 · RemoteAnything 使用手册</title>
+<meta name="description" content="用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>终端与文件传输</h1><p>用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。</p></div>
+
+</div>
+<article>
+<h2 id="terminal">在终端切换目录</h2>
+<p>打开 <strong>终端</strong>，左边是远端目录，右边是交互式 Bash。试着在右侧输入以下命令。</p>
+<pre><code class="language-bash">cd ~/projects
+pwd
+</code></pre>
+<p>若目录存在，下一次显示提示符时，左侧应更新到 <code>pwd</code> 输出的位置。嵌套 Shell 或自定义提示符可能中断目录同步。SSH 重连后会新建会话，请先核对当前路径。之前的命令不会自动重放。</p>
+<h2 id="transfer">上传与下载</h2>
+<p>打开 <strong>文件传输助手</strong>，左侧是本机，右侧是当前 SSH 服务器。先在两侧分别定位源文件和接收目录。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>选中</th>
+<th>点击中间的箭头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上传训练脚本</td>
+<td>左侧本地文件</td>
+<td>→ 发往服务器</td>
+</tr>
+<tr>
+<td>下载模型权重</td>
+<td>右侧远端文件</td>
+<td>← 保存到本机</td>
+</tr>
+</tbody>
+</table></div>
+<p>确认方向及目标目录，点 <strong>开始传输</strong>。下方进度区显示文件数、传输量、速率和预计剩余时间。</p>
+<figure><a class="zoom" href="assets/zh-files.webp"><img src="assets/zh-files.webp" width="1280" height="860" loading="lazy" alt="本地与远端目录之间的箭头用于指定传输方向"></a><figcaption>本地与远端目录之间的箭头用于指定传输方向</figcaption></figure>
+<h2 id="conflict">处理同名文件</h2>
+<ul>
+<li><strong>覆盖</strong> 用新文件替换目标文件。源文件保持原样。</li>
+<li><strong>保留两者</strong> 让新文件以另一个名称写入。需要比较模型版本时建议选它。</li>
+<li><strong>跳过</strong> 保留目标，继续下一项。<strong>取消</strong> 停止本次传输，已完成的文件保留。</li>
+</ul>
+<p>文件先写入临时位置，传完后再提交。若远端不支持 SFTP 原子替换，可选保留两者，或传到新目录。</p>
+<h2 id="pause">暂停与中断</h2>
+<p>点击 <strong>暂停传输</strong> 后可在同一连接中继续。最小化到托盘时传输继续。断开 SSH 或退出软件后，需要重新发起未完成的传输。</p>
+<p>只传普通文件和目录，跳过符号链接和设备。单个目录最多列出 2 万项，单次传输最多 5 万项。大型数据集请按子目录分批传输。</p>
+</article>
+<footer>
+<a href="processes.html"><small>← 上一篇</small>进程监视与任务管理</a>
+<a class="next" href="settings.html"><small>下一篇 →</small>设置、托盘与日志</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#terminal">在终端切换目录</a><a href="#transfer">上传与下载</a><a href="#conflict">处理同名文件</a><a href="#pause">暂停与中断</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

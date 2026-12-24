@@ -1,0 +1,44 @@
+## SSH 连不上 {#ssh}
+
+先确认地址、用户名和 SSH 端口。若看到认证失败，核对登录方式和密钥文件位置。加密私钥需要的是私钥口令。若提示主机指纹变更，请让管理员核实服务器身份后再继续。
+
+成功登录后才会触发[断线重连](ssh.html#retry)。多个服务器共用同一个本地端口时，SSH 可以在线，但某个 TensorBoard 转发会失败。
+
+## 看不到 GPU 或曲线 {#metrics}
+
+在同一账号的远端终端中运行以下命令，检查基础采集条件。
+
+```bash
+python3 --version
+nvidia-smi
+```
+
+- 登录环境无法运行 `nvidia-smi` 时，向管理员确认驱动和 GPU 可见性。
+- 进程图为空时，先[添加监视规则](processes.html#watch)，确认有匹配项并等待两次采样。
+- 网速表示服务器收发速率。检查 SSH 连接质量时看探测耗时。
+
+## TensorBoard 没有曲线 {#events}
+
+**浏览器打不开** 时，确认 SSH 在线、任务运行中，从任务卡重新打开网址。自动重连可能更改本地端口。端口冲突请先[检测占用者](processes.html#ports)。
+
+**网页能打开但没有实验** 时，在服务器核对环境与日志路径。把下面的示例改成你的实际值。
+
+```bash
+conda activate agentopsd
+python -m tensorboard.main --version
+find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
+```
+
+如果没有列出文件，检查训练程序的日志写入位置、目录权限和事件写入进度。如果已有文件，确认任务指向包含它们的目录，训练程序确实写入了需要的指标。应用会话日志的容量上限不影响训练事件。
+
+## 文件传输失败 {#transfer}
+
+SSH 能登录时仍需服务器启用 SFTP。检查目标目录写权限和剩余空间。只有覆盖失败时，尝试[保留两者](files.html#conflict)。断线后先检查已完成的文件，再重新发起剩余部分。
+
+## 窗口关闭后找不到软件 {#window}
+
+再次启动 RemoteAnything 会唤回同一用户的运行实例。也可以展开系统托盘，单击图标。要恢复每次关闭时的询问，参见[托盘和退出](settings.html#tray)。
+
+## 报告问题 {#report}
+
+请在 [GitHub Issues](https://github.com/SuperExpertDoctor/RemoteAnything/issues) 提供客户端系统、软件版本、安装包类型、最短复现步骤、预期结果和实际结果。可附[会话日志](settings.html#logs)中的相关几行。先遮盖用户名、地址和私有路径，切勿附上密码、私钥、口令或整个存档。

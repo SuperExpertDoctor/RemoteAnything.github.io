@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ t('zh-CN','en') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} · RemoteAnything {{ t('使用手册','Docs') }}</title>
+<meta name="description" content="{{ page.lead }}">
+<link rel="icon" href="{{ assets }}logo.png">
+<link rel="stylesheet" href="{{ assets }}style.css">
+<script defer src="search.js"></script>
+<script defer src="{{ assets }}app.js"></script>
+</head>
+<body>
+{% macro icon(path) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"></path></svg>
+{%- endmacro %}
+{% set icons = [
+'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14',
+'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+'M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1',
+'M2 12h5l3-8 4 16 3-8h5',
+'M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6',
+'M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10',
+'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
+'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
+'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01'
+] %}
+{% set close = icon('M6 6l12 12M6 18 18 6') %}
+<a href="#main" class="skip">{{ t('跳到正文','Skip to content') }}</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="{{ t('目录','Menu') }}">{{ icon('M3 6h18M3 12h18M3 18h18') }}</button>
+<a class="brand" href="index.html"><img src="{{ assets }}logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">{{ t('使用手册','Docs') }}</span>
+<button id="search" aria-label="{{ t('搜索文档','Search docs') }}">{{ icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6') }}<span>{{ t('搜索文档','Search docs') }}</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="{{ t('en','zh-CN') }}" href="{{ t('en/','../') }}{{ page.url }}">{{ icon('M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6') }}{{ t('English','中文') }}</a>
+<a class="github" href="{{ repo }}">GitHub {{ icon('M6 18 18 6M6 6h12v12') }}</a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="{{ t('章节','Chapters') }}">
+{% for item in pages %}
+{% if loop.index0 in groups %}<h3>{{ groups[loop.index0] }}</h3>{% endif %}
+<a href="{{ item.url }}"{% if i == loop.index0 %} aria-current="page"{% endif %}>{{ icon(icons[loop.index0]) }}{{ item.title }}</a>
+{% endfor %}
+<a class="release" href="{{ repo }}/releases/tag/{{ version }}">{{ icon('M3 3h10l8 8-10 10-8-8zM8 8h.01') }}{{ version }} · {{ t('发行说明','Release notes') }}</a>
+</nav>
+<main id="main">
+<div class="intro{% if i==0 %} hero{% endif %}">
+<div><div class="eyebrow">RemoteAnything <span>{{ version }}</span></div>
+<h1>{{ page.title }}</h1><p>{{ page.lead }}</p></div>
+{% if i==0 %}<img src="{{ assets }}devices.webp" alt="" width="820" height="524">{% endif %}
+</div>
+<article>
+{{ body|safe }}
+</article>
+<footer>
+{% if i %}<a href="{{ pages[i-1].url }}"><small>← {{ t('上一篇','Previous') }}</small>{{ pages[i-1].title }}</a>{% endif %}
+{% if i+1 < pages|length %}<a class="next" href="{{ pages[i+1].url }}"><small>{{ t('下一篇','Next') }} →</small>{{ pages[i+1].title }}</a>{% endif %}
+</footer>
+</main>
+<aside>
+<h3>{{ t('本页目录','On this page') }}</h3>
+{% for id, title in toc %}<a href="#{{ id }}">{{ title }}</a>{% endfor %}
+<a class="feedback" href="{{ repo }}/issues">{{ t('反馈问题','Report an issue') }} ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="{{ t('搜索文档','Search docs') }}">
+<div class="query"><input autofocus type="search" aria-label="{{ t('关键词','Keywords') }}" placeholder="{{ t('搜索章节、操作或错误信息…','Find topics, actions or errors…') }}"><button aria-label="{{ t('关闭','Close') }}">{{ close }}</button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="{{ t('截图预览','Screenshot preview') }}"><button aria-label="{{ t('关闭','Close') }}">{{ close }}</button><img alt=""></dialog>
+</body>
+</html>

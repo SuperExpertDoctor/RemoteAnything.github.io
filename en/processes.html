@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Processes &amp; tasks · RemoteAnything Docs</title>
+<meta name="description" content="Track training jobs in the process monitor and inspect ports in task management.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>Processes &amp; tasks</h1><p>Track training jobs in the process monitor and inspect ports in task management.</p></div>
+
+</div>
+<article>
+<h2 id="gpu">Read the GPU process table</h2>
+<p>Open <strong>Process monitor</strong>. Each PID appears once per server, even when a process uses several GPUs.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>PID</th>
+<th>Name</th>
+<th>GPUs</th>
+<th>VRAM</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4491</td>
+<td>python</td>
+<td>1/2</td>
+<td>444 MiB/462 MiB</td>
+<td>3872 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under <strong>Task manager → Process control</strong>.</p>
+<h2 id="watch">Watch a training job</h2>
+<ol>
+<li>Double-click a row to watch its PID. You can also add a rule by process name, script name fragment, PID or working directory. Directory matching includes subdirectories and uses the current working directory of the process.</li>
+<li>Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point.</li>
+<li>The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-process.webp"><img src="../assets/en-process.webp" width="1280" height="1160" loading="lazy" alt="Multiple watch rules and the selected process history"></a><figcaption>Multiple watch rules and the selected process history</figcaption></figure>
+<p>Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. An alert requires two complete samples confirming exit. Low activity, changing directory or a lost connection alone cannot trigger an exit alert. Exits during a disconnect may go undetected.</p>
+<p>Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running.</p>
+<h2 id="ports">Inspect or free a port</h2>
+<p>Open <strong>Task manager → Ports</strong>. Enter remote and local TCP ports in the table. Only port numbers are editable. Click <strong>Check ports</strong> at the bottom right to populate PID, name and working directory. Permissions can limit visibility. Double-click a valid directory to open it in file transfer.</p>
+<figure><a class="zoom" href="../assets/en-ports.webp"><img src="../assets/en-ports.webp" width="1280" height="860" loading="lazy" alt="Port checks show remote and local listeners separately"></a><figcaption>Port checks show remote and local listeners separately</figcaption></figure>
+<blockquote>
+<p><strong>Freeing a port can terminate a process.</strong> Check the machine, PID and directory first. For a TensorBoard conflict, try <a href="tensorboard.html#ports">changing the mapping</a>. Stop a managed instance from its own task card.</p>
+</blockquote>
+<h2 id="end">Manage remote processes</h2>
+<p>Refresh the process list under <strong>Task manager → Process control</strong>. Filter your remote account’s processes by PID, name or directory. Select a row to add a watch. If you need to stop a job, save a checkpoint, request termination and review the confirmation. Force termination only if normal shutdown fails and you can accept data loss.</p>
+</article>
+<footer>
+<a href="tensorboard.html"><small>← Previous</small>TensorBoard</a>
+<a class="next" href="files.html"><small>Next →</small>Terminal &amp; files</a>
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#gpu">Read the GPU process table</a><a href="#watch">Watch a training job</a><a href="#ports">Inspect or free a port</a><a href="#end">Manage remote processes</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

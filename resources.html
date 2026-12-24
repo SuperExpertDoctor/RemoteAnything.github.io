@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资源监视与 GPU 雷达 · RemoteAnything 使用手册</title>
+<meta name="description" content="阅读利用率、网速和磁盘数据，设置跨服务器的 GPU 空闲提醒。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>资源监视与 GPU 雷达</h1><p>阅读利用率、网速和磁盘数据，设置跨服务器的 GPU 空闲提醒。</p></div>
+
+</div>
+<article>
+<h2 id="charts">读懂资源曲线</h2>
+<p>进入服务器标签的 <strong>资源监视</strong>。右上角选择最近 1、5、15 分钟或 1 小时。鼠标停在曲线上可以查看实测数据。曲线用 PCHIP 保形插值连接样本，采样点之间的高度是估计值。</p>
+<figure><a class="zoom" href="assets/zh-resource.webp"><img src="assets/zh-resource.webp" width="1280" height="860" loading="lazy" alt="资源监视面板中的网络流量、分盘存储与 CPU 数据"></a><figcaption>资源监视面板中的网络流量、分盘存储与 CPU 数据</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>如何理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU 利用率与系统内存</td>
+<td>整台机器的负载。查看单个程序请到 <a href="processes.html">进程监视</a></td>
+</tr>
+<tr>
+<td>GPU 利用率与显存</td>
+<td>按 GPU 分开显示。占用很多显存时，计算利用率仍可能很低</td>
+</tr>
+<tr>
+<td>接收与发送</td>
+<td>全部非回环网卡的合计速率，包含其他程序和虚拟网卡的流量</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>每条代表一个文件系统，分别标出已用、可用和预留空间</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一轮采样还没有流量差值，等待下一轮再看。网络计数器重置或采集缺失时，空白不表示速率为零。普通用户安排检查点或数据集时，请参考 <strong>可用</strong> 容量。</p>
+<h2 id="radar">查找空闲 GPU</h2>
+<ol>
+<li>从 <strong>全部监视</strong> 打开 <strong>GPU 资源雷达</strong>，汇总在线服务器。只想看一台时，从它自己的标签进入。</li>
+<li>输入型号关键词，例如 <code>4090</code>，将可用显存下限设为 <code>16 GiB</code>，状态选择 <strong>空闲</strong>。</li>
+<li>检查筛选结果中的服务器、卡号和可用显存。双击一行进入对应服务器。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-radar.webp"><img src="assets/zh-radar.webp" width="1280" height="860" loading="lazy" alt="GPU 资源雷达按型号、显存、利用率和状态筛选设备"></a><figcaption>GPU 资源雷达按型号、显存、利用率和状态筛选设备</figcaption></figure>
+<h2 id="alerts">设置空闲提醒</h2>
+<p>默认条件为利用率不高于 <strong>5%</strong> 且已用显存不超过 <strong>1 GiB</strong>。可修改两个上限并开启 <strong>GPU 空闲通知</strong>。通知覆盖所有在线服务器，同时应用型号和最低可用显存筛选。</p>
+<p>连续两次满足条件才提醒。一直空闲不会重复提醒，利用率或显存未知时不会触发。保持客户端运行，例如最小化到系统托盘。通知不锁定 GPU，开始训练前请再次查看占用情况。</p>
+</article>
+<footer>
+<a href="ssh.html"><small>← 上一篇</small>SSH 与服务器管理</a>
+<a class="next" href="tensorboard.html"><small>下一篇 →</small>TensorBoard</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#charts">读懂资源曲线</a><a href="#radar">查找空闲 GPU</a><a href="#alerts">设置空闲提醒</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

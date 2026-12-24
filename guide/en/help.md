@@ -1,0 +1,44 @@
+## SSH fails to connect {#ssh}
+
+Check the address, user and SSH port first. For authentication failures, check the sign-in method and key path. Encrypted keys require the key passphrase. If a host fingerprint changes, ask the administrator to confirm the host identity before proceeding.
+
+[Automatic reconnect](ssh.html#retry) applies after a successful login. A local port conflict can break one TensorBoard tunnel while SSH remains online.
+
+## Missing GPU data or charts {#metrics}
+
+Run these commands on the remote server with the same account.
+
+```bash
+python3 --version
+nvidia-smi
+```
+
+- If `nvidia-smi` fails, ask the administrator to check driver availability and GPU visibility.
+- For empty process charts, [add a watch](processes.html#watch), check for matches and wait for two samples.
+- Network throughput measures server traffic. Check probe latency for SSH responsiveness.
+
+## TensorBoard shows no curves {#events}
+
+**If the page does not open**, check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, [inspect the listener](processes.html#ports).
+
+**If the page opens without runs**, verify the environment and log directory on the server. Replace the sample values below.
+
+```bash
+conda activate agentopsd
+python -m tensorboard.main --version
+find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
+```
+
+If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events.
+
+## File transfer fails {#transfer}
+
+An SSH login can succeed even if SFTP is disabled. Check destination permissions and free space. If only overwrites fail, try [keeping both files](files.html#conflict). After a disconnect, check completed files before resubmitting the rest.
+
+## The window disappeared {#window}
+
+Launch RemoteAnything again to restore the existing instance for your account, or click its icon in the tray. See [tray and exit](settings.html#tray) to restore the closing prompt.
+
+## Report a problem {#report}
+
+Include the desktop OS, app version, package type, steps, expected result and actual result in [GitHub Issues](https://github.com/SuperExpertDoctor/RemoteAnything/issues). Include only relevant lines of the [session log](settings.html#logs). Redact names, addresses and private paths. Never include passwords, keys, passphrases or the profile directory.

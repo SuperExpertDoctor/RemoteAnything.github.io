@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSH 与服务器管理 · RemoteAnything 使用手册</title>
+<meta name="description" content="配置三种登录方式，保存连接，批量打开服务器工作区。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>SSH 与服务器管理</h1><p>配置三种登录方式，保存连接，批量打开服务器工作区。</p></div>
+
+</div>
+<article>
+<h2 id="auth">选择登录方式</h2>
+<p>连接页分别填写 <strong>地址、用户名、SSH 端口</strong>。不要把 <code>train@host:22</code> 整串放进地址框。服务器名称留空时，按 <code>IP-User-Port</code> 生成，例如 <code>192.0.2.10-train-22</code>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>登录方式</th>
+<th>需要填写</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密码登录</td>
+<td>SSH 登录密码</td>
+<td>使用远端系统账户的密码</td>
+</tr>
+<tr>
+<td>密钥登录（文件路径）</td>
+<td>本机私钥文件</td>
+<td>选择私钥而非 <code>.pub</code> 公钥。加密文件另填私钥口令</td>
+</tr>
+<tr>
+<td>密钥登录（粘贴密钥）</td>
+<td>完整私钥内容</td>
+<td>包含 BEGIN 和 END 行。加密私钥另填口令</td>
+</tr>
+</tbody>
+</table></div>
+<p>支持 OpenSSH 和 PEM 格式的 RSA、Ed25519、ECDSA 私钥。<strong>私钥口令</strong> 用来解锁私钥，未加密时留空。首次连接会显示服务器主机指纹，确认与管理员提供的一致后再继续。</p>
+<h2 id="profiles">存档和自动填入</h2>
+<p>首次连接时选择是否存档。选择「否」仅用于本次会话。保存连接配置且密码库开启时，成功登录后才会记住凭据。</p>
+<ul>
+<li>在名称、地址、用户名、端口或密钥路径输入框输入到第 <strong>4</strong> 个字符后，选择匹配的存档。也可以点击左侧离线服务器的地址。</li>
+<li>登录参数与可用的密码、私钥或口令会自动填入。敏感内容以掩码显示，不会出现在候选列表里。文件登录仍需原私钥文件。</li>
+<li>修改地址、用户名、SSH 端口或认证方式会清空先前填入的敏感信息。点击服务器名称可重命名，清空名称恢复默认值。</li>
+</ul>
+<p><a href="settings.html#vault">管理密码库和删除存档</a></p>
+<h2 id="multiple">批量连接和切换</h2>
+<p>点击顶部 <strong>服务器管理</strong>。勾选树中的主机或用户可选中下属端口，选择末端端口则只影响那个连接。核对下方明细后点击 <strong>连接所选</strong>，按提示逐台认证。</p>
+<figure><a class="zoom" href="assets/zh-saved.webp"><img src="assets/zh-saved.webp" width="1280" height="860" loading="lazy" alt="服务器管理中的主机、用户、端口树和同步选择的连接明细"></a><figcaption>服务器管理中的主机、用户、端口树和同步选择的连接明细</figcaption></figure>
+<p>同一主机、用户名和端口的已有会话会直接复用。不同账号或不同端口可以独立打开。域名与 IP 即使指向同一台机器，也可能被视作不同地址。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>点哪里</th>
+<th>会发生什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我的服务器里的开关</td>
+<td>离线时发起连接，在线时断开，重连时可取消。停留在原页面</td>
+</tr>
+<tr>
+<td>在线服务器的地址行</td>
+<td>进入已有工作区</td>
+</tr>
+<tr>
+<td>标签上的 ×</td>
+<td>收起该工作区，连接和任务保留</td>
+</tr>
+<tr>
+<td>全部监视</td>
+<td>汇总多台服务器的数据</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="retry">断线和重连</h2>
+<p>连接或重连期间，窗口和托盘图标右下角会出现红点。SSH 意外中断后，客户端依次等待 3、6、12、24、48 秒重试。连续 5 次失败后停止并提示。主动断开、认证失败或主机指纹不符时请手动处理。</p>
+<p>恢复后会重新采样并尝试恢复 TensorBoard 任务，自动端口可能变化。终端会重建会话，之前输入的命令不会重放。未完成的文件传输需要重新发起。</p>
+</article>
+<footer>
+<a href="install.html"><small>← 上一篇</small>下载与安装</a>
+<a class="next" href="resources.html"><small>下一篇 →</small>资源监视与 GPU 雷达</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#auth">选择登录方式</a><a href="#profiles">存档和自动填入</a><a href="#multiple">批量连接和切换</a><a href="#retry">断线和重连</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

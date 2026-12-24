@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常见问题 · RemoteAnything 使用手册</title>
+<meta name="description" content="从连接、采样和事件文件入手，定位工作区中常见的问题。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>常见问题</h1><p>从连接、采样和事件文件入手，定位工作区中常见的问题。</p></div>
+
+</div>
+<article>
+<h2 id="ssh">SSH 连不上</h2>
+<p>先确认地址、用户名和 SSH 端口。若看到认证失败，核对登录方式和密钥文件位置。加密私钥需要的是私钥口令。若提示主机指纹变更，请让管理员核实服务器身份后再继续。</p>
+<p>成功登录后才会触发<a href="ssh.html#retry">断线重连</a>。多个服务器共用同一个本地端口时，SSH 可以在线，但某个 TensorBoard 转发会失败。</p>
+<h2 id="metrics">看不到 GPU 或曲线</h2>
+<p>在同一账号的远端终端中运行以下命令，检查基础采集条件。</p>
+<pre><code class="language-bash">python3 --version
+nvidia-smi
+</code></pre>
+<ul>
+<li>登录环境无法运行 <code>nvidia-smi</code> 时，向管理员确认驱动和 GPU 可见性。</li>
+<li>进程图为空时，先<a href="processes.html#watch">添加监视规则</a>，确认有匹配项并等待两次采样。</li>
+<li>网速表示服务器收发速率。检查 SSH 连接质量时看探测耗时。</li>
+</ul>
+<h2 id="events">TensorBoard 没有曲线</h2>
+<p><strong>浏览器打不开</strong> 时，确认 SSH 在线、任务运行中，从任务卡重新打开网址。自动重连可能更改本地端口。端口冲突请先<a href="processes.html#ports">检测占用者</a>。</p>
+<p><strong>网页能打开但没有实验</strong> 时，在服务器核对环境与日志路径。把下面的示例改成你的实际值。</p>
+<pre><code class="language-bash">conda activate agentopsd
+python -m tensorboard.main --version
+find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
+</code></pre>
+<p>如果没有列出文件，检查训练程序的日志写入位置、目录权限和事件写入进度。如果已有文件，确认任务指向包含它们的目录，训练程序确实写入了需要的指标。应用会话日志的容量上限不影响训练事件。</p>
+<h2 id="transfer">文件传输失败</h2>
+<p>SSH 能登录时仍需服务器启用 SFTP。检查目标目录写权限和剩余空间。只有覆盖失败时，尝试<a href="files.html#conflict">保留两者</a>。断线后先检查已完成的文件，再重新发起剩余部分。</p>
+<h2 id="window">窗口关闭后找不到软件</h2>
+<p>再次启动 RemoteAnything 会唤回同一用户的运行实例。也可以展开系统托盘，单击图标。要恢复每次关闭时的询问，参见<a href="settings.html#tray">托盘和退出</a>。</p>
+<h2 id="report">报告问题</h2>
+<p>请在 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">GitHub Issues</a> 提供客户端系统、软件版本、安装包类型、最短复现步骤、预期结果和实际结果。可附<a href="settings.html#logs">会话日志</a>中的相关几行。先遮盖用户名、地址和私有路径，切勿附上密码、私钥、口令或整个存档。</p>
+</article>
+<footer>
+<a href="settings.html"><small>← 上一篇</small>设置、托盘与日志</a>
+
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#ssh">SSH 连不上</a><a href="#metrics">看不到 GPU 或曲线</a><a href="#events">TensorBoard 没有曲线</a><a href="#transfer">文件传输失败</a><a href="#window">窗口关闭后找不到软件</a><a href="#report">报告问题</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

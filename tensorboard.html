@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TensorBoard · RemoteAnything 使用手册</title>
+<meta name="description" content="在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>TensorBoard</h1><p>在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。</p></div>
+
+</div>
+<article>
+<h2 id="mode">选择启动方式</h2>
+<p>连接 SSH 成功后，进入对应服务器的 <strong>TensorBoard</strong> 面板。每个任务有独立的日志目录和端口映射，可以同时查看多台服务器上的实验。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>当前情况</th>
+<th>启动方式</th>
+<th>停止任务时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有日志目录，需要启动服务</td>
+<td>启动并转发 TensorBoard</td>
+<td>结束该任务启动的实例和转发</td>
+</tr>
+<tr>
+<td>TensorBoard 已在远端运行</td>
+<td>仅转发现有 TensorBoard</td>
+<td>关闭转发，原服务继续运行</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="launch">启动新实例</h2>
+<p>点击 <strong>添加日志目录</strong>。下面的示例会启动环境 <code>agentopsd</code> 中的 TensorBoard，读取 GeoOPSD 项目的训练日志。</p>
+<figure><a class="zoom" href="assets/zh-editor.webp"><img src="assets/zh-editor.webp" width="512" height="549" loading="lazy" alt="添加日志目录时，两个端口可以分别开启自动选择"></a><figcaption>添加日志目录时，两个端口可以分别开启自动选择</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务名称</td>
+<td>留空时取日志目录的父目录名称，本例为 <code>GeoOPSD</code></td>
+</tr>
+<tr>
+<td>Conda 路径</td>
+<td>留空自动查找，或指定远端 <code>~/miniconda3/bin/conda</code></td>
+</tr>
+<tr>
+<td>Conda 环境</td>
+<td><code>agentopsd</code> 或环境的绝对路径</td>
+</tr>
+<tr>
+<td>远端日志目录</td>
+<td><code>/home/train/projects/GeoOPSD/tf-logs</code>，应包含事件文件或各次运行的子目录</td>
+</tr>
+<tr>
+<td>远端服务端口</td>
+<td>服务器上 TensorBoard 监听的端口</td>
+</tr>
+<tr>
+<td>本地访问端口</td>
+<td>本机浏览器连接的端口</td>
+</tr>
+</tbody>
+</table></div>
+<p>选中 <strong>保存后启动此任务</strong> 并保存。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片上的 <strong>TensorBoard 路径</strong> 指所选的 Conda 环境，<strong>日志目录</strong> 才是训练程序写入的位置。</p>
+<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1280" height="860" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
+<h2 id="forward">转发现有实例</h2>
+<p>选择 <strong>仅转发现有 TensorBoard</strong>，如果已知服务端口，直接填入远端端口。本地端口可以自动选择。远端自动模式会尝试识别当前用户的现有实例，发现多个时需要选择，未找到时尝试 <code>6006</code>。</p>
+<p>映射 <code>6006（远端）→ 16006（本地）</code> 表示浏览器在本机打开 <code>http://127.0.0.1:16006/</code>，流量通过 SSH 到达远端回环地址的 <code>6006</code>。实际网址以任务卡为准。</p>
+<h2 id="ports">修改端口</h2>
+<p>在任务的 <strong>… → 编辑任务</strong> 中，远端与本地的 <strong>自动选择</strong> 可以独立勾选。取消勾选即可填写 1 到 65535 的端口。自动模式优先尝试上次可用的端口，手动指定的端口冲突时需要自行更换。</p>
+<ul>
+<li>同时连接两台服务器时，两台远端可以都用 <code>6006</code>，本机应使用两个不同端口，例如 <code>16006</code> 和 <code>16007</code>。</li>
+<li>运行中可选 <strong>… → 修改端口</strong>。只改本地端口会先测试新隧道。修改托管服务的远端端口需要确认重启。</li>
+<li>先用 <strong>端口检测</strong> 查看占用者。优先选择其他空闲端口，确需释放时参考<a href="processes.html#ports">端口与进程管理</a>。</li>
+</ul>
+<h2 id="guide">查看连接教程</h2>
+<p>点击 <strong>连接教程</strong> 查看当前主机、端口、浏览器地址和手动启动及转发命令。客户端已经建立隧道时，直接使用浏览器即可。想改用命令行时，先停止软件里的同端口任务，避免重复监听。</p>
+</article>
+<footer>
+<a href="resources.html"><small>← 上一篇</small>资源监视与 GPU 雷达</a>
+<a class="next" href="processes.html"><small>下一篇 →</small>进程监视与任务管理</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#mode">选择启动方式</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

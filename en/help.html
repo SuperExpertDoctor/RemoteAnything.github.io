@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting · RemoteAnything Docs</title>
+<meta name="description" content="Check the connection, resource samples and event files to narrow down problems.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>Troubleshooting</h1><p>Check the connection, resource samples and event files to narrow down problems.</p></div>
+
+</div>
+<article>
+<h2 id="ssh">SSH fails to connect</h2>
+<p>Check the address, user and SSH port first. For authentication failures, check the sign-in method and key path. Encrypted keys require the key passphrase. If a host fingerprint changes, ask the administrator to confirm the host identity before proceeding.</p>
+<p><a href="ssh.html#retry">Automatic reconnect</a> applies after a successful login. A local port conflict can break one TensorBoard tunnel while SSH remains online.</p>
+<h2 id="metrics">Missing GPU data or charts</h2>
+<p>Run these commands on the remote server with the same account.</p>
+<pre><code class="language-bash">python3 --version
+nvidia-smi
+</code></pre>
+<ul>
+<li>If <code>nvidia-smi</code> fails, ask the administrator to check driver availability and GPU visibility.</li>
+<li>For empty process charts, <a href="processes.html#watch">add a watch</a>, check for matches and wait for two samples.</li>
+<li>Network throughput measures server traffic. Check probe latency for SSH responsiveness.</li>
+</ul>
+<h2 id="events">TensorBoard shows no curves</h2>
+<p><strong>If the page does not open</strong>, check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, <a href="processes.html#ports">inspect the listener</a>.</p>
+<p><strong>If the page opens without runs</strong>, verify the environment and log directory on the server. Replace the sample values below.</p>
+<pre><code class="language-bash">conda activate agentopsd
+python -m tensorboard.main --version
+find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
+</code></pre>
+<p>If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events.</p>
+<h2 id="transfer">File transfer fails</h2>
+<p>An SSH login can succeed even if SFTP is disabled. Check destination permissions and free space. If only overwrites fail, try <a href="files.html#conflict">keeping both files</a>. After a disconnect, check completed files before resubmitting the rest.</p>
+<h2 id="window">The window disappeared</h2>
+<p>Launch RemoteAnything again to restore the existing instance for your account, or click its icon in the tray. See <a href="settings.html#tray">tray and exit</a> to restore the closing prompt.</p>
+<h2 id="report">Report a problem</h2>
+<p>Include the desktop OS, app version, package type, steps, expected result and actual result in <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">GitHub Issues</a>. Include only relevant lines of the <a href="settings.html#logs">session log</a>. Redact names, addresses and private paths. Never include passwords, keys, passphrases or the profile directory.</p>
+</article>
+<footer>
+<a href="settings.html"><small>← Previous</small>Settings, tray &amp; logs</a>
+
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#ssh">SSH fails to connect</a><a href="#metrics">Missing GPU data or charts</a><a href="#events">TensorBoard shows no curves</a><a href="#transfer">File transfer fails</a><a href="#window">The window disappeared</a><a href="#report">Report a problem</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

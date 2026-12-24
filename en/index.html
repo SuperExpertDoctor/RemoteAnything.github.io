@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick start · RemoteAnything Docs</title>
+<meta name="description" content="Connect to Linux servers over SSH and open your first TensorBoard experiment.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro hero">
+<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<h1>Quick start</h1><p>Connect to Linux servers over SSH and open your first TensorBoard experiment.</p></div>
+<img src="../assets/devices.webp" alt="" width="820" height="524">
+</div>
+<article>
+<h2 id="download">Choose a download</h2>
+<p>For a first run, extract the portable archive into a writable folder and keep <code>_runtime</code> beside the executable. Double-click <code>RemoteAnything.exe</code> on Windows or run <code>./RemoteAnything</code> from the extracted directory on Linux.</p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.2.1/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.2.1/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p>Prefer a Windows installer, DEB or AppImage? See <a href="install.html">installation options</a>.</p>
+<h2 id="connect">Connect your first server</h2>
+<p>Have your Linux server's SSH details ready. Replace the example account and address with your own.</p>
+<ol>
+<li>In <strong>Connect to server</strong>, enter <code>192.0.2.10</code> for the address, <code>train</code> for the username and <code>22</code> for the SSH port. The name is optional.</li>
+<li>Select a password, private key file or pasted key. Click <strong>Connect to server</strong> and choose whether to save the profile. Verify the host fingerprint with the administrator on first use.</li>
+<li>When the status turns <strong>Online</strong>, click the address or the server tab. In <strong>Resources</strong>, wait for the first CPU and memory samples.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-login.webp"><img src="../assets/en-login.webp" width="1280" height="860" loading="lazy" alt="Saved servers on the left and SSH fields on the right. All examples use demonstration data."></a><figcaption>Saved servers on the left and SSH fields on the right. All examples use demonstration data.</figcaption></figure>
+<blockquote>
+<p><strong>The switch controls the connection.</strong> Clicking a green switch disconnects the server. To enter the workspace, click its address instead.</p>
+</blockquote>
+<h2 id="experiment">Open training charts</h2>
+<p>Assume the remote Conda environment <code>agentopsd</code> has TensorBoard installed and the event files are in <code>/home/train/projects/GeoOPSD/tf-logs</code>.</p>
+<ol>
+<li>Open <strong>TensorBoard → Add log directory</strong> and choose <strong>Start and forward TensorBoard</strong>.</li>
+<li>Enter the environment and remote log path. Leave both ports on <strong>Automatic</strong> and select <strong>Start after saving</strong>.</li>
+<li>When the card shows <strong>Running</strong>, click <strong>Open in browser</strong>. The card displays the actual port mapping and the experiment name <code>GeoOPSD</code>.</li>
+</ol>
+<p>If the service is already running, <a href="tensorboard.html#forward">forward the existing instance</a>. If charts are empty, <a href="help.html#events">check the event files</a>.</p>
+<h2 id="finish">Finish a session</h2>
+<p>Click <strong>×</strong> on the main window and choose <strong>Minimize to system tray</strong> to keep monitoring. To stop the app, choose <strong>Quit</strong> from the tray menu. Closing a server tab only hides that workspace.</p>
+</article>
+<footer>
+
+<a class="next" href="install.html"><small>Next →</small>Installation</a>
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#experiment">Open training charts</a><a href="#finish">Finish a session</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>
