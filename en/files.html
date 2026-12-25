@@ -47,17 +47,20 @@
 
 <a href="files.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
 <h3>Reference</h3>
 <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
 <h1>Terminal &amp; files</h1><p>Navigate remote folders with Bash and move scripts and model weights over SFTP.</p></div>
 
 </div>
@@ -103,15 +106,26 @@ pwd
 <h2 id="pause">Pause or interrupt</h2>
 <p>Pause and resume within the same connection. Transfers continue while the window is in the tray. Submit unfinished transfers again after disconnecting or quitting.</p>
 <p>Only regular files and directories are transferred. Symbolic links and devices are skipped. A folder listing is limited to 20,000 entries and a transfer to 50,000 items. Split large datasets into batches by subfolder.</p>
+<h2 id="open">Open a remote file</h2>
+<p>Double-click a regular file in either remote list or right-click <strong>Open with…</strong>. SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text.</p>
+<p>After saving, return to the client and let the file settle. Choose <strong>Sync to server</strong> or <strong>Not now</strong>. The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under <strong>Preferences → Files &amp; cache</strong>.</p>
+<h2 id="ide">Open a remote folder</h2>
+<figure><a class="zoom" href="../assets/en-terminal.webp"><img src="../assets/en-terminal.webp" width="1280" height="860" loading="lazy" alt="Editor selector below the remote tree, with Bash on the right"></a><figcaption>Editor selector below the remote tree, with Bash on the right</figcaption></figure>
+<p>In <strong>Terminal</strong>, browse to your folder on the left. Choose VS Code or PyCharm below the listing and select <strong>Open remote folder</strong>. The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use <code>Ctrl+Shift+C</code> and <code>Ctrl+Shift+V</code> for the clipboard. <code>Ctrl+C</code> interrupts the command.</p>
+<ul>
+<li><strong>VS Code</strong> requires a valid installation on PATH, OpenSSH and Remote - SSH. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to <code>~/.ssh/config</code>. Check your IDE’s SSH config and the actual connection target.</li>
+<li><strong>PyCharm</strong> needs a valid launcher on PATH and a registered JetBrains Gateway. Initial setup may require deployment and licensing. Specify a remote PyCharm installation directory under <strong>Preferences → Remote development</strong> if needed.</li>
+<li>IDEs establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the IDE. Check disabled entries under <strong>Remote development</strong> and detect again. After changing PATH, you may need to quit and restart the app.</li>
+</ul>
 </article>
 <footer>
 <a href="processes.html"><small>← Previous</small>Processes &amp; tasks</a>
-<a class="next" href="settings.html"><small>Next →</small>Settings, tray &amp; logs</a>
+<a class="next" href="prompts.html"><small>Next →</small>Prompt Template</a>
 </footer>
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#terminal">Change directories in the terminal</a><a href="#transfer">Upload and download</a><a href="#conflict">Resolve name conflicts</a><a href="#pause">Pause or interrupt</a>
+<a href="#terminal">Change directories in the terminal</a><a href="#transfer">Upload and download</a><a href="#conflict">Resolve name conflicts</a><a href="#pause">Pause or interrupt</a><a href="#open">Open a remote file</a><a href="#ide">Open a remote folder</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

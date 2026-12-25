@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Template · RemoteAnything Docs</title>
+<meta name="description" content="Prepare SSH and TensorBoard prompts locally and choose which details to share.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+
+<a href="prompts.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<h1>Prompt Template</h1><p>Prepare SSH and TensorBoard prompts locally and choose which details to share.</p></div>
+
+</div>
+<article>
+<h2 id="ssh">SSH access</h2>
+<p>Open <strong>Prompt Template</strong> on a server tab or pick a server under <strong>Monitor all</strong>. Choose <strong>SSH access</strong>. The preview includes the host, account, SSH port and authentication method.</p>
+<p>The prompt asks an AI tool on your machine to verify the fingerprint, connect and report the current user, host and working directory. <strong>Copy prompt</strong> only writes to your clipboard. RemoteAnything does not contact an AI service or run the prompt. Use a trusted tool with access to your local terminal.</p>
+<h2 id="tensorboard">Local TensorBoard</h2>
+<ol>
+<li>Choose <strong>Local TensorBoard</strong> and select a saved experiment or <strong>Custom experiment</strong>.</li>
+<li>Enter the Conda environment and remote log directory for a new experiment. Leave the Conda binary blank for discovery. Select automatic or fixed ports independently.</li>
+<li>Review the preview. A running task includes its actual mapping and instructions to verify and reuse it. Forward-only tasks preserve the existing remote service.</li>
+<li>Copy the prompt into a local AI tool. It asks the tool to check the HTTP response, return a clickable local link and mapping, and explain how to stop the session.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-prompt.webp"><img src="../assets/en-prompt.webp" width="1260" height="830" loading="lazy" alt="TensorBoard prompt with an example server and hidden credentials"></a><figcaption>TensorBoard prompt with an example server and hidden credentials</figcaption></figure>
+<h2 id="secrets">Control credential disclosure</h2>
+<p>Secrets default to <code>&lt;redacted&gt;</code>. Prefer a local SSH agent, key path or interactive authentication. If you need the full credentials, verify the recipient before confirming <strong>Include credentials</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sign-in method</th>
+<th>Information included after confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password</td>
+<td>Login password</td>
+</tr>
+<tr>
+<td>Pasted key</td>
+<td>Private key text and passphrase</td>
+</tr>
+<tr>
+<td>Key file</td>
+<td>Path and passphrase. Confirm <strong>Include private key text</strong> separately to read the file</td>
+</tr>
+</tbody>
+</table></div>
+<p>The app can use an active connection or an available saved credential when the vault is enabled. Copying, leaving the page or waiting 60 seconds masks the preview again. <strong>This cannot revoke copied or pasted data</strong>. Clipboard history, sync services, AI logs and chats may retain copies. Never post full prompts in issue reports.</p>
+</article>
+<footer>
+<a href="files.html"><small>← Previous</small>Terminal &amp; files</a>
+<a class="next" href="settings.html"><small>Next →</small>Settings, tray &amp; logs</a>
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#ssh">SSH access</a><a href="#tensorboard">Local TensorBoard</a><a href="#secrets">Control credential disclosure</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

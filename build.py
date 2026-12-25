@@ -12,11 +12,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.2.1"
+VERSION = "v1.3.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
-    7: ("参考", "Reference"),
+    8: ("参考", "Reference"),
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
@@ -40,6 +40,9 @@ PAGES = [
     ("files", "终端与文件传输", "Terminal & files",
      "用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。",
      "Navigate remote folders with Bash and move scripts and model weights over SFTP."),
+    ("prompts", "Prompt Template", "Prompt Template",
+     "在本机准备 SSH 和 TensorBoard 提示词，选择要分享的连接信息。",
+     "Prepare SSH and TensorBoard prompts locally and choose which details to share."),
     ("settings", "设置、托盘与日志", "Settings, tray & logs",
      "调整界面和关闭行为，管理登录凭据、本地存档与日志容量。",
      "Configure the desktop, credentials, data storage and session log limits."),

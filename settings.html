@@ -47,17 +47,20 @@
 
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
 <h3>参考</h3>
 <a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
 <h1>设置、托盘与日志</h1><p>调整界面和关闭行为，管理登录凭据、本地存档与日志容量。</p></div>
 
 </div>
@@ -124,18 +127,55 @@
 <figure><a class="zoom" href="assets/zh-close.webp"><img src="assets/zh-close.webp" width="425" height="199" loading="lazy" alt="关闭主窗口时可以记住本次选择"></a><figcaption>关闭主窗口时可以记住本次选择</figcaption></figure>
 <ul>
 <li><strong>最小化到系统托盘</strong> 保持 SSH、监视、转发和传输运行。单击图标恢复，右键可查看在线数量、打开设置或退出。找不到图标时，先看 Windows 通知区域的折叠菜单。托盘不可用时会回到任务栏。</li>
-<li><strong>直接退出</strong> 结束客户端及连接。按 Esc 取消关闭。勾选 <strong>记住我的选择</strong> 后，可在 <strong>设置 → 偏好设置 → 关闭主窗口时</strong> 改回每次询问。</li>
+<li><strong>直接退出</strong> 结束客户端及连接。按 Esc 取消关闭。勾选 <strong>记住我的选择</strong> 后，可在 <strong>设置 → 偏好设置 → 常规设置 → 关闭主窗口时</strong> 改回每次询问。</li>
 <li>打包版可开启 <strong>开机自动启动并最小化到系统托盘</strong>。移动便携版前请先关闭，在新位置重新启用。再次启动同一客户端会唤回原窗口。</li>
 </ul>
+<h2 id="notifications">中断与通知</h2>
+<p><strong>设置 → 偏好设置 → SSH 连接管理</strong> 中，按服务器独立计算意外断线时长。默认满 30 秒提醒一次，可设 1 至 3600 秒。恢复通知单独控制。默认重试 5 次，可设 1 至 100 次，等待间隔最长 48 秒。重试耗尽后单独报告最终失败。主动断开不提醒。</p>
+<figure><a class="zoom" href="assets/zh-alert-settings.webp"><img src="assets/zh-alert-settings.webp" width="750" height="510" loading="lazy" alt="SSH 中断告警与重连次数"></a><figcaption>SSH 中断告警与重连次数</figcaption></figure>
+<p>窗口打开时，SSH 中断与恢复、进程退出和 GPU 空闲等提醒进入左下角 <strong>设置</strong> 旁的铃铛。铃铛上的红点表示有未读通知。应用图标上的红点表示至少有一台服务器在线。</p>
+<figure><a class="zoom" href="assets/zh-notice.webp"><img src="assets/zh-notice.webp" width="446" height="496" loading="lazy" alt="通知中心中的未读数量、全部标记已读与小扫帚"></a><figcaption>通知中心中的未读数量、全部标记已读与小扫帚</figcaption></figure>
+<ul>
+<li>打开列表时保留未读状态。点开某条消息，展开详情并自动标记该条已读。相关服务器仍在时，可以选择 <strong>查看服务器</strong>。</li>
+<li><strong>全部标记已读</strong> 保留消息。小扫帚直接清空全部已读和未读消息，不会清空会话日志。通知中心只保留本次运行的最近 100 条消息。</li>
+<li>最小化到系统托盘后，提醒改由系统发送。点击系统通知可返回通知中心。若系统限制了通知，恢复主窗口后仍能查看消息。软件不再设置弹窗驻留时间。覆盖文件、显示凭据等操作仍需你确认。</li>
+</ul>
+<h2 id="cleanup">清空日志与格式化存档</h2>
+<p>打开 <strong>设置 → 偏好设置</strong>，在以下两页中选择需要清理的内容。确认框默认选中 <strong>取消</strong>。<strong>确认清理后不可复原</strong>，请先备份需要保留的内容。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>清理范围</th>
+<th>保留内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日志管理 → 清空日志缓存</td>
+<td>本地应用日志、所有服务器的会话日志及待写入记录</td>
+<td>容量设置、存档、远端训练事件文件。新日志继续记录</td>
+</tr>
+<tr>
+<td>存档管理 → 格式化存档信息</td>
+<td>全部 SSH 存档、关联的登录凭据、任务配置及监控快照</td>
+<td>已连接的会话转为临时连接。主机指纹、原始密钥文件、偏好设置、日志和远端文件保留</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="assets/zh-archives.webp"><img src="assets/zh-archives.webp" width="750" height="510" loading="lazy" alt="格式化存档前可查看清理范围"></a><figcaption>格式化存档前可查看清理范围</figcaption></figure>
+<p>如有凭据无法移除，相关存档会保留。检查目录权限并解锁系统密钥环后重试。只想清理某台服务器的日志时，请使用 <strong>设置 → 日志管理</strong>，选择目标后点击 <strong>清空日志</strong>。</p>
+<h2 id="cache">预览缓存</h2>
+<p>文件缓存默认上限 512 MiB，超过 50 MiB 的单个文件先询问，保留时间默认 24 小时。活动预览和本地修改受保护。使用 <strong>清理缓存</strong> 前请先关闭编辑器并备份改动。若用户在外部编辑器中扩大了文件，缓存可能超过预设值，清理空间后才能继续下载。</p>
 </article>
 <footer>
-<a href="files.html"><small>← 上一篇</small>终端与文件传输</a>
+<a href="prompts.html"><small>← 上一篇</small>Prompt Template</a>
 <a class="next" href="help.html"><small>下一篇 →</small>常见问题</a>
 </footer>
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#language">语言和布局</a><a href="#vault">密码库和存档</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a>
+<a href="#language">语言和布局</a><a href="#vault">密码库和存档</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">中断与通知</a><a href="#cleanup">清空日志与格式化存档</a><a href="#cache">预览缓存</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

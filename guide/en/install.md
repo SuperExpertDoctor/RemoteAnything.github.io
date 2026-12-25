@@ -55,3 +55,7 @@ sha256sum RemoteAnything-amd64.deb
 ```
 
 Quit from the tray before upgrading. For portable builds, preserve `archive` and `logs` and extract the matching runtime and executable together. Check [data locations](settings.html#storage) before changing package type. Moving to a different computer may require entering your credentials again.
+
+## Windows maintenance {#maintenance}
+
+Finish transfers and quit from the tray. Reopening the installer checks your account’s installation record. Update an older build or repair the same build. Downgrades are blocked. You can also start the uninstaller. Updates preserve data and uninstall keeps it by default. Back up local edits before explicitly removing the preview cache. Portable builds remain separate.

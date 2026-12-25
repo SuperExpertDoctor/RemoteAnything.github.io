@@ -47,17 +47,20 @@
 
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
 <h3>Reference</h3>
 <a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
 <h1>Settings, tray &amp; logs</h1><p>Configure the desktop, credentials, data storage and session log limits.</p></div>
 
 </div>
@@ -127,15 +130,52 @@
 <li><strong>Quit</strong> closes the client and its connections. Press Esc to cancel. Reset a remembered choice in the window closing options under <strong>Settings → Preferences</strong>.</li>
 <li>Packaged builds can start in the tray at sign-in. Disable this before moving a portable build and enable it again at the new location. Launching another copy restores the existing window.</li>
 </ul>
+<h2 id="notifications">Interruptions and notifications</h2>
+<p>Under <strong>Settings → Preferences → SSH connections</strong>, interruptions are timed separately per server. Each unexpected interruption produces one alert after 30 seconds by default (1–3600 seconds). Recovery notices are independent. The default is five retries (1–100), with delays capped at 48 seconds. Exhaustion produces a final failure notice. Manual disconnects are silent.</p>
+<figure><a class="zoom" href="../assets/en-alert-settings.webp"><img src="../assets/en-alert-settings.webp" width="750" height="510" loading="lazy" alt="SSH interruption threshold and retry limit"></a><figcaption>SSH interruption threshold and retry limit</figcaption></figure>
+<p>While the window is open, the bell beside <strong>Settings</strong> collects SSH interruptions, recoveries, process exits and idle GPU alerts. A red dot on the bell means unread notifications. The dot on the application icon means at least one server is online.</p>
+<figure><a class="zoom" href="../assets/en-notice.webp"><img src="../assets/en-notice.webp" width="446" height="496" loading="lazy" alt="The notification list with a read action and a broom icon"></a><figcaption>The notification list with a read action and a broom icon</figcaption></figure>
+<ul>
+<li>Opening the list preserves unread messages. Select a message to read it and mark only that entry as read. Choose <strong>View server</strong> if the server is still available.</li>
+<li><strong>Mark all as read</strong> keeps the messages. The broom immediately clears read and unread messages from the list. Session logs are separate. The list retains the latest 100 messages until you quit.</li>
+<li>When minimized to the tray, alerts use system notifications. Click a notification to reopen the list. If the system blocks delivery, restore the window to check your inbox. The client has no notification timer. Overwriting files and revealing credentials still require confirmation.</li>
+</ul>
+<h2 id="cleanup">Clear logs and reset saved data</h2>
+<p>Open <strong>Settings → Preferences</strong> and choose one of the actions below. The confirmation defaults to <strong>Cancel</strong>. <strong>Clearing data cannot be undone.</strong> Back up anything you need to keep.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Cleared</th>
+<th>Kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logs → Clear log cache</td>
+<td>Local application and server logs, including pending entries</td>
+<td>Log limits, profiles and remote training events. New entries continue to be logged</td>
+</tr>
+<tr>
+<td>Archives → Reset saved data</td>
+<td>All saved SSH profiles, associated credentials, task settings and monitoring snapshots</td>
+<td>Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../assets/en-archives.webp"><img src="../assets/en-archives.webp" width="750" height="510" loading="lazy" alt="Review the scope before resetting saved profiles"></a><figcaption>Review the scope before resetting saved profiles</figcaption></figure>
+<p>If credentials cannot be removed, their profiles are retained. Check folder permissions and unlock your system keyring before retrying. For a single log, choose the server under <strong>Settings → Logs</strong> and click <strong>Clear logs</strong>.</p>
+<h2 id="cache">Preview cache</h2>
+<p>Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-hour retention period. Active previews and unsynced edits are protected. Close your editor and back up edits before clearing the cache. External edits can grow files beyond the configured limit. Free space before downloading more files.</p>
 </article>
 <footer>
-<a href="files.html"><small>← Previous</small>Terminal &amp; files</a>
+<a href="prompts.html"><small>← Previous</small>Prompt Template</a>
 <a class="next" href="help.html"><small>Next →</small>Troubleshooting</a>
 </footer>
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#language">Language and layout</a><a href="#vault">Vault and profiles</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a>
+<a href="#language">Language and layout</a><a href="#vault">Vault and profiles</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a><a href="#notifications">Interruptions and notifications</a><a href="#cleanup">Clear logs and reset saved data</a><a href="#cache">Preview cache</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

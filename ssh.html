@@ -47,17 +47,20 @@
 
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
 <h3>参考</h3>
 <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.2.1 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.2.1</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
 <h1>SSH 与服务器管理</h1><p>配置三种登录方式，保存连接，批量打开服务器工作区。</p></div>
 
 </div>
@@ -130,7 +133,7 @@
 </tbody>
 </table></div>
 <h2 id="retry">断线和重连</h2>
-<p>连接或重连期间，窗口和托盘图标右下角会出现红点。SSH 意外中断后，客户端依次等待 3、6、12、24、48 秒重试。连续 5 次失败后停止并提示。主动断开、认证失败或主机指纹不符时请手动处理。</p>
+<p>至少一台服务器成功连接时，应用和托盘图标亮红点，Windows 任务栏也会请求显示角标。仅有连接中或重连中的服务器时红点熄灭。意外中断后，默认依次等待 3、6、12、24、48 秒重试。默认连续 5 次失败后停止并提示。可在<a href="settings.html#notifications">提醒设置</a>调整次数和超时时长。主动断开、认证失败或主机指纹不符时请手动处理。</p>
 <p>恢复后会重新采样并尝试恢复 TensorBoard 任务，自动端口可能变化。终端会重建会话，之前输入的命令不会重放。未完成的文件传输需要重新发起。</p>
 </article>
 <footer>

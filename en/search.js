@@ -48,6 +48,12 @@ window.sections = [
     "Download SHA256SUMS.txt from the same release. Compare the hash for the exact filename. Examples for Windows PowerShell and Linux follow. Get-FileHash .\\RemoteAnything-Setup-x64.exe -Algorithm SHA256 sha256sum RemoteAnything-amd64.deb Quit from the tray before upgrading. For portable builds, preserve archive and logs and extract the matching runtime and executable together. Check data locations before changing package type. Moving to a different computer may require entering your credentials again."
   ],
   [
+    "install.html#maintenance",
+    "Installation",
+    "Windows maintenance",
+    "Finish transfers and quit from the tray. Reopening the installer checks your account’s installation record. Update an older build or repair the same build. Downgrades are blocked. You can also start the uninstaller. Updates preserve data and uninstall keeps it by default. Back up local edits before explicitly removing the preview cache. Portable builds remain separate."
+  ],
+  [
     "ssh.html#auth",
     "SSH & servers",
     "Choose a sign-in method",
@@ -69,7 +75,7 @@ window.sections = [
     "ssh.html#retry",
     "SSH & servers",
     "Reconnecting",
-    "A red dot appears on the app and tray icons while connecting or reconnecting. After an unexpected interruption, retries occur after delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Manual disconnects, authentication failures and host key mismatches require manual action. The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually."
+    "A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Adjust alert and retry settings as needed. Manual disconnects, authentication failures and host key mismatches require manual action. The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually."
   ],
   [
     "resources.html#charts",
@@ -168,6 +174,36 @@ window.sections = [
     "Pause and resume within the same connection. Transfers continue while the window is in the tray. Submit unfinished transfers again after disconnecting or quitting. Only regular files and directories are transferred. Symbolic links and devices are skipped. A folder listing is limited to 20,000 entries and a transfer to 50,000 items. Split large datasets into batches by subfolder."
   ],
   [
+    "files.html#open",
+    "Terminal & files",
+    "Open a remote file",
+    "Double-click a regular file in either remote list or right-click Open with… . SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text. After saving, return to the client and let the file settle. Choose Sync to server or Not now . The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under Preferences → Files & cache ."
+  ],
+  [
+    "files.html#ide",
+    "Terminal & files",
+    "Open a remote folder",
+    "Editor selector below the remote tree, with Bash on the right In Terminal , browse to your folder on the left. Choose VS Code or PyCharm below the listing and select Open remote folder . The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use Ctrl+Shift+C and Ctrl+Shift+V for the clipboard. Ctrl+C interrupts the command. VS Code requires a valid installation on PATH, OpenSSH and Remote - SSH. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to ~/.ssh/config . Check your IDE’s SSH config and the actual connection target. PyCharm needs a valid launcher on PATH and a registered JetBrains Gateway. Initial setup may require deployment and licensing. Specify a remote PyCharm installation directory under Preferences → Remote development if needed. IDEs establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the IDE. Check disabled entries under Remote development and detect again. After changing PATH, you may need to quit and restart the app."
+  ],
+  [
+    "prompts.html#ssh",
+    "Prompt Template",
+    "SSH access",
+    "Open Prompt Template on a server tab or pick a server under Monitor all . Choose SSH access . The preview includes the host, account, SSH port and authentication method. The prompt asks an AI tool on your machine to verify the fingerprint, connect and report the current user, host and working directory. Copy prompt only writes to your clipboard. RemoteAnything does not contact an AI service or run the prompt. Use a trusted tool with access to your local terminal."
+  ],
+  [
+    "prompts.html#tensorboard",
+    "Prompt Template",
+    "Local TensorBoard",
+    "Choose Local TensorBoard and select a saved experiment or Custom experiment . Enter the Conda environment and remote log directory for a new experiment. Leave the Conda binary blank for discovery. Select automatic or fixed ports independently. Review the preview. A running task includes its actual mapping and instructions to verify and reuse it. Forward-only tasks preserve the existing remote service. Copy the prompt into a local AI tool. It asks the tool to check the HTTP response, return a clickable local link and mapping, and explain how to stop the session. TensorBoard prompt with an example server and hidden credentials"
+  ],
+  [
+    "prompts.html#secrets",
+    "Prompt Template",
+    "Control credential disclosure",
+    "Secrets default to <redacted> . Prefer a local SSH agent, key path or interactive authentication. If you need the full credentials, verify the recipient before confirming Include credentials . Sign-in method Information included after confirmation Password Login password Pasted key Private key text and passphrase Key file Path and passphrase. Confirm Include private key text separately to read the file The app can use an active connection or an available saved credential when the vault is enabled. Copying, leaving the page or waiting 60 seconds masks the preview again. This cannot revoke copied or pasted data . Clipboard history, sync services, AI logs and chats may retain copies. Never post full prompts in issue reports."
+  ],
+  [
     "settings.html#language",
     "Settings, tray & logs",
     "Language and layout",
@@ -196,6 +232,24 @@ window.sections = [
     "Settings, tray & logs",
     "Tray and exit",
     "Remember a preferred action when closing the main window Minimize to system tray keeps SSH, monitoring, forwarding and transfers active. Click the icon to restore the window. Right-click for the online count, settings and exit. Check hidden Windows notification icons first. With no tray, the client falls back to the taskbar. Quit closes the client and its connections. Press Esc to cancel. Reset a remembered choice in the window closing options under Settings → Preferences . Packaged builds can start in the tray at sign-in. Disable this before moving a portable build and enable it again at the new location. Launching another copy restores the existing window."
+  ],
+  [
+    "settings.html#notifications",
+    "Settings, tray & logs",
+    "Interruptions and notifications",
+    "Under Settings → Preferences → SSH connections , interruptions are timed separately per server. Each unexpected interruption produces one alert after 30 seconds by default (1–3600 seconds). Recovery notices are independent. The default is five retries (1–100), with delays capped at 48 seconds. Exhaustion produces a final failure notice. Manual disconnects are silent. SSH interruption threshold and retry limit While the window is open, the bell beside Settings collects SSH interruptions, recoveries, process exits and idle GPU alerts. A red dot on the bell means unread notifications. The dot on the application icon means at least one server is online. The notification list with a read action and a broom icon Opening the list preserves unread messages. Select a message to read it and mark only that entry as read. Choose View server if the server is still available. Mark all as read keeps the messages. The broom immediately clears read and unread messages from the list. Session logs are separate. The list retains the latest 100 messages until you quit. When minimized to the tray, alerts use system notifications. Click a notification to reopen the list. If the system blocks delivery, restore the window to check your inbox. The client has no notification timer. Overwriting files and revealing credentials still require confirmation."
+  ],
+  [
+    "settings.html#cleanup",
+    "Settings, tray & logs",
+    "Clear logs and reset saved data",
+    "Open Settings → Preferences and choose one of the actions below. The confirmation defaults to Cancel . Clearing data cannot be undone. Back up anything you need to keep. Location Cleared Kept Logs → Clear log cache Local application and server logs, including pending entries Log limits, profiles and remote training events. New entries continue to be logged Archives → Reset saved data All saved SSH profiles, associated credentials, task settings and monitoring snapshots Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain Review the scope before resetting saved profiles If credentials cannot be removed, their profiles are retained. Check folder permissions and unlock your system keyring before retrying. For a single log, choose the server under Settings → Logs and click Clear logs ."
+  ],
+  [
+    "settings.html#cache",
+    "Settings, tray & logs",
+    "Preview cache",
+    "Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-hour retention period. Active previews and unsynced edits are protected. Close your editor and back up edits before clearing the cache. External edits can grow files beyond the configured limit. Free space before downloading more files."
   ],
   [
     "help.html#ssh",

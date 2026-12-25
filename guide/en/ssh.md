@@ -37,6 +37,6 @@ The same host, user and port reuse an active connection. Different users or port
 
 ## Reconnecting {#retry}
 
-A red dot appears on the app and tray icons while connecting or reconnecting. After an unexpected interruption, retries occur after delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Manual disconnects, authentication failures and host key mismatches require manual action.
+A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Adjust [alert and retry settings](settings.html#notifications) as needed. Manual disconnects, authentication failures and host key mismatches require manual action.
 
 The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually.

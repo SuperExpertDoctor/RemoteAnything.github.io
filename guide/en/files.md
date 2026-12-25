@@ -35,3 +35,19 @@ The client writes a temporary file before committing the result. If the SFTP ser
 Pause and resume within the same connection. Transfers continue while the window is in the tray. Submit unfinished transfers again after disconnecting or quitting.
 
 Only regular files and directories are transferred. Symbolic links and devices are skipped. A folder listing is limited to 20,000 entries and a transfer to 50,000 items. Split large datasets into batches by subfolder.
+
+## Open a remote file {#open}
+
+Double-click a regular file in either remote list or right-click **Open with…**. SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text.
+
+After saving, return to the client and let the file settle. Choose **Sync to server** or **Not now**. The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under **Preferences → Files & cache**.
+
+## Open a remote folder {#ide}
+
+![Editor selector below the remote tree, with Bash on the right](shot:terminal)
+
+In **Terminal**, browse to your folder on the left. Choose VS Code or PyCharm below the listing and select **Open remote folder**. The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use `Ctrl+Shift+C` and `Ctrl+Shift+V` for the clipboard. `Ctrl+C` interrupts the command.
+
+- **VS Code** requires a valid installation on PATH, OpenSSH and Remote - SSH. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to `~/.ssh/config`. Check your IDE’s SSH config and the actual connection target.
+- **PyCharm** needs a valid launcher on PATH and a registered JetBrains Gateway. Initial setup may require deployment and licensing. Specify a remote PyCharm installation directory under **Preferences → Remote development** if needed.
+- IDEs establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the IDE. Check disabled entries under **Remote development** and detect again. After changing PATH, you may need to quit and restart the app.
