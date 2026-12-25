@@ -2,6 +2,8 @@
 
 Choose Simplified Chinese or English from **Settings → 界面语言 / Language**. Use **View** to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes.
 
+Use **Preferences → Remote development** to check [VS Code and PyCharm paths](files.html#editors). In [Git Graph](git-graph.html#diff) you can also resize the history, file list and diff panes independently.
+
 ## Vault and profiles {#vault}
 
 The vault is enabled by default under **Settings → Preferences**. Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials.
@@ -14,6 +16,17 @@ The vault is enabled by default under **Settings → Preferences**. Credentials 
 | Remove the connection | Delete the profile. Host fingerprints and session logs remain separate |
 
 Windows protects credentials with the current user’s DPAPI. Linux uses an unlocked Secret Service keyring. For a key file, the client remembers the path and available passphrase. Keep the original file. If the vault is unavailable, enter credentials manually.
+
+## Manage profiles and snapshots {#archives}
+
+Go to **Settings → Preferences → Archives**. Select **SSH profiles** or **Snapshots** at the top left.
+
+![The Archives table shows the server name, account, port, connection status and available actions](shot:archives)
+
+- Click **New profile** to enter connection details. To keep a temporary connection, choose **Save profile** on its row.
+- Filter by name, host, user or port. Check the rows you want to remove and click **Clear selected**. **Select all** covers saved entries in the current results. Check the count again after changing filters.
+- Deleting an active profile leaves the connection running as a temporary session. To keep the profile and remove only its credentials, use the row’s action menu.
+- Switch to **Snapshots** to inspect saved monitoring data. You can select and clear snapshots independently of SSH profiles.
 
 ## Locate local data {#storage}
 
@@ -31,6 +44,10 @@ Choose a server under **Settings → Logs**. Each host, user and SSH port combin
 
 The default is **1024 KiB per file**, adjustable from **64 to 4096 KiB**. New entries are appended and the oldest complete entries are trimmed to stay in bounds. `logs/session.log` contains application events and legacy logs. Manage manual snapshots and remote training event files separately.
 
+![Logs shows the selected source, storage usage, size limit and recent entries](shot:logs)
+
+Change **Size limit** and click **Apply**. **Clear logs** at the top right affects the current source. **Clear log cache** at the bottom right affects all local logs.
+
 ## Tray and exit {#tray}
 
 ![Remember a preferred action when closing the main window](shot:close)
@@ -39,32 +56,36 @@ The default is **1024 KiB per file**, adjustable from **64 to 4096 KiB**. New en
 - **Quit** closes the client and its connections. Press Esc to cancel. Reset a remembered choice in the window closing options under **Settings → Preferences**.
 - Packaged builds can start in the tray at sign-in. Disable this before moving a portable build and enable it again at the new location. Launching another copy restores the existing window.
 
-## Interruptions and notifications {#notifications}
+## SSH interruptions and notifications {#notifications}
 
-Under **Settings → Preferences → SSH connections**, interruptions are timed separately per server. Each unexpected interruption produces one alert after 30 seconds by default (1–3600 seconds). Recovery notices are independent. The default is five retries (1–100), with delays capped at 48 seconds. Exhaustion produces a final failure notice. Manual disconnects are silent.
+Click the bell next to **Settings** at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s [session log](#logs) for [process exits](processes.html#watch) and [idle GPU events](resources.html#alerts).
 
-![SSH interruption threshold and retry limit](shot:alert-settings)
+![SSH events in the inbox with a red dot on each unread card](shot:notice)
 
-While the window is open, the bell beside **Settings** collects SSH interruptions, recoveries, process exits and idle GPU alerts. A red dot on the bell means unread notifications. The dot on the application icon means at least one server is online.
+- A red dot on the **bell** indicates unread messages. A red dot on the **app icon** means at least one server is online.
+- Opening the list preserves unread messages. Click a card to mark it as read, or choose **Mark all as read**. Click **×** to close the list.
+- The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit.
+- With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox.
 
-![The notification list with a read action and a broom icon](shot:notice)
+Manage alerts and retries under **Settings → Preferences → SSH connections**. Each server has an independent timer. Manual disconnects are silent.
 
-- Opening the list preserves unread messages. Select a message to read it and mark only that entry as read. Choose **View server** if the server is still available.
-- **Mark all as read** keeps the messages. The broom immediately clears read and unread messages from the list. Session logs are separate. The list retains the latest 100 messages until you quit.
-- When minimized to the tray, alerts use system notifications. Click a notification to reopen the list. If the system blocks delivery, restore the window to check your inbox. The client has no notification timer. Overwriting files and revealing credentials still require confirmation.
+![SSH connections lets you set the interruption threshold, recovery notices and maximum retries](shot:alert-settings)
 
-## Clear logs and reset saved data {#cleanup}
+The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch.
 
-Open **Settings → Preferences** and choose one of the actions below. The confirmation defaults to **Cancel**. **Clearing data cannot be undone.** Back up anything you need to keep.
+## Clear logs, remove saved data or reset settings {#cleanup}
 
-| Location | Cleared | Kept |
+Choose an action under **Settings → Preferences**. The confirmation defaults to **Cancel**. **These actions cannot be undone.** Back up anything you need to keep.
+
+| Location | Cleared or reset | Kept |
 |---|---|---|
 | Logs → Clear log cache | Local application and server logs, including pending entries | Log limits, profiles and remote training events. New entries continue to be logged |
 | Archives → Reset saved data | All saved SSH profiles, associated credentials, task settings and monitoring snapshots | Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain |
+| General → Reset configuration | Language, theme, layout, startup, close behavior, SSH retries, editor paths, radar filters and cache preferences. Credential saving returns to its enabled default | Active connections, SSH profiles, credentials, host fingerprints, snapshots, logs and size limits |
 
-![Review the scope before resetting saved profiles](shot:archives)
+![The confirmation lists which settings will reset and which data will remain](shot:confirm)
 
-If credentials cannot be removed, their profiles are retained. Check folder permissions and unlock your system keyring before retrying. For a single log, choose the server under **Settings → Logs** and click **Clear logs**.
+If credentials cannot be removed, the associated profiles are retained. Check folder permissions and unlock the system keyring before trying again.
 
 ## Preview cache {#cache}
 

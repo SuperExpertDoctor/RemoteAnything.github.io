@@ -40,6 +40,7 @@ The [standalone Linux binary](release:RemoteAnything-linux-x86_64) also needs ex
 - Basic monitoring requires Linux, SSH, Python 3 and readable `/proc` data. The terminal uses Bash.
 - NVIDIA metrics require `nvidia-smi` on the server. Other tools can work without a GPU.
 - File transfer requires the SFTP subsystem. Port mapping requires TCP forwarding on the SSH server.
+- [Git Graph](git-graph.html) requires `git` and `python3` on the server under your SSH account. **Browse** also uses SFTP. You can enter a known path manually.
 - Starting TensorBoard requires Conda on the server and TensorBoard in the selected environment. Forwarding an existing service does not start another instance.
 
 ## Verify and upgrade {#upgrade}

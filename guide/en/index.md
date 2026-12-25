@@ -18,6 +18,12 @@ Have your Linux server's SSH details ready. Replace the example account and addr
 
 > **The switch controls the connection.** Clicking a green switch disconnects the server. To enter the workspace, click its address instead.
 
+## Explore remote code history {#git}
+
+Once connected, select **[Git Graph](git-graph.html)** in the sidebar. Click **Browse**, select a project folder and click **OK**, then **Open repository**. You can also type a remote path such as `/home/train/projects/GeoOPSD`.
+
+Select a commit and a file to see the line-by-line diff. Git Graph reads existing commits on the server and leaves the training code in place.
+
 ## Open training charts {#experiment}
 
 Assume the remote Conda environment `agentopsd` has TensorBoard installed and the event files are in `/home/train/projects/GeoOPSD/tf-logs`.

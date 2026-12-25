@@ -7,7 +7,7 @@
 <meta name="description" content="选择适合你的 Windows 或 Linux 版本，并检查远端环境。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>参考</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>下载与安装</h1><p>选择适合你的 Windows 或 Linux 版本，并检查远端环境。</p></div>
 
 </div>
@@ -76,17 +79,17 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Setup-x64.exe">安装包 EXE</a></td>
+<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Setup-x64.exe">安装包 EXE</a></td>
 <td>常用电脑</td>
 <td>运行安装向导，之后从开始菜单启动</td>
 </tr>
 <tr>
-<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.zip">便携版 ZIP</a></td>
+<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.zip">便携版 ZIP</a></td>
 <td>快速启动，数据随目录存放</td>
 <td>完整解压，再双击 <code>RemoteAnything.exe</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything.exe">单文件 EXE</a></td>
+<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything.exe">单文件 EXE</a></td>
 <td>临时使用</td>
 <td>直接打开，每次启动需要先解包</td>
 </tr>
@@ -95,28 +98,29 @@
 <p>安装向导中的桌面快捷方式和登录时自动启动均为可选项。同一系统用户重复打开客户端时，会唤回原窗口。</p>
 <h2 id="linux">Linux x86_64</h2>
 <p>在有图形桌面的电脑上使用客户端。以下命令在下载文件所在目录执行，选一种安装方式即可。</p>
-<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-amd64.deb">DEB 安装包</a></strong> 适合兼容的 Debian / Ubuntu 桌面。安装后可从应用菜单打开，或运行 <code>remoteanything</code>。</p>
+<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-amd64.deb">DEB 安装包</a></strong> 适合兼容的 Debian / Ubuntu 桌面。安装后可从应用菜单打开，或运行 <code>remoteanything</code>。</p>
 <pre><code class="language-bash">sudo apt install ./RemoteAnything-amd64.deb
 </code></pre>
-<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.tar.gz">便携压缩包</a></strong> 适合保留独立的工作目录。</p>
+<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.tar.gz">便携压缩包</a></strong> 适合保留独立的工作目录。</p>
 <pre><code class="language-bash">tar -xzf RemoteAnything-Portable-x64.tar.gz
 cd RemoteAnything
 ./RemoteAnything
 </code></pre>
-<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-x86_64.AppImage">AppImage</a></strong> 下载后增加执行权限。</p>
+<p><strong><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-x86_64.AppImage">AppImage</a></strong> 下载后增加执行权限。</p>
 <pre><code class="language-bash">chmod +x RemoteAnything-x86_64.AppImage
 ./RemoteAnything-x86_64.AppImage
 </code></pre>
-<p>另提供 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-linux-x86_64">Linux 单文件程序</a>，同样需要执行权限。缺少中文字体时可安装 Noto Sans CJK SC，或切到英文。</p>
+<p>另提供 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-linux-x86_64">Linux 单文件程序</a>，同样需要执行权限。缺少中文字体时可安装 Noto Sans CJK SC，或切到英文。</p>
 <h2 id="server">远端服务器要求</h2>
 <ul>
 <li>基础监视需要 Linux、SSH、Python 3 和可读取的 <code>/proc</code>。终端使用 Bash。</li>
 <li>NVIDIA 显卡监视需要远端的 <code>nvidia-smi</code>。没有 GPU 时仍可使用终端等功能。</li>
 <li>文件传输依赖 SSH 的 SFTP 子系统。端口映射需要服务器允许 TCP 转发。</li>
+<li><a href="git-graph.html">Git Graph</a> 需要 SSH 登录账号能执行 <code>git</code> 和 <code>python3</code>。使用 <strong>浏览</strong> 还需要 SFTP，知道路径时可以手动填写。</li>
 <li>启动 TensorBoard 需要远端 Conda 和目标环境内的 TensorBoard。仅转发已有服务时，不需要重新启动它。</li>
 </ul>
 <h2 id="upgrade">校验与升级</h2>
-<p>下载 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/SHA256SUMS.txt">SHA256SUMS.txt</a>，对照同一版本、同一文件名的哈希值。Windows PowerShell 和 Linux 分别可用以下命令。</p>
+<p>下载 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/SHA256SUMS.txt">SHA256SUMS.txt</a>，对照同一版本、同一文件名的哈希值。Windows PowerShell 和 Linux 分别可用以下命令。</p>
 <pre><code class="language-powershell">Get-FileHash .\RemoteAnything-Setup-x64.exe -Algorithm SHA256
 </code></pre>
 <pre><code class="language-bash">sha256sum RemoteAnything-amd64.deb

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resources &amp; GPU radar · RemoteAnything Docs</title>
-<meta name="description" content="Read utilization, network and storage metrics and get notified about idle GPUs.">
+<meta name="description" content="Read utilization, network and storage metrics and find idle GPUs across servers.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>Reference</h3>
@@ -56,12 +59,12 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
-<h1>Resources &amp; GPU radar</h1><p>Read utilization, network and storage metrics and get notified about idle GPUs.</p></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<h1>Resources &amp; GPU radar</h1><p>Read utilization, network and storage metrics and find idle GPUs across servers.</p></div>
 
 </div>
 <article>
@@ -102,9 +105,9 @@
 <li>Check the host, GPU index and free memory. Double-click a row to open that server.</li>
 </ol>
 <figure><a class="zoom" href="../assets/en-radar.webp"><img src="../assets/en-radar.webp" width="1280" height="860" loading="lazy" alt="Filter GPUs by model, free memory, utilization and state"></a><figcaption>Filter GPUs by model, free memory, utilization and state</figcaption></figure>
-<h2 id="alerts">Set idle alerts</h2>
-<p>The default limits are <strong>5%</strong> utilization and <strong>1 GiB</strong> used memory. Set both thresholds and enable <strong>Idle GPU alerts</strong>. Alerts cover all online servers and respect the model and minimum free memory filters.</p>
-<p>A GPU must qualify twice in a row. It won't trigger repeated alerts while idle. Unknown utilization or memory suppresses an alert. Keep the app running, for example in the system tray. An alert does not reserve the device. Check availability before launching a job.</p>
+<h2 id="alerts">Log idle GPUs</h2>
+<p>The default limits are <strong>5%</strong> utilization and <strong>1 GiB</strong> used memory. Set both thresholds and enable <strong>Log idle GPUs</strong>. The model, minimum free memory and idle thresholds apply across all online servers.</p>
+<p>After two consecutive qualifying samples, the client records the event in the server’s <a href="settings.html#logs">session log</a>. It records each idle period once and skips samples with unknown utilization or memory. Keep the app running while monitoring. Check availability again before launching a job, as logging does not reserve a GPU.</p>
 </article>
 <footer>
 <a href="ssh.html"><small>← Previous</small>SSH &amp; servers</a>
@@ -113,7 +116,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#charts">Read the charts</a><a href="#radar">Find a free GPU</a><a href="#alerts">Set idle alerts</a>
+<a href="#charts">Read the charts</a><a href="#radar">Find a free GPU</a><a href="#alerts">Log idle GPUs</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

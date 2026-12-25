@@ -40,6 +40,7 @@ chmod +x RemoteAnything-x86_64.AppImage
 - 基础监视需要 Linux、SSH、Python 3 和可读取的 `/proc`。终端使用 Bash。
 - NVIDIA 显卡监视需要远端的 `nvidia-smi`。没有 GPU 时仍可使用终端等功能。
 - 文件传输依赖 SSH 的 SFTP 子系统。端口映射需要服务器允许 TCP 转发。
+- [Git Graph](git-graph.html) 需要 SSH 登录账号能执行 `git` 和 `python3`。使用 **浏览** 还需要 SFTP，知道路径时可以手动填写。
 - 启动 TensorBoard 需要远端 Conda 和目标环境内的 TensorBoard。仅转发已有服务时，不需要重新启动它。
 
 ## 校验与升级 {#upgrade}

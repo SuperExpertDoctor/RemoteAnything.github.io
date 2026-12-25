@@ -42,12 +42,28 @@ Double-click a regular file in either remote list or right-click **Open with…*
 
 After saving, return to the client and let the file settle. Choose **Sync to server** or **Not now**. The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under **Preferences → Files & cache**.
 
+To inspect code history, right-click a remote project folder in Terminal or File transfer and select **Open in Git Graph**. See [branches, commits and diffs](git-graph.html#graph).
+
 ## Open a remote folder {#ide}
 
 ![Editor selector below the remote tree, with Bash on the right](shot:terminal)
 
 In **Terminal**, browse to your folder on the left. Choose VS Code or PyCharm below the listing and select **Open remote folder**. The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use `Ctrl+Shift+C` and `Ctrl+Shift+V` for the clipboard. `Ctrl+C` interrupts the command.
 
-- **VS Code** requires a valid installation on PATH, OpenSSH and Remote - SSH. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to `~/.ssh/config`. Check your IDE’s SSH config and the actual connection target.
-- **PyCharm** needs a valid launcher on PATH and a registered JetBrains Gateway. Initial setup may require deployment and licensing. Specify a remote PyCharm installation directory under **Preferences → Remote development** if needed.
-- IDEs establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the IDE. Check disabled entries under **Remote development** and detect again. After changing PATH, you may need to quit and restart the app.
+- **VS Code** requires OpenSSH and the Remote - SSH extension. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to `~/.ssh/config`. Check your IDE’s SSH configuration and connection target.
+- **PyCharm** needs a registered JetBrains Gateway. Initial setup may require deployment and licensing. You can specify a remote PyCharm installation directory in **Remote development**.
+
+Editors establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the editor.
+
+## Configure remote development {#editors}
+
+Check your local editors in **Settings → Preferences → Remote development**. When a path is blank, the client searches the environment in this order.
+
+| Local editor | First | Second | Last |
+|---|---|---|---|
+| VS Code | `VSCODE_PATH` | `VSCODE_HOME` | `PATH` |
+| PyCharm | `PYCHARM_PATH` | `PYCHARM_HOME` | `PATH` |
+
+![Remote development detects VS Code and shows that PyCharm still needs configuration](shot:ide)
+
+To choose a version or resolve a missing editor, click **Browse** and select the local executable. An explicit path takes priority. Clear it to restore automatic detection. Click **Detect again** to check the result. After changing environment variables, you may need to quit from the tray and restart. The optional remote IDE directory takes a Linux path on the server.

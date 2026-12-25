@@ -7,7 +7,7 @@
 <meta name="description" content="用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>参考</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>终端与文件传输</h1><p>用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。</p></div>
 
 </div>
@@ -109,23 +112,52 @@ pwd
 <h2 id="open">打开远端文件</h2>
 <p>终端和文件传输助手的远端列表都支持双击普通文件，右键可选 <strong>打开方式…</strong>。文件经 SFTP 下载到本地缓存。遇到未知后缀，请选择可信的本地查看器。脚本按文本查看。</p>
 <p>本地保存后，回到前台等待文件稳定，再选择 <strong>同步至远端</strong> 或 <strong>暂不同步</strong>。同步前会核对原文件的内容和属性，冲突时保留本地修改。暂不同步后，可再次打开远端文件并选择本地副本，或使用文件传输助手另存。缓存目录在 <strong>偏好设置 → 文件与缓存</strong> 中。</p>
+<p>要查看代码历史，在终端或文件传输助手中右键点击远端项目文件夹，选择 <strong>使用 Git Graph 打开</strong>。<a href="git-graph.html#graph">查看分支、提交和差异</a>。</p>
 <h2 id="ide">访问远端目录</h2>
 <figure><a class="zoom" href="assets/zh-terminal.webp"><img src="assets/zh-terminal.webp" width="1280" height="860" loading="lazy" alt="左侧编辑器选择器与右侧 Bash 终端"></a><figcaption>左侧编辑器选择器与右侧 Bash 终端</figcaption></figure>
 <p>在 <strong>终端</strong> 左侧浏览到目标文件夹，在目录底部选择 VS Code 或 PyCharm，点击 <strong>访问远端目录</strong>。打开的是左侧显示的目录。右键终端可复制、粘贴、清屏、跳转到左侧目录或在终端退出后重开。用 <code>Ctrl+Shift+C</code> 和 <code>Ctrl+Shift+V</code> 复制粘贴，<code>Ctrl+C</code> 保留给命令中断。</p>
 <ul>
-<li><strong>VS Code</strong> 需要 PATH 中的有效程序、OpenSSH 和 Remote - SSH 扩展。指定密钥文件或非标准端口时，会先请求确认再向本机 <code>~/.ssh/config</code> 追加独立的 Host 条目。请检查 IDE 使用的配置文件和实际登录目标。</li>
-<li><strong>PyCharm</strong> 需要 PATH 中的程序及已注册的 JetBrains Gateway。首次使用可能要完成部署和授权。可在 <strong>偏好设置 → 远程开发</strong> 指定远端 PyCharm 安装目录。</li>
-<li>IDE 独立建立 SSH 会话，可能再次要求认证。程序不会把当前会话的密码和私钥正文交给 IDE。灰色选项可在 <strong>远程开发</strong> 中检查原因并重新检测。更改 PATH 后可能需要彻底退出客户端再启动。</li>
+<li><strong>VS Code</strong> 需要 OpenSSH 和 Remote - SSH 扩展。指定密钥文件或非标准端口时，客户端会先请求确认再向本机 <code>~/.ssh/config</code> 追加独立的 Host 条目。请检查 IDE 使用的配置文件和登录目标。</li>
+<li><strong>PyCharm</strong> 需要已注册的 JetBrains Gateway。首次使用可能要完成部署和授权。可在 <strong>远程开发</strong> 中指定服务器上的 PyCharm 安装目录。</li>
 </ul>
+<p>编辑器会独立建立 SSH 会话，可能再次要求认证。客户端不会把当前会话的密码和私钥正文交给编辑器。</p>
+<h2 id="editors">设置远程开发工具</h2>
+<p>在 <strong>设置 → 偏好设置 → 远程开发</strong> 中检查本地编辑器的检测结果。留空时，客户端按照下表从左到右查找可用程序。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>本地程序</th>
+<th>优先查找</th>
+<th>其次</th>
+<th>最后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td><code>VSCODE_PATH</code></td>
+<td><code>VSCODE_HOME</code></td>
+<td><code>PATH</code></td>
+</tr>
+<tr>
+<td>PyCharm</td>
+<td><code>PYCHARM_PATH</code></td>
+<td><code>PYCHARM_HOME</code></td>
+<td><code>PATH</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="assets/zh-ide.webp"><img src="assets/zh-ide.webp" width="960" height="630" loading="lazy" alt="远程开发设置中已检测到 VS Code，PyCharm 仍需配置"></a><figcaption>远程开发设置中已检测到 VS Code，PyCharm 仍需配置</figcaption></figure>
+<p>找不到程序或需要指定版本时，点击 <strong>浏览</strong> 选择本机的可执行文件。手动路径优先，清空后恢复自动查找。点击 <strong>重新检测</strong> 查看结果。如果刚修改过环境变量，可能需要从托盘退出客户端后重新启动。下方可选的远端 IDE 目录请填写服务器上的 Linux 路径。</p>
 </article>
 <footer>
 <a href="processes.html"><small>← 上一篇</small>进程监视与任务管理</a>
-<a class="next" href="prompts.html"><small>下一篇 →</small>Prompt Template</a>
+<a class="next" href="git-graph.html"><small>下一篇 →</small>Git Graph</a>
 </footer>
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#terminal">在终端切换目录</a><a href="#transfer">上传与下载</a><a href="#conflict">处理同名文件</a><a href="#pause">暂停与中断</a><a href="#open">打开远端文件</a><a href="#ide">访问远端目录</a>
+<a href="#terminal">在终端切换目录</a><a href="#transfer">上传与下载</a><a href="#conflict">处理同名文件</a><a href="#pause">暂停与中断</a><a href="#open">打开远端文件</a><a href="#ide">访问远端目录</a><a href="#editors">设置远程开发工具</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

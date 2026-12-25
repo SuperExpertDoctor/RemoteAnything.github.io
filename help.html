@@ -7,7 +7,7 @@
 <meta name="description" content="从连接、采样和事件文件入手，定位工作区中常见的问题。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>参考</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>常见问题</h1><p>从连接、采样和事件文件入手，定位工作区中常见的问题。</p></div>
 
 </div>
@@ -86,6 +89,8 @@ python -m tensorboard.main --version
 find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
 </code></pre>
 <p>如果没有列出文件，检查训练程序的日志写入位置、目录权限和事件写入进度。如果已有文件，确认任务指向包含它们的目录，训练程序确实写入了需要的指标。应用会话日志的容量上限不影响训练事件。</p>
+<h2 id="git">Git Graph 找不到仓库</h2>
+<p>检查当前服务器标签和远端路径。如果提示 <strong>路径不存在</strong>，用 <strong>浏览</strong> 确认目录和大小写。如果目录存在却提示 <strong>未找到 Git 仓库</strong>，选择含 <code>.git</code> 的项目根目录，或按提示打开所属的上级仓库。详见 <a href="git-graph.html#errors">Git Graph 排查步骤</a>。</p>
 <h2 id="transfer">文件传输失败</h2>
 <p>SSH 能登录时仍需服务器启用 SFTP。检查目标目录写权限和剩余空间。只有覆盖失败时，尝试<a href="files.html#conflict">保留两者</a>。断线后先检查已完成的文件，再重新发起剩余部分。</p>
 <h2 id="window">窗口关闭后找不到软件</h2>
@@ -100,7 +105,7 @@ find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print |
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#ssh">SSH 连不上</a><a href="#metrics">看不到 GPU 或曲线</a><a href="#events">TensorBoard 没有曲线</a><a href="#transfer">文件传输失败</a><a href="#window">窗口关闭后找不到软件</a><a href="#report">报告问题</a>
+<a href="#ssh">SSH 连不上</a><a href="#metrics">看不到 GPU 或曲线</a><a href="#events">TensorBoard 没有曲线</a><a href="#git">Git Graph 找不到仓库</a><a href="#transfer">文件传输失败</a><a href="#window">窗口关闭后找不到软件</a><a href="#report">报告问题</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

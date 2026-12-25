@@ -7,7 +7,7 @@
 <meta name="description" content="Track training jobs in the process monitor and inspect ports in task management.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>Reference</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>Processes &amp; tasks</h1><p>Track training jobs in the process monitor and inspect ports in task management.</p></div>
 
 </div>
@@ -95,7 +98,7 @@
 <li>The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing.</li>
 </ol>
 <figure><a class="zoom" href="../assets/en-process.webp"><img src="../assets/en-process.webp" width="1280" height="1160" loading="lazy" alt="Multiple watch rules and the selected process history"></a><figcaption>Multiple watch rules and the selected process history</figcaption></figure>
-<p>Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. An alert requires two complete samples confirming exit. Low activity, changing directory or a lost connection alone cannot trigger an exit alert. Exits during a disconnect may go undetected.</p>
+<p>Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s <a href="settings.html#logs">session log</a> after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected.</p>
 <p>Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running.</p>
 <h2 id="ports">Inspect or free a port</h2>
 <p>Open <strong>Task manager → Ports</strong>. Enter remote and local TCP ports in the table. Only port numbers are editable. Click <strong>Check ports</strong> at the bottom right to populate PID, name and working directory. Permissions can limit visibility. Double-click a valid directory to open it in file transfer.</p>

@@ -1,8 +1,8 @@
 # RemoteAnything 文档
 
-[中文手册](https://superexpertdoctor.github.io/RemoteAnything.github.io/) · [English documentation](https://superexpertdoctor.github.io/RemoteAnything.github.io/en/) · [应用源码](https://github.com/SuperExpertDoctor/RemoteAnything) · [下载 v1.3.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0)
+[中文手册](https://superexpertdoctor.github.io/RemoteAnything.github.io/) · [English documentation](https://superexpertdoctor.github.io/RemoteAnything.github.io/en/) · [应用源码](https://github.com/SuperExpertDoctor/RemoteAnything) · [下载 v1.4.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0)
 
-本手册适用于 RemoteAnything v1.3.0，涵盖安装、SSH、多服务器管理、GPU 监视、TensorBoard、进程、终端、SFTP、提示词模板、通知中心、数据清理、托盘及常见问题。中英文截图均来自客户端，使用演示数据。
+本手册适用于 RemoteAnything v1.4.0，涵盖安装、SSH、多服务器管理、GPU 监视、TensorBoard、进程、终端、SFTP、[Git Graph](https://superexpertdoctor.github.io/RemoteAnything.github.io/git-graph.html)、提示词模板、通知中心、存档和日志管理、托盘及常见问题。中英文截图均来自客户端，使用演示数据。
 
 ## 维护文档
 

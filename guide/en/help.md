@@ -31,6 +31,10 @@ find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print |
 
 If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events.
 
+## Git Graph cannot find the repository {#git}
+
+Check the active server tab and remote path. For **Path not found**, use **Browse** to check the folder and capitalization. For **Git repository not found**, choose the project root containing `.git` or open the parent repository when prompted. See [Git Graph troubleshooting](git-graph.html#errors).
+
 ## File transfer fails {#transfer}
 
 An SSH login can succeed even if SFTP is disabled. Check destination permissions and free space. If only overwrites fail, try [keeping both files](files.html#conflict). After a disconnect, check completed files before resubmitting the rest.

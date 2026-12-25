@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Graph · RemoteAnything Docs</title>
+<meta name="description" content="Use the current SSH connection to explore remote branches, merges and file changes without a local clone.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+
+<a href="git-graph.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<h1>Git Graph</h1><p>Use the current SSH connection to explore remote branches, merges and file changes without a local clone.</p></div>
+
+</div>
+<article>
+<h2 id="open">Open a remote repository</h2>
+<ol>
+<li><a href="ssh.html#auth">Connect over SSH</a> and select <strong>Git Graph</strong> in the server tab. Check the username and address in the top right.</li>
+<li>Enter a project folder such as <code>/home/train/projects/GeoOPSD</code> in <strong>Remote path</strong>, or click <strong>Browse</strong> to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder.</li>
+<li>Check <strong>Selected folder</strong> at the bottom. Click <strong>OK</strong> to fill in the path, then <strong>Open repository</strong> to read the history.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-git-browser.webp"><img src="../assets/en-git-browser.webp" width="630" height="550" loading="lazy" alt="Selecting GeoOPSD under projects puts its full path in the Selected folder field"></a><figcaption>Selecting GeoOPSD under projects puts its full path in the Selected folder field</figcaption></figure>
+<p>In <strong>Terminal</strong> or <strong>File transfer</strong>, you can also right-click a remote folder and choose <strong>Open in Git Graph</strong>. The path dropdown remembers the last 10 repository roots per saved server. Temporary connections keep paths for the current session only.</p>
+<h2 id="graph">Read branches and merges</h2>
+<p>Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches.</p>
+<figure><a class="zoom" href="../assets/en-git-graph.webp"><img src="../assets/en-git-graph.webp" width="1380" height="1030" loading="lazy" alt="Selecting a commit on feat/amp shows changes to train.py below the sample graph"></a><figcaption>Selecting a commit on feat/amp shows changes to train.py below the sample graph</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEAD → main</code></td>
+<td>The server working tree has main checked out</td>
+</tr>
+<tr>
+<td><code>origin/main</code></td>
+<td>A remote-tracking branch recorded on this server. It may lag behind the hosting service</td>
+</tr>
+<tr>
+<td><code>feat/amp</code></td>
+<td>The branch that introduced mixed precision in this example</td>
+</tr>
+<tr>
+<td><code>v0.4.0</code></td>
+<td>A tag on the baseline commit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commits">Filter branches and search commits</h2>
+<p>Choose a branch from <strong>All branches</strong> to narrow the history. Type part of a commit message, author or hash to find matches on the current page. Press <strong>Enter</strong> or use the up and down arrows beside the search field to search across pages.</p>
+<p>Each page holds up to 200 commits. Use the left and right arrows next to the range, or scroll down again at the bottom of the list to load the next page.</p>
+<h2 id="diff">Compare file changes</h2>
+<ol>
+<li>Select a commit to open <strong>Commit details</strong>. Click the copy icon beside the short hash to copy the full hash.</li>
+<li>Choose <code>train.py</code> on the left. The right pane shows old and new line numbers, red <code>-</code> lines for deletions and green <code>+</code> lines for additions. In the example, the training loop introduces <code>torch.autocast</code>.</li>
+<li>Select a merge commit and use <strong>Compare</strong> to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch.</li>
+</ol>
+<p>Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line.</p>
+<h2 id="refresh">Refresh and read-only access</h2>
+<p><strong>Refresh</strong> rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs <code>fetch</code>, <code>pull</code> or <code>push</code> or switches the checked-out branch.</p>
+<p>The graph omits uncommitted changes. To see training curves, select an event directory separately in <a href="tensorboard.html#launch">TensorBoard</a>.</p>
+<h2 id="errors">Troubleshoot a repository</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message or symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path not found</td>
+<td>Verify the server, spelling and case of the remote folder. Use <strong>Browse</strong> to select it again</td>
+</tr>
+<tr>
+<td>Git repository not found</td>
+<td>The folder exists. Choose a project root containing <code>.git</code>. If the app finds a parent repository, verify the path and click <strong>Open parent repository</strong></td>
+</tr>
+<tr>
+<td>Browse fails</td>
+<td>Check SFTP access for this account. If you know the path, enter it manually and click <strong>Open repository</strong></td>
+</tr>
+<tr>
+<td>Git missing or query failed</td>
+<td>Confirm that SSH is online and the remote account can run <code>git</code> and <code>python3</code> and read the repository</td>
+</tr>
+<tr>
+<td>This repository has no commits yet</td>
+<td>The repository opened successfully. Refresh after its first commit</td>
+</tr>
+<tr>
+<td>Repository references changed</td>
+<td>Click <strong>Refresh</strong> and select the branch and commit again</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run these read-only checks in the server’s <strong>Terminal</strong>, substituting your project folder. The last command prints the repository root that contains the folder.</p>
+<pre><code class="language-bash">git --version
+python3 --version
+git -C /home/train/projects/GeoOPSD rev-parse --show-toplevel
+</code></pre>
+</article>
+<footer>
+<a href="files.html"><small>← Previous</small>Terminal &amp; files</a>
+<a class="next" href="prompts.html"><small>Next →</small>Prompt Template</a>
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

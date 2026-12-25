@@ -7,7 +7,7 @@
 <meta name="description" content="Sign in, save profiles and open several servers in separate tabs.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>Reference</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>SSH &amp; servers</h1><p>Sign in, save profiles and open several servers in separate tabs.</p></div>
 
 </div>
@@ -101,7 +104,7 @@
 <li>Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file.</li>
 <li>Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default.</li>
 </ul>
-<p><a href="settings.html#vault">Manage the credential vault and profiles</a></p>
+<p>See <a href="settings.html#vault">credential vault settings</a> and <a href="settings.html#archives">adding or clearing profiles</a>.</p>
 <h2 id="multiple">Connect multiple servers</h2>
 <p>Open <strong>Servers</strong> in the top bar. Select a host or user to include all ports underneath, or select individual ports. Check the table, click <strong>Connect selected</strong> and complete each sign-in.</p>
 <figure><a class="zoom" href="../assets/en-saved.webp"><img src="../assets/en-saved.webp" width="1280" height="860" loading="lazy" alt="Server tree and connection table with matching selections"></a><figcaption>Server tree and connection table with matching selections</figcaption></figure>
@@ -133,7 +136,7 @@
 </tbody>
 </table></div>
 <h2 id="retry">Reconnecting</h2>
-<p>A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Adjust <a href="settings.html#notifications">alert and retry settings</a> as needed. Manual disconnects, authentication failures and host key mismatches require manual action.</p>
+<p>A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. The client stops retrying after five failures and reports each interruption at most once. Adjust <a href="settings.html#notifications">alert and retry settings</a> as needed. Manual disconnects, authentication failures and host key mismatches require manual action.</p>
 <p>The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually.</p>
 </article>
 <footer>

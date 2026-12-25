@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quick start · RemoteAnything Docs</title>
-<meta name="description" content="Connect to Linux servers over SSH and open your first TensorBoard experiment.">
+<meta name="description" content="Connect to a Linux server over SSH, explore Git history and open TensorBoard charts.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>Reference</h3>
@@ -56,18 +59,18 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro hero">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
-<h1>Quick start</h1><p>Connect to Linux servers over SSH and open your first TensorBoard experiment.</p></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<h1>Quick start</h1><p>Connect to a Linux server over SSH, explore Git history and open TensorBoard charts.</p></div>
 <img src="../assets/devices.webp" alt="" width="820" height="524">
 </div>
 <article>
 <h2 id="download">Choose a download</h2>
 <p>For a first run, extract the portable archive into a writable folder and keep <code>_runtime</code> beside the executable. Double-click <code>RemoteAnything.exe</code> on Windows or run <code>./RemoteAnything</code> from the extracted directory on Linux.</p>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>Prefer a Windows installer, DEB or AppImage? See <a href="install.html">installation options</a>.</p>
 <h2 id="connect">Connect your first server</h2>
 <p>Have your Linux server's SSH details ready. Replace the example account and address with your own.</p>
@@ -80,6 +83,9 @@
 <blockquote>
 <p><strong>The switch controls the connection.</strong> Clicking a green switch disconnects the server. To enter the workspace, click its address instead.</p>
 </blockquote>
+<h2 id="git">Explore remote code history</h2>
+<p>Once connected, select <strong><a href="git-graph.html">Git Graph</a></strong> in the sidebar. Click <strong>Browse</strong>, select a project folder and click <strong>OK</strong>, then <strong>Open repository</strong>. You can also type a remote path such as <code>/home/train/projects/GeoOPSD</code>.</p>
+<p>Select a commit and a file to see the line-by-line diff. Git Graph reads existing commits on the server and leaves the training code in place.</p>
 <h2 id="experiment">Open training charts</h2>
 <p>Assume the remote Conda environment <code>agentopsd</code> has TensorBoard installed and the event files are in <code>/home/train/projects/GeoOPSD/tf-logs</code>.</p>
 <ol>
@@ -98,7 +104,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#experiment">Open training charts</a><a href="#finish">Finish a session</a>
+<a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#git">Explore remote code history</a><a href="#experiment">Open training charts</a><a href="#finish">Finish a session</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

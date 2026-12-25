@@ -7,7 +7,7 @@
 <meta name="description" content="Configure the desktop, credentials, data storage and session log limits.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>Reference</h3>
@@ -56,17 +59,18 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>Settings, tray &amp; logs</h1><p>Configure the desktop, credentials, data storage and session log limits.</p></div>
 
 </div>
 <article>
 <h2 id="language">Language and layout</h2>
 <p>Choose Simplified Chinese or English from <strong>Settings → 界面语言 / Language</strong>. Use <strong>View</strong> to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes.</p>
+<p>Use <strong>Preferences → Remote development</strong> to check <a href="files.html#editors">VS Code and PyCharm paths</a>. In <a href="git-graph.html#diff">Git Graph</a> you can also resize the history, file list and diff panes independently.</p>
 <h2 id="vault">Vault and profiles</h2>
 <p>The vault is enabled by default under <strong>Settings → Preferences</strong>. Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials.</p>
 <div class="table"><table>
@@ -96,6 +100,15 @@
 </tbody>
 </table></div>
 <p>Windows protects credentials with the current user’s DPAPI. Linux uses an unlocked Secret Service keyring. For a key file, the client remembers the path and available passphrase. Keep the original file. If the vault is unavailable, enter credentials manually.</p>
+<h2 id="archives">Manage profiles and snapshots</h2>
+<p>Go to <strong>Settings → Preferences → Archives</strong>. Select <strong>SSH profiles</strong> or <strong>Snapshots</strong> at the top left.</p>
+<figure><a class="zoom" href="../assets/en-archives.webp"><img src="../assets/en-archives.webp" width="960" height="630" loading="lazy" alt="The Archives table shows the server name, account, port, connection status and available actions"></a><figcaption>The Archives table shows the server name, account, port, connection status and available actions</figcaption></figure>
+<ul>
+<li>Click <strong>New profile</strong> to enter connection details. To keep a temporary connection, choose <strong>Save profile</strong> on its row.</li>
+<li>Filter by name, host, user or port. Check the rows you want to remove and click <strong>Clear selected</strong>. <strong>Select all</strong> covers saved entries in the current results. Check the count again after changing filters.</li>
+<li>Deleting an active profile leaves the connection running as a temporary session. To keep the profile and remove only its credentials, use the row’s action menu.</li>
+<li>Switch to <strong>Snapshots</strong> to inspect saved monitoring data. You can select and clear snapshots independently of SSH profiles.</li>
+</ul>
 <h2 id="storage">Locate local data</h2>
 <div class="table"><table>
 <thead>
@@ -123,6 +136,8 @@
 <h2 id="logs">Limit log size</h2>
 <p>Choose a server under <strong>Settings → Logs</strong>. Each host, user and SSH port combination has one <code>logs/server-*.log</code> covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text.</p>
 <p>The default is <strong>1024 KiB per file</strong>, adjustable from <strong>64 to 4096 KiB</strong>. New entries are appended and the oldest complete entries are trimmed to stay in bounds. <code>logs/session.log</code> contains application events and legacy logs. Manage manual snapshots and remote training event files separately.</p>
+<figure><a class="zoom" href="../assets/en-logs.webp"><img src="../assets/en-logs.webp" width="960" height="630" loading="lazy" alt="Logs shows the selected source, storage usage, size limit and recent entries"></a><figcaption>Logs shows the selected source, storage usage, size limit and recent entries</figcaption></figure>
+<p>Change <strong>Size limit</strong> and click <strong>Apply</strong>. <strong>Clear logs</strong> at the top right affects the current source. <strong>Clear log cache</strong> at the bottom right affects all local logs.</p>
 <h2 id="tray">Tray and exit</h2>
 <figure><a class="zoom" href="../assets/en-close.webp"><img src="../assets/en-close.webp" width="468" height="199" loading="lazy" alt="Remember a preferred action when closing the main window"></a><figcaption>Remember a preferred action when closing the main window</figcaption></figure>
 <ul>
@@ -130,23 +145,25 @@
 <li><strong>Quit</strong> closes the client and its connections. Press Esc to cancel. Reset a remembered choice in the window closing options under <strong>Settings → Preferences</strong>.</li>
 <li>Packaged builds can start in the tray at sign-in. Disable this before moving a portable build and enable it again at the new location. Launching another copy restores the existing window.</li>
 </ul>
-<h2 id="notifications">Interruptions and notifications</h2>
-<p>Under <strong>Settings → Preferences → SSH connections</strong>, interruptions are timed separately per server. Each unexpected interruption produces one alert after 30 seconds by default (1–3600 seconds). Recovery notices are independent. The default is five retries (1–100), with delays capped at 48 seconds. Exhaustion produces a final failure notice. Manual disconnects are silent.</p>
-<figure><a class="zoom" href="../assets/en-alert-settings.webp"><img src="../assets/en-alert-settings.webp" width="750" height="510" loading="lazy" alt="SSH interruption threshold and retry limit"></a><figcaption>SSH interruption threshold and retry limit</figcaption></figure>
-<p>While the window is open, the bell beside <strong>Settings</strong> collects SSH interruptions, recoveries, process exits and idle GPU alerts. A red dot on the bell means unread notifications. The dot on the application icon means at least one server is online.</p>
-<figure><a class="zoom" href="../assets/en-notice.webp"><img src="../assets/en-notice.webp" width="446" height="496" loading="lazy" alt="The notification list with a read action and a broom icon"></a><figcaption>The notification list with a read action and a broom icon</figcaption></figure>
+<h2 id="notifications">SSH interruptions and notifications</h2>
+<p>Click the bell next to <strong>Settings</strong> at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s <a href="#logs">session log</a> for <a href="processes.html#watch">process exits</a> and <a href="resources.html#alerts">idle GPU events</a>.</p>
+<figure><a class="zoom" href="../assets/en-notice.webp"><img src="../assets/en-notice.webp" width="454" height="480" loading="lazy" alt="SSH events in the inbox with a red dot on each unread card"></a><figcaption>SSH events in the inbox with a red dot on each unread card</figcaption></figure>
 <ul>
-<li>Opening the list preserves unread messages. Select a message to read it and mark only that entry as read. Choose <strong>View server</strong> if the server is still available.</li>
-<li><strong>Mark all as read</strong> keeps the messages. The broom immediately clears read and unread messages from the list. Session logs are separate. The list retains the latest 100 messages until you quit.</li>
-<li>When minimized to the tray, alerts use system notifications. Click a notification to reopen the list. If the system blocks delivery, restore the window to check your inbox. The client has no notification timer. Overwriting files and revealing credentials still require confirmation.</li>
+<li>A red dot on the <strong>bell</strong> indicates unread messages. A red dot on the <strong>app icon</strong> means at least one server is online.</li>
+<li>Opening the list preserves unread messages. Click a card to mark it as read, or choose <strong>Mark all as read</strong>. Click <strong>×</strong> to close the list.</li>
+<li>The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit.</li>
+<li>With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox.</li>
 </ul>
-<h2 id="cleanup">Clear logs and reset saved data</h2>
-<p>Open <strong>Settings → Preferences</strong> and choose one of the actions below. The confirmation defaults to <strong>Cancel</strong>. <strong>Clearing data cannot be undone.</strong> Back up anything you need to keep.</p>
+<p>Manage alerts and retries under <strong>Settings → Preferences → SSH connections</strong>. Each server has an independent timer. Manual disconnects are silent.</p>
+<figure><a class="zoom" href="../assets/en-alert-settings.webp"><img src="../assets/en-alert-settings.webp" width="960" height="630" loading="lazy" alt="SSH connections lets you set the interruption threshold, recovery notices and maximum retries"></a><figcaption>SSH connections lets you set the interruption threshold, recovery notices and maximum retries</figcaption></figure>
+<p>The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch.</p>
+<h2 id="cleanup">Clear logs, remove saved data or reset settings</h2>
+<p>Choose an action under <strong>Settings → Preferences</strong>. The confirmation defaults to <strong>Cancel</strong>. <strong>These actions cannot be undone.</strong> Back up anything you need to keep.</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Location</th>
-<th>Cleared</th>
+<th>Cleared or reset</th>
 <th>Kept</th>
 </tr>
 </thead>
@@ -161,10 +178,15 @@
 <td>All saved SSH profiles, associated credentials, task settings and monitoring snapshots</td>
 <td>Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain</td>
 </tr>
+<tr>
+<td>General → Reset configuration</td>
+<td>Language, theme, layout, startup, close behavior, SSH retries, editor paths, radar filters and cache preferences. Credential saving returns to its enabled default</td>
+<td>Active connections, SSH profiles, credentials, host fingerprints, snapshots, logs and size limits</td>
+</tr>
 </tbody>
 </table></div>
-<figure><a class="zoom" href="../assets/en-archives.webp"><img src="../assets/en-archives.webp" width="750" height="510" loading="lazy" alt="Review the scope before resetting saved profiles"></a><figcaption>Review the scope before resetting saved profiles</figcaption></figure>
-<p>If credentials cannot be removed, their profiles are retained. Check folder permissions and unlock your system keyring before retrying. For a single log, choose the server under <strong>Settings → Logs</strong> and click <strong>Clear logs</strong>.</p>
+<figure><a class="zoom" href="../assets/en-confirm.webp"><img src="../assets/en-confirm.webp" width="400" height="218" loading="lazy" alt="The confirmation lists which settings will reset and which data will remain"></a><figcaption>The confirmation lists which settings will reset and which data will remain</figcaption></figure>
+<p>If credentials cannot be removed, the associated profiles are retained. Check folder permissions and unlock the system keyring before trying again.</p>
 <h2 id="cache">Preview cache</h2>
 <p>Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-hour retention period. Active previews and unsynced edits are protected. Close your editor and back up edits before clearing the cache. External edits can grow files beyond the configured limit. Free space before downloading more files.</p>
 </article>
@@ -175,7 +197,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#language">Language and layout</a><a href="#vault">Vault and profiles</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a><a href="#notifications">Interruptions and notifications</a><a href="#cleanup">Clear logs and reset saved data</a><a href="#cache">Preview cache</a>
+<a href="#language">Language and layout</a><a href="#vault">Vault and profiles</a><a href="#archives">Manage profiles and snapshots</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a><a href="#notifications">SSH interruptions and notifications</a><a href="#cleanup">Clear logs, remove saved data or reset settings</a><a href="#cache">Preview cache</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

@@ -12,16 +12,16 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.3.0"
+VERSION = "v1.4.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
-    8: ("参考", "Reference"),
+    9: ("参考", "Reference"),
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
-     "从第一次 SSH 登录到查看训练曲线，在一个工作区管理多台 Linux 服务器。",
-     "Connect to Linux servers over SSH and open your first TensorBoard experiment."),
+     "通过 SSH 连接 Linux 服务器，查看远端 Git 提交和 TensorBoard 训练曲线。",
+     "Connect to a Linux server over SSH, explore Git history and open TensorBoard charts."),
     ("install", "下载与安装", "Installation",
      "选择适合你的 Windows 或 Linux 版本，并检查远端环境。",
      "Choose a desktop package for Windows or Linux and check the remote host."),
@@ -29,8 +29,8 @@ PAGES = [
      "配置三种登录方式，保存连接，批量打开服务器工作区。",
      "Sign in, save profiles and open several servers in separate tabs."),
     ("resources", "资源监视与 GPU 雷达", "Resources & GPU radar",
-     "阅读利用率、网速和磁盘数据，设置跨服务器的 GPU 空闲提醒。",
-     "Read utilization, network and storage metrics and get notified about idle GPUs."),
+     "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
+     "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
      "在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。",
      "Launch a service in a remote Conda environment or forward an existing one over SSH."),
@@ -40,6 +40,9 @@ PAGES = [
     ("files", "终端与文件传输", "Terminal & files",
      "用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。",
      "Navigate remote folders with Bash and move scripts and model weights over SFTP."),
+    ("git-graph", "Git Graph", "Git Graph",
+     "用当前 SSH 连接查看远端分支、合并记录与文件差异。无需在本机克隆仓库。",
+     "Use the current SSH connection to explore remote branches, merges and file changes without a local clone."),
     ("prompts", "Prompt Template", "Prompt Template",
      "在本机准备 SSH 和 TensorBoard 提示词，选择要分享的连接信息。",
      "Prepare SSH and TensorBoard prompts locally and choose which details to share."),
@@ -121,7 +124,7 @@ class Check(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
         if "id" in attr:
-            assert attr["id"] not in self.ids
+            assert attr["id"] not in self.ids, f"Duplicate HTML id: {attr['id']}"
             self.ids.add(attr["id"])
         for key in ("href", "src"):
             if key in attr:

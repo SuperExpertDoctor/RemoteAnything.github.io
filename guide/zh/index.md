@@ -18,6 +18,12 @@
 
 > **开关和地址有不同用途。** 点击已打开的绿色开关会断开连接。要进入工作区，点击开关左边的地址行。
 
+## 查看远端代码历史 {#git}
+
+连接后，在侧栏选择 **[Git Graph](git-graph.html)**。点击 **浏览**，选中项目目录并点击 **确定**，再点 **打开仓库**。也可以直接填入远端路径，例如 `/home/train/projects/GeoOPSD`。
+
+点选一条提交，再选择文件，即可查看逐行差异。Git Graph 只读取服务器上已有的提交，查看历史不会改变训练目录里的代码。
+
 ## 打开训练曲线 {#experiment}
 
 假设远端 Conda 环境 `agentopsd` 已安装 TensorBoard，事件文件位于 `/home/train/projects/GeoOPSD/tf-logs`。

@@ -18,7 +18,7 @@ When prompted, choose whether to save the new connection. Select No for a tempor
 - Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file.
 - Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default.
 
-[Manage the credential vault and profiles](settings.html#vault)
+See [credential vault settings](settings.html#vault) and [adding or clearing profiles](settings.html#archives).
 
 ## Connect multiple servers {#multiple}
 
@@ -37,6 +37,6 @@ The same host, user and port reuse an active connection. Different users or port
 
 ## Reconnecting {#retry}
 
-A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Adjust [alert and retry settings](settings.html#notifications) as needed. Manual disconnects, authentication failures and host key mismatches require manual action.
+A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. The client stops retrying after five failures and reports each interruption at most once. Adjust [alert and retry settings](settings.html#notifications) as needed. Manual disconnects, authentication failures and host key mismatches require manual action.
 
 The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually.

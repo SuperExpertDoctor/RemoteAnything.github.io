@@ -7,7 +7,7 @@
 <meta name="description" content="在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>参考</h3>
@@ -56,11 +59,11 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
 <h1>进程监视与任务管理</h1><p>在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。</p></div>
 
 </div>
@@ -95,7 +98,7 @@
 <li>左图将单个进程在多张卡上的显存相加，右图显示 RSS。若数值稳定，曲线可能是水平线。判断进程是否还在计算，可同时查看最近采样时间、CPU 与读写活动。</li>
 </ol>
 <figure><a class="zoom" href="assets/zh-process.webp"><img src="assets/zh-process.webp" width="1280" height="1160" loading="lazy" alt="进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象"></a><figcaption>进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象</figcaption></figure>
-<p>规则只跟踪当前 SSH 用户的进程。首次匹配后，按 PID 和启动时间识别原进程。连续两次完整采样确认其退出才发送通知。低活动、切换目录或断线都不足以判定进程退出。断线期间的退出可能无法检测。</p>
+<p>规则只跟踪当前 SSH 用户的进程。首次匹配后，按 PID 和启动时间识别原进程。连续两次完整采样确认退出后，客户端将事件写入服务器的<a href="settings.html#logs">会话日志</a>。低活动、切换目录或断线都不足以判定进程退出。断线期间的退出可能无法检测。</p>
 <p>每台服务器最多添加 16 条规则，保留最多 64 条进程历史序列。超过 256 个匹配项时请缩小范围。<strong>移除</strong> 只取消规则，训练继续运行。</p>
 <h2 id="ports">检测和释放端口</h2>
 <p>在 <strong>任务管理 → 端口管理</strong> 的表格中填写远端与本地 TCP 端口。只有端口号可编辑。点右下方 <strong>开始检测</strong>，查看占用者的 PID、进程名和工作目录。权限不足时部分信息可能为空。双击有效目录可打开文件传输助手。</p>

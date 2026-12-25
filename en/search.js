@@ -12,6 +12,12 @@ window.sections = [
     "Have your Linux server's SSH details ready. Replace the example account and address with your own. In Connect to server , enter 192.0.2.10 for the address, train for the username and 22 for the SSH port. The name is optional. Select a password, private key file or pasted key. Click Connect to server and choose whether to save the profile. Verify the host fingerprint with the administrator on first use. When the status turns Online , click the address or the server tab. In Resources , wait for the first CPU and memory samples. Saved servers on the left and SSH fields on the right. All examples use demonstration data. The switch controls the connection. Clicking a green switch disconnects the server. To enter the workspace, click its address instead."
   ],
   [
+    "index.html#git",
+    "Quick start",
+    "Explore remote code history",
+    "Once connected, select Git Graph in the sidebar. Click Browse , select a project folder and click OK , then Open repository . You can also type a remote path such as /home/train/projects/GeoOPSD . Select a commit and a file to see the line-by-line diff. Git Graph reads existing commits on the server and leaves the training code in place."
+  ],
+  [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
@@ -39,7 +45,7 @@ window.sections = [
     "install.html#server",
     "Installation",
     "Remote requirements",
-    "Basic monitoring requires Linux, SSH, Python 3 and readable /proc data. The terminal uses Bash. NVIDIA metrics require nvidia-smi on the server. Other tools can work without a GPU. File transfer requires the SFTP subsystem. Port mapping requires TCP forwarding on the SSH server. Starting TensorBoard requires Conda on the server and TensorBoard in the selected environment. Forwarding an existing service does not start another instance."
+    "Basic monitoring requires Linux, SSH, Python 3 and readable /proc data. The terminal uses Bash. NVIDIA metrics require nvidia-smi on the server. Other tools can work without a GPU. File transfer requires the SFTP subsystem. Port mapping requires TCP forwarding on the SSH server. Git Graph requires git and python3 on the server under your SSH account. Browse also uses SFTP. You can enter a known path manually. Starting TensorBoard requires Conda on the server and TensorBoard in the selected environment. Forwarding an existing service does not start another instance."
   ],
   [
     "install.html#upgrade",
@@ -63,7 +69,7 @@ window.sections = [
     "ssh.html#profiles",
     "SSH & servers",
     "Profiles and autofill",
-    "When prompted, choose whether to save the new connection. Select No for a temporary session. Saved profiles remember credentials only after successful authentication with the vault enabled. Type at least four characters in the name, address, username, port or key path field to see suggestions. You can also click an offline address on the left. Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file. Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default. Manage the credential vault and profiles"
+    "When prompted, choose whether to save the new connection. Select No for a temporary session. Saved profiles remember credentials only after successful authentication with the vault enabled. Type at least four characters in the name, address, username, port or key path field to see suggestions. You can also click an offline address on the left. Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file. Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default. See credential vault settings and adding or clearing profiles ."
   ],
   [
     "ssh.html#multiple",
@@ -75,7 +81,7 @@ window.sections = [
     "ssh.html#retry",
     "SSH & servers",
     "Reconnecting",
-    "A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. After five failures the app stops and alerts you. Adjust alert and retry settings as needed. Manual disconnects, authentication failures and host key mismatches require manual action. The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually."
+    "A red dot means at least one server is online. Windows also receives a taskbar badge request. Pending connections alone do not count. By default retries follow delays of 3, 6, 12, 24 and 48 seconds. The client stops retrying after five failures and reports each interruption at most once. Adjust alert and retry settings as needed. Manual disconnects, authentication failures and host key mismatches require manual action. The app resumes sampling and tries to restore TensorBoard tasks. Automatic ports may change. Terminals start new sessions without replaying commands. Restart incomplete transfers manually."
   ],
   [
     "resources.html#charts",
@@ -92,8 +98,8 @@ window.sections = [
   [
     "resources.html#alerts",
     "Resources & GPU radar",
-    "Set idle alerts",
-    "The default limits are 5% utilization and 1 GiB used memory. Set both thresholds and enable Idle GPU alerts . Alerts cover all online servers and respect the model and minimum free memory filters. A GPU must qualify twice in a row. It won't trigger repeated alerts while idle. Unknown utilization or memory suppresses an alert. Keep the app running, for example in the system tray. An alert does not reserve the device. Check availability before launching a job."
+    "Log idle GPUs",
+    "The default limits are 5% utilization and 1 GiB used memory. Set both thresholds and enable Log idle GPUs . The model, minimum free memory and idle thresholds apply across all online servers. After two consecutive qualifying samples, the client records the event in the server’s session log . It records each idle period once and skips samples with unknown utilization or memory. Keep the app running while monitoring. Check availability again before launching a job, as logging does not reserve a GPU."
   ],
   [
     "tensorboard.html#mode",
@@ -135,7 +141,7 @@ window.sections = [
     "processes.html#watch",
     "Processes & tasks",
     "Watch a training job",
-    "Double-click a row to watch its PID. You can also add a rule by process name, script name fragment, PID or working directory. Directory matching includes subdirectories and uses the current working directory of the process. Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing. Multiple watch rules and the selected process history Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. An alert requires two complete samples confirming exit. Low activity, changing directory or a lost connection alone cannot trigger an exit alert. Exits during a disconnect may go undetected. Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running."
+    "Double-click a row to watch its PID. You can also add a rule by process name, script name fragment, PID or working directory. Directory matching includes subdirectories and uses the current working directory of the process. Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing. Multiple watch rules and the selected process history Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s session log after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected. Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running."
   ],
   [
     "processes.html#ports",
@@ -177,13 +183,55 @@ window.sections = [
     "files.html#open",
     "Terminal & files",
     "Open a remote file",
-    "Double-click a regular file in either remote list or right-click Open with… . SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text. After saving, return to the client and let the file settle. Choose Sync to server or Not now . The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under Preferences → Files & cache ."
+    "Double-click a regular file in either remote list or right-click Open with… . SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text. After saving, return to the client and let the file settle. Choose Sync to server or Not now . The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under Preferences → Files & cache . To inspect code history, right-click a remote project folder in Terminal or File transfer and select Open in Git Graph . See branches, commits and diffs ."
   ],
   [
     "files.html#ide",
     "Terminal & files",
     "Open a remote folder",
-    "Editor selector below the remote tree, with Bash on the right In Terminal , browse to your folder on the left. Choose VS Code or PyCharm below the listing and select Open remote folder . The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use Ctrl+Shift+C and Ctrl+Shift+V for the clipboard. Ctrl+C interrupts the command. VS Code requires a valid installation on PATH, OpenSSH and Remote - SSH. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to ~/.ssh/config . Check your IDE’s SSH config and the actual connection target. PyCharm needs a valid launcher on PATH and a registered JetBrains Gateway. Initial setup may require deployment and licensing. Specify a remote PyCharm installation directory under Preferences → Remote development if needed. IDEs establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the IDE. Check disabled entries under Remote development and detect again. After changing PATH, you may need to quit and restart the app."
+    "Editor selector below the remote tree, with Bash on the right In Terminal , browse to your folder on the left. Choose VS Code or PyCharm below the listing and select Open remote folder . The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use Ctrl+Shift+C and Ctrl+Shift+V for the clipboard. Ctrl+C interrupts the command. VS Code requires OpenSSH and the Remote - SSH extension. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to ~/.ssh/config . Check your IDE’s SSH configuration and connection target. PyCharm needs a registered JetBrains Gateway. Initial setup may require deployment and licensing. You can specify a remote PyCharm installation directory in Remote development . Editors establish independent SSH sessions and may require authentication again. The client does not pass your password or private key contents to the editor."
+  ],
+  [
+    "files.html#editors",
+    "Terminal & files",
+    "Configure remote development",
+    "Check your local editors in Settings → Preferences → Remote development . When a path is blank, the client searches the environment in this order. Local editor First Second Last VS Code VSCODE_PATH VSCODE_HOME PATH PyCharm PYCHARM_PATH PYCHARM_HOME PATH Remote development detects VS Code and shows that PyCharm still needs configuration To choose a version or resolve a missing editor, click Browse and select the local executable. An explicit path takes priority. Clear it to restore automatic detection. Click Detect again to check the result. After changing environment variables, you may need to quit from the tray and restart. The optional remote IDE directory takes a Linux path on the server."
+  ],
+  [
+    "git-graph.html#open",
+    "Git Graph",
+    "Open a remote repository",
+    "Connect over SSH and select Git Graph in the server tab. Check the username and address in the top right. Enter a project folder such as /home/train/projects/GeoOPSD in Remote path , or click Browse to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder. Check Selected folder at the bottom. Click OK to fill in the path, then Open repository to read the history. Selecting GeoOPSD under projects puts its full path in the Selected folder field In Terminal or File transfer , you can also right-click a remote folder and choose Open in Git Graph . The path dropdown remembers the last 10 repository roots per saved server. Temporary connections keep paths for the current session only."
+  ],
+  [
+    "git-graph.html#graph",
+    "Git Graph",
+    "Read branches and merges",
+    "Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches. Selecting a commit on feat/amp shows changes to train.py below the sample graph Label Meaning HEAD → main The server working tree has main checked out origin/main A remote-tracking branch recorded on this server. It may lag behind the hosting service feat/amp The branch that introduced mixed precision in this example v0.4.0 A tag on the baseline commit"
+  ],
+  [
+    "git-graph.html#commits",
+    "Git Graph",
+    "Filter branches and search commits",
+    "Choose a branch from All branches to narrow the history. Type part of a commit message, author or hash to find matches on the current page. Press Enter or use the up and down arrows beside the search field to search across pages. Each page holds up to 200 commits. Use the left and right arrows next to the range, or scroll down again at the bottom of the list to load the next page."
+  ],
+  [
+    "git-graph.html#diff",
+    "Git Graph",
+    "Compare file changes",
+    "Select a commit to open Commit details . Click the copy icon beside the short hash to copy the full hash. Choose train.py on the left. The right pane shows old and new line numbers, red - lines for deletions and green + lines for additions. In the example, the training loop introduces torch.autocast . Select a merge commit and use Compare to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch. Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line."
+  ],
+  [
+    "git-graph.html#refresh",
+    "Git Graph",
+    "Refresh and read-only access",
+    "Refresh rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs fetch , pull or push or switches the checked-out branch. The graph omits uncommitted changes. To see training curves, select an event directory separately in TensorBoard ."
+  ],
+  [
+    "git-graph.html#errors",
+    "Git Graph",
+    "Troubleshoot a repository",
+    "Message or symptom What to check Path not found Verify the server, spelling and case of the remote folder. Use Browse to select it again Git repository not found The folder exists. Choose a project root containing .git . If the app finds a parent repository, verify the path and click Open parent repository Browse fails Check SFTP access for this account. If you know the path, enter it manually and click Open repository Git missing or query failed Confirm that SSH is online and the remote account can run git and python3 and read the repository This repository has no commits yet The repository opened successfully. Refresh after its first commit Repository references changed Click Refresh and select the branch and commit again Run these read-only checks in the server’s Terminal , substituting your project folder. The last command prints the repository root that contains the folder. git --version python3 --version git -C /home/train/projects/GeoOPSD rev-parse --show-toplevel"
   ],
   [
     "prompts.html#ssh",
@@ -207,13 +255,19 @@ window.sections = [
     "settings.html#language",
     "Settings, tray & logs",
     "Language and layout",
-    "Choose Simplified Chinese or English from Settings → 界面语言 / Language . Use View to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes."
+    "Choose Simplified Chinese or English from Settings → 界面语言 / Language . Use View to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes. Use Preferences → Remote development to check VS Code and PyCharm paths . In Git Graph you can also resize the history, file list and diff panes independently."
   ],
   [
     "settings.html#vault",
     "Settings, tray & logs",
     "Vault and profiles",
     "The vault is enabled by default under Settings → Preferences . Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials. Goal Action Use a temporary session Decline to save the new connection Pause vault use Disable saving and automatic use. Existing secrets remain stored. Active sessions and reconnects continue Clear only the secrets In Settings → Archives , select the profile and forget its credentials Remove the connection Delete the profile. Host fingerprints and session logs remain separate Windows protects credentials with the current user’s DPAPI. Linux uses an unlocked Secret Service keyring. For a key file, the client remembers the path and available passphrase. Keep the original file. If the vault is unavailable, enter credentials manually."
+  ],
+  [
+    "settings.html#archives",
+    "Settings, tray & logs",
+    "Manage profiles and snapshots",
+    "Go to Settings → Preferences → Archives . Select SSH profiles or Snapshots at the top left. The Archives table shows the server name, account, port, connection status and available actions Click New profile to enter connection details. To keep a temporary connection, choose Save profile on its row. Filter by name, host, user or port. Check the rows you want to remove and click Clear selected . Select all covers saved entries in the current results. Check the count again after changing filters. Deleting an active profile leaves the connection running as a temporary session. To keep the profile and remove only its credentials, use the row’s action menu. Switch to Snapshots to inspect saved monitoring data. You can select and clear snapshots independently of SSH profiles."
   ],
   [
     "settings.html#storage",
@@ -225,7 +279,7 @@ window.sections = [
     "settings.html#logs",
     "Settings, tray & logs",
     "Limit log size",
-    "Choose a server under Settings → Logs . Each host, user and SSH port combination has one logs/server-*.log covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text. The default is 1024 KiB per file , adjustable from 64 to 4096 KiB . New entries are appended and the oldest complete entries are trimmed to stay in bounds. logs/session.log contains application events and legacy logs. Manage manual snapshots and remote training event files separately."
+    "Choose a server under Settings → Logs . Each host, user and SSH port combination has one logs/server-*.log covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text. The default is 1024 KiB per file , adjustable from 64 to 4096 KiB . New entries are appended and the oldest complete entries are trimmed to stay in bounds. logs/session.log contains application events and legacy logs. Manage manual snapshots and remote training event files separately. Logs shows the selected source, storage usage, size limit and recent entries Change Size limit and click Apply . Clear logs at the top right affects the current source. Clear log cache at the bottom right affects all local logs."
   ],
   [
     "settings.html#tray",
@@ -236,14 +290,14 @@ window.sections = [
   [
     "settings.html#notifications",
     "Settings, tray & logs",
-    "Interruptions and notifications",
-    "Under Settings → Preferences → SSH connections , interruptions are timed separately per server. Each unexpected interruption produces one alert after 30 seconds by default (1–3600 seconds). Recovery notices are independent. The default is five retries (1–100), with delays capped at 48 seconds. Exhaustion produces a final failure notice. Manual disconnects are silent. SSH interruption threshold and retry limit While the window is open, the bell beside Settings collects SSH interruptions, recoveries, process exits and idle GPU alerts. A red dot on the bell means unread notifications. The dot on the application icon means at least one server is online. The notification list with a read action and a broom icon Opening the list preserves unread messages. Select a message to read it and mark only that entry as read. Choose View server if the server is still available. Mark all as read keeps the messages. The broom immediately clears read and unread messages from the list. Session logs are separate. The list retains the latest 100 messages until you quit. When minimized to the tray, alerts use system notifications. Click a notification to reopen the list. If the system blocks delivery, restore the window to check your inbox. The client has no notification timer. Overwriting files and revealing credentials still require confirmation."
+    "SSH interruptions and notifications",
+    "Click the bell next to Settings at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s session log for process exits and idle GPU events . SSH events in the inbox with a red dot on each unread card A red dot on the bell indicates unread messages. A red dot on the app icon means at least one server is online. Opening the list preserves unread messages. Click a card to mark it as read, or choose Mark all as read . Click × to close the list. The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit. With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox. Manage alerts and retries under Settings → Preferences → SSH connections . Each server has an independent timer. Manual disconnects are silent. SSH connections lets you set the interruption threshold, recovery notices and maximum retries The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch."
   ],
   [
     "settings.html#cleanup",
     "Settings, tray & logs",
-    "Clear logs and reset saved data",
-    "Open Settings → Preferences and choose one of the actions below. The confirmation defaults to Cancel . Clearing data cannot be undone. Back up anything you need to keep. Location Cleared Kept Logs → Clear log cache Local application and server logs, including pending entries Log limits, profiles and remote training events. New entries continue to be logged Archives → Reset saved data All saved SSH profiles, associated credentials, task settings and monitoring snapshots Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain Review the scope before resetting saved profiles If credentials cannot be removed, their profiles are retained. Check folder permissions and unlock your system keyring before retrying. For a single log, choose the server under Settings → Logs and click Clear logs ."
+    "Clear logs, remove saved data or reset settings",
+    "Choose an action under Settings → Preferences . The confirmation defaults to Cancel . These actions cannot be undone. Back up anything you need to keep. Location Cleared or reset Kept Logs → Clear log cache Local application and server logs, including pending entries Log limits, profiles and remote training events. New entries continue to be logged Archives → Reset saved data All saved SSH profiles, associated credentials, task settings and monitoring snapshots Active connections continue as temporary sessions. Host fingerprints, original key files, preferences, logs and remote files remain General → Reset configuration Language, theme, layout, startup, close behavior, SSH retries, editor paths, radar filters and cache preferences. Credential saving returns to its enabled default Active connections, SSH profiles, credentials, host fingerprints, snapshots, logs and size limits The confirmation lists which settings will reset and which data will remain If credentials cannot be removed, the associated profiles are retained. Check folder permissions and unlock the system keyring before trying again."
   ],
   [
     "settings.html#cache",
@@ -268,6 +322,12 @@ window.sections = [
     "Troubleshooting",
     "TensorBoard shows no curves",
     "If the page does not open , check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, inspect the listener . If the page opens without runs , verify the environment and log directory on the server. Replace the sample values below. conda activate agentopsd python -m tensorboard.main --version find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events."
+  ],
+  [
+    "help.html#git",
+    "Troubleshooting",
+    "Git Graph cannot find the repository",
+    "Check the active server tab and remote path. For Path not found , use Browse to check the folder and capitalization. For Git repository not found , choose the project root containing .git or open the parent repository when prompted. See Git Graph troubleshooting ."
   ],
   [
     "help.html#transfer",

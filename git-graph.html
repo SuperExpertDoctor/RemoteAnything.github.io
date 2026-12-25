@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Graph · RemoteAnything 使用手册</title>
+<meta name="description" content="用当前 SSH 连接查看远端分支、合并记录与文件差异。无需在本机克隆仓库。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+
+<a href="git-graph.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<h1>Git Graph</h1><p>用当前 SSH 连接查看远端分支、合并记录与文件差异。无需在本机克隆仓库。</p></div>
+
+</div>
+<article>
+<h2 id="open">打开远端仓库</h2>
+<ol>
+<li><a href="ssh.html#auth">连接服务器</a>，在对应的服务器标签页选择 <strong>Git Graph</strong>。确认右上角的用户名和地址。</li>
+<li>在 <strong>远端路径</strong> 填写项目目录，例如 <code>/home/train/projects/GeoOPSD</code>。也可以点击 <strong>浏览</strong>，通过 SFTP 选择目录。单击选中子目录，双击进入该目录。没有选中子目录时，使用当前目录。</li>
+<li>核对底部的 <strong>已选目录</strong>。点击 <strong>确定</strong> 将路径填回输入框，再点击 <strong>打开仓库</strong> 读取历史。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-git-browser.webp"><img src="assets/zh-git-browser.webp" width="630" height="550" loading="lazy" alt="在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径"></a><figcaption>在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径</figcaption></figure>
+<p>也可以在 <strong>终端</strong> 或 <strong>文件传输助手</strong> 的远端目录列表中右键点击项目文件夹，选择 <strong>使用 Git Graph 打开</strong>。每个服务器存档最多记住最近 10 个仓库根目录，可从路径下拉列表重新选择。临时连接只在本次会话保留路径。</p>
+<h2 id="graph">读懂分支和合并记录</h2>
+<p>图中每行是一条提交。沿彩色连线向下可以追溯父提交，双圈标出合并提交。提交按拓扑顺序排列，跨分支比较时请同时查看提交时间。</p>
+<figure><a class="zoom" href="assets/zh-git-graph.webp"><img src="assets/zh-git-graph.webp" width="1380" height="1030" loading="lazy" alt="演示仓库的分支图。选中 feat/amp 上的提交后，下方显示 train.py 的变化"></a><figcaption>演示仓库的分支图。选中 feat/amp 上的提交后，下方显示 train.py 的变化</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>图中标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEAD → main</code></td>
+<td>服务器工作区当前检出的是 main 分支</td>
+</tr>
+<tr>
+<td><code>origin/main</code></td>
+<td>这台服务器上记录的远程跟踪分支，可能落后于代码托管平台</td>
+</tr>
+<tr>
+<td><code>feat/amp</code></td>
+<td>演示中加入混合精度训练的分支</td>
+</tr>
+<tr>
+<td><code>v0.4.0</code></td>
+<td>指向基线提交的标签</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commits">筛选分支和搜索提交</h2>
+<p>从 <strong>全部分支</strong> 下拉列表选择分支，缩小搜索范围。输入提交说明中的关键词、作者或哈希片段即可定位本页结果。按 <strong>Enter</strong> 或点击搜索框右侧的上下箭头可跨页查找。</p>
+<p>每页最多 200 条提交。点击条数两侧的左右箭头翻页，也可以滚动到列表底部后继续向下滚动，加载下一页。</p>
+<h2 id="diff">对比文件差异</h2>
+<ol>
+<li>单击一条提交，查看下方的 <strong>提交详情</strong>。点击哈希旁的复制图标可取得完整哈希。</li>
+<li>在左侧文件列表选择 <code>train.py</code>。右侧显示修改前后的行号，红色 <code>-</code> 表示删除，绿色 <code>+</code> 表示新增。图中可以看到训练循环加入了 <code>torch.autocast</code>。</li>
+<li>要查看合并带来的变化，选择双圈提交，从 <strong>对比</strong> 切换父提交。选择第一个父提交通常可以看到合并给原分支带来的改动。</li>
+</ol>
+<p>拖动分隔线调整图、文件列表和代码区域的大小。点击详情栏右侧的箭头收起或展开。文件和差异按需读取，内存只缓存最近 8 项。二进制文件仅显示状态。一次对比最多读取 2000 个变更文件，差异预览上限为 192 KiB、4000 行、每行 2048 个字符。</p>
+<h2 id="refresh">刷新和只读范围</h2>
+<p><strong>刷新</strong> 重新读取这台服务器上已有的 Git 历史。切换筛选分支只改变显示范围。客户端不会执行 <code>fetch</code>、<code>pull</code>、<code>push</code> 或切换工作区分支。</p>
+<p>尚未提交的代码不会出现在提交图里。查看训练曲线请在 <a href="tensorboard.html#launch">TensorBoard</a> 中选择事件目录，两项功能相互独立。</p>
+<h2 id="errors">仓库打不开时怎么办</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>提示或现象</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>路径不存在</td>
+<td>核对服务器和路径大小写，使用远端目录路径。可点 <strong>浏览</strong> 重新选择</td>
+</tr>
+<tr>
+<td>未找到 Git 仓库</td>
+<td>目录存在，但找不到仓库。选择含 <code>.git</code> 的项目根目录。若提示找到了上级仓库，核对路径后点击 <strong>打开上级仓库</strong></td>
+</tr>
+<tr>
+<td>浏览失败</td>
+<td>检查该账号的 SFTP 访问权限。已知路径时，可手动输入后点击 <strong>打开仓库</strong></td>
+</tr>
+<tr>
+<td>远端未找到 Git 或无法执行查询</td>
+<td>确认 SSH 在线，远端账号可以执行 <code>git</code> 和 <code>python3</code>，且有权限读取仓库</td>
+</tr>
+<tr>
+<td>此仓库还没有提交</td>
+<td>仓库已打开。产生首个提交后再刷新</td>
+</tr>
+<tr>
+<td>仓库引用已变化</td>
+<td>点击 <strong>刷新</strong> 后重新选择分支和提交</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以在该服务器的 <strong>终端</strong> 执行以下只读检查。将示例路径替换成实际项目目录。最后一行会输出该目录所属的仓库根路径。</p>
+<pre><code class="language-bash">git --version
+python3 --version
+git -C /home/train/projects/GeoOPSD rev-parse --show-toplevel
+</code></pre>
+</article>
+<footer>
+<a href="files.html"><small>← 上一篇</small>终端与文件传输</a>
+<a class="next" href="prompts.html"><small>下一篇 →</small>Prompt Template</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

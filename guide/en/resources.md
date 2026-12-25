@@ -21,8 +21,8 @@ The first network reading needs a second sample. A gap after a counter reset or 
 
 ![Filter GPUs by model, free memory, utilization and state](shot:radar)
 
-## Set idle alerts {#alerts}
+## Log idle GPUs {#alerts}
 
-The default limits are **5%** utilization and **1 GiB** used memory. Set both thresholds and enable **Idle GPU alerts**. Alerts cover all online servers and respect the model and minimum free memory filters.
+The default limits are **5%** utilization and **1 GiB** used memory. Set both thresholds and enable **Log idle GPUs**. The model, minimum free memory and idle thresholds apply across all online servers.
 
-A GPU must qualify twice in a row. It won't trigger repeated alerts while idle. Unknown utilization or memory suppresses an alert. Keep the app running, for example in the system tray. An alert does not reserve the device. Check availability before launching a job.
+After two consecutive qualifying samples, the client records the event in the server’s [session log](settings.html#logs). It records each idle period once and skips samples with unknown utilization or memory. Keep the app running while monitoring. Check availability again before launching a job, as logging does not reserve a GPU.

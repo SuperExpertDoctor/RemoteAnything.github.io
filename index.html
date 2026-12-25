@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>快速上手 · RemoteAnything 使用手册</title>
-<meta name="description" content="从第一次 SSH 登录到查看训练曲线，在一个工作区管理多台 Linux 服务器。">
+<meta name="description" content="通过 SSH 连接 Linux 服务器，查看远端 Git 提交和 TensorBoard 训练曲线。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js"></script>
+<script defer src="search.js?v=v1.4.0"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -48,6 +48,9 @@
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 
 
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
 <h3>参考</h3>
@@ -56,18 +59,18 @@
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.3.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro hero">
-<div><div class="eyebrow">RemoteAnything <span>v1.3.0</span></div>
-<h1>快速上手</h1><p>从第一次 SSH 登录到查看训练曲线，在一个工作区管理多台 Linux 服务器。</p></div>
+<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<h1>快速上手</h1><p>通过 SSH 连接 Linux 服务器，查看远端 Git 提交和 TensorBoard 训练曲线。</p></div>
 <img src="assets/devices.webp" alt="" width="820" height="524">
 </div>
 <article>
 <h2 id="download">下载便携版</h2>
 <p>第一次使用，建议下载便携压缩包。解压到可写目录，保留 <code>_runtime</code> 文件夹。Windows 双击 <code>RemoteAnything.exe</code>，Linux 在解压目录运行 <code>./RemoteAnything</code>。</p>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.3.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.4.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>需要安装程序、DEB 或 AppImage？查看<a href="install.html">各版本区别和安装方法</a>。</p>
 <h2 id="connect">连接第一台服务器</h2>
 <p>准备好远端 Linux 服务器的 SSH 登录信息。下面用一台示例训练机演示，请替换为你自己的地址和账号。</p>
@@ -80,6 +83,9 @@
 <blockquote>
 <p><strong>开关和地址有不同用途。</strong> 点击已打开的绿色开关会断开连接。要进入工作区，点击开关左边的地址行。</p>
 </blockquote>
+<h2 id="git">查看远端代码历史</h2>
+<p>连接后，在侧栏选择 <strong><a href="git-graph.html">Git Graph</a></strong>。点击 <strong>浏览</strong>，选中项目目录并点击 <strong>确定</strong>，再点 <strong>打开仓库</strong>。也可以直接填入远端路径，例如 <code>/home/train/projects/GeoOPSD</code>。</p>
+<p>点选一条提交，再选择文件，即可查看逐行差异。Git Graph 只读取服务器上已有的提交，查看历史不会改变训练目录里的代码。</p>
 <h2 id="experiment">打开训练曲线</h2>
 <p>假设远端 Conda 环境 <code>agentopsd</code> 已安装 TensorBoard，事件文件位于 <code>/home/train/projects/GeoOPSD/tf-logs</code>。</p>
 <ol>
@@ -98,7 +104,7 @@
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#experiment">打开训练曲线</a><a href="#finish">结束本次操作</a>
+<a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#git">查看远端代码历史</a><a href="#experiment">打开训练曲线</a><a href="#finish">结束本次操作</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

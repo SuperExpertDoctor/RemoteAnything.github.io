@@ -16,7 +16,7 @@ PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resid
 
 ![Multiple watch rules and the selected process history](shot:process)
 
-Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. An alert requires two complete samples confirming exit. Low activity, changing directory or a lost connection alone cannot trigger an exit alert. Exits during a disconnect may go undetected.
+Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s [session log](settings.html#logs) after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected.
 
 Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running.
 
