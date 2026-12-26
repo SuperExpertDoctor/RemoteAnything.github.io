@@ -74,8 +74,13 @@
 
 </div>
 <article>
+<h2 id="workspace">从侧边栏打开科研工具</h2>
+<p><a href="ssh.html#auth">连接服务器</a> 后，在该服务器左侧点击 <strong>TensorBoard</strong> 下方的 <strong>科研工具</strong>。先核对右上角的服务器和 SSH 账号，再选择顶部的工具。可以直接创建独立实验，无需先添加日志目录或启动 TensorBoard。</p>
+<p>切换页面或服务器标签后，回到同一台服务器可继续填写表单。断开连接或退出前，点击 <strong>保存快照</strong> 保留记录。浏览目录和下载文件使用 SFTP，读取实验信息需要远端安装 <code>python3</code>。</p>
+<blockquote>
+<p>本页按 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main">main 分支</a> 编写。使用 v1.5.0 发行版时，请从 <strong>TensorBoard → 科研工具</strong> 打开独立窗口。该版本关闭工具窗口会停止后续调度。</p>
+</blockquote>
 <h2 id="experiments">记录一次实验</h2>
-<p><a href="ssh.html#auth">连接服务器</a> 后，打开 <strong>TensorBoard → 科研工具</strong>，核对窗口顶部的服务器和 SSH 账号。浏览远端目录和下载文件使用 SFTP，读取实验信息需要远端能运行 <code>python3</code>。</p>
 <ol>
 <li>在 <strong>实验记录 → 关联任务</strong> 选择现有任务，或选 <strong>独立实验</strong>。先保存当前填写的内容再切换任务，切换会重新填写表单。</li>
 <li>核对实验名称和 Conda 环境，补全远端路径。下面以一次训练为例，请换成自己的路径。</li>
@@ -122,7 +127,32 @@
 </tbody>
 </table></div>
 <p>填入训练进程的 <a href="processes.html#gpu">PID</a> 后移开焦点。若当前 GPU 采样中有这个进程，客户端会填入 GPU 序号。<strong>最佳准确率</strong> 可以手动填写，也可以从 <strong>指标来源</strong> 选择关联任务已读取的准确率曲线，取现有样本中的最大值。先核对运行名称和指标，尤其要区分训练集与验证集。</p>
-<p>写好备注后点击 <strong>保存快照</strong>。右侧按服务器账号列出本机最近 300 条快照。选中一条后点击 <strong>载入</strong> 恢复表单，或点 <strong>导出 JSON</strong> 保存到其他位置。填写了 Git 仓库和 PID 时，客户端会尝试记录提交、分支和进程信息。快照只保存记录和路径，代码、权重与日志需<a href="files.html#transfer">另行下载</a>。请勿在备注中填写密钥或口令。</p>
+<p>写好备注后点击 <strong>保存快照</strong>。本地快照列表按服务器账号列出最近 300 条记录。窗口较窄时，列表从表单右侧移到下方。选中一条后点击 <strong>载入</strong> 恢复表单，或点 <strong>导出 JSON</strong> 保存到其他位置。填写了 Git 仓库和 PID 时，客户端会尝试记录提交、分支和进程信息。快照只保存记录和路径，代码、权重与日志需<a href="files.html#transfer">另行下载</a>。请勿在备注中填写密钥或口令。</p>
+<figure><a class="zoom" href="assets/zh-experiments.webp"><img src="assets/zh-experiments.webp" width="1350" height="890" loading="lazy" alt="实验配置、运行指标和本地快照，使用演示数据"></a><figcaption>实验配置、运行指标和本地快照，使用演示数据</figcaption></figure>
+<h2 id="conda">查看和对比 Conda 环境</h2>
+<ol>
+<li>进入 <strong>Conda 环境</strong>，点击 <strong>列出环境</strong>。找不到 Conda 时，填写远端可执行文件路径，例如 <code>~/miniconda3/bin/conda</code>。</li>
+<li>选定 A，点击 <strong>查看 A</strong>。上方按已安装的包显示 Python、PyTorch、CUDA 和 TensorFlow 版本。<code>—</code> 表示未识别到对应包。CUDA 这一项反映环境中的包版本，驱动信息需在服务器上单独核对。</li>
+<li>选择 B，点击 <strong>对比</strong>，查看缺失的包、版本差异及 Conda 与 pip 安装来源的差异。</li>
+</ol>
+<p>两个导出按钮都使用 A。<code>environment.yml</code> 记录 Conda 和 pip 包及版本，省略私有源地址和环境变量。<code>requirements.txt</code> 从 Python 的 <code>.dist-info</code> 安装记录提取包名和版本。复现实验时还需核对软件源、系统依赖和驱动。</p>
+<figure><a class="zoom" href="assets/zh-conda.webp"><img src="assets/zh-conda.webp" width="1350" height="890" loading="lazy" alt="选择 Conda 环境，核对包版本和安装来源"></a><figcaption>选择 Conda 环境，核对包版本和安装来源</figcaption></figure>
+<h2 id="queue">按时间和 GPU 资源排队训练</h2>
+<p>每台服务器的训练队列独立调度，默认关闭。任务按加入顺序串行运行。队首条件暂未满足时，后面的任务也会等待。</p>
+<ol>
+<li>在 <strong>实验记录</strong> 核对可信的工作目录、环境、<code>.py</code> 或 <code>.sh</code> 脚本和可选配置文件。工作目录要用绝对路径或 <code>~/</code> 开头的路径，并允许写入日志。</li>
+<li>打开 <strong>训练队列</strong>，在顶部核对脚本。需要修改时点 <strong>编辑实验</strong>。GPU 留空可自动选择，或指定一个序号。设置最早启动时间（本机时间）、最少空闲显存和最高利用率。例如，空闲显存至少 4096 MiB 且利用率不超过 10%。资源检查依据最近采样，无法独占 GPU。</li>
+<li>填写附加参数，例如 <code>--epochs 30</code>，点击 <strong>加入队列</strong>。参数含空格时用引号包住。需要另一组参数时修改后再加入。每项保留加入时的设置。</li>
+<li>点击 <strong>确认并启用</strong>，逐项核对 SSH 账号、脚本、参数和资源条件，再点 <strong>允许自动启动</strong>。客户端收到新的有效 GPU 采样且条件满足后才会启动任务。</li>
+<li>选中任务查看启动信息和日志路径。标准输出与错误写入工作目录下的 <code>training-*.log</code>。当前任务成功退出后，队列等待新的 GPU 采样再检查下一项。</li>
+</ol>
+<p><strong>切换页面、切换服务器标签或最小化到托盘后，已启用的队列仍会调度。</strong> 需要阻止后续任务启动时，点击 <strong>暂停调度</strong>。断开 SSH 或退出客户端也会停止后续调度，已启动的远端进程可以继续运行。</p>
+<p>重连不会自动重放队列。遇到失败、断线或状态不明时，先核对日志和<a href="processes.html#end">远端进程</a>，避免重复启动。</p>
+<figure><a class="zoom" href="assets/zh-queue.webp"><img src="assets/zh-queue.webp" width="1350" height="890" loading="lazy" alt="三个待调度的训练任务，选中一项可核对启动命令"></a><figcaption>三个待调度的训练任务，选中一项可核对启动命令</figcaption></figure>
+<h2 id="distributed">核对分布式训练进程</h2>
+<p>进入 <strong>分布式训练</strong>，点击 <strong>检查进程</strong>，按 Master 地址和端口核对 PID、Rank、Local、World、可见 GPU 和 Slurm 作业号。这里只检查当前服务器上属于该 SSH 用户、且暴露相应环境字段的进程。</p>
+<p>多机训练时，在每台服务器上分别检查。单台主机显示的进程数可能小于 World。列表为空时，先在<a href="processes.html#watch">进程监视</a>中确认训练是否仍在运行，再检查启动器是否设置了分布式训练字段。</p>
+<figure><a class="zoom" href="assets/zh-distributed.webp"><img src="assets/zh-distributed.webp" width="1350" height="890" loading="lazy" alt="通过 Rank 和可见 GPU 核对本机分布式进程"></a><figcaption>通过 Rank 和可见 GPU 核对本机分布式进程</figcaption></figure>
 <h2 id="checkpoints">下载权重或生成恢复命令</h2>
 <p>在 <strong>权重管理</strong> 选择目录，点击 <strong>扫描</strong>。列表只读取当前层的常见权重文件，按修改时间从新到旧排列。顶部显示总大小和已选大小。找不到某次训练的权重时，进入它的子目录再扫描。</p>
 <ul>
@@ -130,6 +160,7 @@
 <li>选择一个或多个文件，点 <strong>下载</strong>，指定本机目录。如果有同名文件，请改用空目录或使用<a href="files.html#conflict">文件传输助手</a>处理冲突。</li>
 <li>在 <strong>实验记录</strong> 填好训练脚本，选中一个权重后点 <strong>恢复命令</strong>。核对环境、目录和脚本是否接受 <code>--config</code>、<code>--resume</code>，按需编辑再复制。复制命令不会启动训练。</li>
 </ul>
+<figure><a class="zoom" href="assets/zh-weights.webp"><img src="assets/zh-weights.webp" width="1350" height="890" loading="lazy" alt="扫描权重目录后核对文件大小和保护状态"></a><figcaption>扫描权重目录后核对文件大小和保护状态</figcaption></figure>
 <h2 id="cleanup">清理旧权重</h2>
 <p><strong>确认后会永久删除远端文件。</strong> 先下载需要保留的副本。<code>.bin</code>、<code>.h5</code> 和 <code>.hdf5</code> 也可能是数据文件，请逐项核对用途。</p>
 <ol>
@@ -138,15 +169,8 @@
 <li>确认后查看已删除和跳过的数量，再次 <strong>扫描</strong> 核实结果。若中途断线，重连后先检查目录。</li>
 </ol>
 <p>客户端会保留手动标记的文件、名称含 <code>best</code>、<code>last</code>、<code>latest</code> 等标记的文件、最新权重、链接关联的文件和两分钟内更新的文件。删除前会重新检查文件身份和占用情况。文件已变化、仍被占用或服务器文件系统无法提供独占文件租约时，会跳过该文件。</p>
-<h2 id="conda">查看和对比 Conda 环境</h2>
-<ol>
-<li>进入 <strong>Conda 环境</strong>，点击 <strong>列出环境</strong>。找不到 Conda 时，填写远端可执行文件路径，例如 <code>~/miniconda3/bin/conda</code>。</li>
-<li>选定 A，点击 <strong>查看 A</strong>。上方按已安装的包显示 Python、PyTorch、CUDA 和 TensorFlow 版本。<code>—</code> 表示未识别到对应包。CUDA 这一项反映环境中的包版本，驱动信息需在服务器上单独核对。</li>
-<li>选择 B，点击 <strong>对比</strong>，查看缺失的包、版本差异及 Conda 与 pip 安装来源的差异。</li>
-</ol>
-<p>两个导出按钮都使用 A。<code>environment.yml</code> 记录 Conda 和 pip 包及版本，省略私有源地址和环境变量。<code>requirements.txt</code> 从 Python 的 <code>.dist-info</code> 安装记录提取包名和版本。复现实验时还需核对软件源、系统依赖和驱动。</p>
 <h2 id="datasets">预览科研数据</h2>
-<p>在 <strong>数据与图像</strong> 将远端文件路径填入 A，点击 <strong>预览</strong>。也可在终端或文件传输助手的远端文件列表中右键选择 <strong>科研文件预览</strong>。缺少读取模块时，点击 <strong>查找 Conda 环境</strong>，从 <strong>远端 Python</strong> 选择装有相应模块的可信环境，再次预览。</p>
+<p>在 <strong>数据与图像</strong> 将远端文件路径填入 A，点击 <strong>预览</strong>。也可在终端或文件传输助手的远端文件列表中右键选择 <strong>科研文件预览</strong>。缺少读取模块时，点击 <strong>查找环境</strong>，从 <strong>远端 Python</strong> 选择装有相应模块的可信环境，再次预览。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -185,19 +209,7 @@
 <li>切换到 <strong>滑动对比</strong>，拖动滑块移动分界线。两张图按中心对齐，比较像素差异前应先核对尺寸和位置。</li>
 <li>点击 <strong>适应</strong> 重置视图。<strong>导出 PNG</strong> 保存当前窗口中可见的对比区域，保留缩放和分界线位置。需要原图时请另行下载。</li>
 </ul>
-<h2 id="distributed">核对分布式训练进程</h2>
-<p>进入 <strong>分布式训练</strong>，点击 <strong>检查进程</strong>，按 Master 地址和端口核对 PID、Rank、Local、World、可见 GPU 和 Slurm 作业号。这里只检查当前服务器上属于该 SSH 用户、且暴露相应环境字段的进程。</p>
-<p>多机训练时，在每台服务器上分别检查。单台主机显示的进程数可能小于 World。列表为空时，先在<a href="processes.html#watch">进程监视</a>中确认训练是否仍在运行，再检查启动器是否设置了分布式训练字段。</p>
-<h2 id="queue">按时间和 GPU 资源排队训练</h2>
-<p>队列默认关闭，只在当前科研工具窗口和 SSH 连接中有效。任务按加入顺序串行运行。队首条件暂未满足时，后面的任务也会等待。</p>
-<ol>
-<li>在 <strong>实验记录</strong> 核对可信的工作目录、环境、<code>.py</code> 或 <code>.sh</code> 脚本和可选配置文件。工作目录要用绝对路径或 <code>~/</code> 开头的路径，并允许写入日志。</li>
-<li>打开 <strong>训练队列</strong>。GPU 留空可自动选择，或指定一个序号。设置最早启动时间（本机时间）、最少空闲显存和最高利用率。例如，空闲显存至少 4096 MiB 且利用率不超过 10%。资源检查依据最近采样，无法独占 GPU。</li>
-<li>填写附加参数，例如 <code>--epochs 30</code>，点击 <strong>加入队列</strong>。参数含空格时用引号包住。需要另一组参数时修改后再加入。每项保留加入时的设置。</li>
-<li>点击 <strong>确认并启用</strong>，逐项核对 SSH 账号、脚本、参数和资源条件，再点 <strong>允许自动启动</strong>。客户端收到新的有效 GPU 采样且条件满足后才会启动任务。</li>
-<li>选中任务查看启动信息和日志路径。标准输出与错误写入工作目录下的 <code>training-*.log</code>。当前任务成功退出后，队列等待新的 GPU 采样再检查下一项。</li>
-</ol>
-<p><strong>暂停调度</strong>、关闭窗口或断开 SSH 会阻止后续任务启动。已启动的远端进程可以继续运行。遇到失败、连接中断或状态不明时，请先核对日志和<a href="processes.html#end">远端进程</a>，避免重复启动。重连不会自动重放队列。</p>
+<figure><a class="zoom" href="assets/zh-swipe.webp"><img src="assets/zh-swipe.webp" width="1350" height="890" loading="lazy" alt="拖动分界线，对比同一场景的两张点云图"></a><figcaption>拖动分界线，对比同一场景的两张点云图</figcaption></figure>
 </article>
 <footer>
 <a href="tensorboard.html"><small>← 上一篇</small>TensorBoard</a>
@@ -206,7 +218,7 @@
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#experiments">记录一次实验</a><a href="#checkpoints">下载权重或生成恢复命令</a><a href="#cleanup">清理旧权重</a><a href="#conda">查看和对比 Conda 环境</a><a href="#datasets">预览科研数据</a><a href="#images">对比两张图片</a><a href="#distributed">核对分布式训练进程</a><a href="#queue">按时间和 GPU 资源排队训练</a>
+<a href="#workspace">从侧边栏打开科研工具</a><a href="#experiments">记录一次实验</a><a href="#conda">查看和对比 Conda 环境</a><a href="#queue">按时间和 GPU 资源排队训练</a><a href="#distributed">核对分布式训练进程</a><a href="#checkpoints">下载权重或生成恢复命令</a><a href="#cleanup">清理旧权重</a><a href="#datasets">预览科研数据</a><a href="#images">对比两张图片</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

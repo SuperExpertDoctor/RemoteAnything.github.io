@@ -74,7 +74,7 @@
 <img src="../assets/devices.webp" alt="" width="820" height="524">
 </div>
 <article>
-<p>RemoteAnything v1.5.0 adds a <a href="tensorboard.html#dashboard">training dashboard</a>, <a href="research.html">research tools</a> and <a href="mobile.html">mobile clients</a>. The desktop app supports English and Chinese.</p>
+<p>This guide covers the RemoteAnything desktop app on <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main">main</a> and the <a href="mobile.html">mobile clients</a>. The downloads below are for v1.5.0. Some controls differ from the latest screenshots.</p>
 <h2 id="download">Choose a download</h2>
 <p>For a first run, extract the portable archive into a writable folder and keep <code>_runtime</code> beside the executable. Double-click <code>RemoteAnything.exe</code> on Windows or run <code>./RemoteAnything</code> from the extracted directory on Linux.</p>
 <p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
@@ -96,10 +96,12 @@
 <h2 id="experiment">Open training charts</h2>
 <ol>
 <li>On the server tab open <strong>TensorBoard → Add log directory</strong>. Enter a remote log path such as <code>/home/train/projects/GeoOPSD/tf-logs</code>.</li>
-<li>Click <strong>Scan and preview</strong>, check the metrics and save. Choose a run and metric on the <strong>Dashboard</strong>.</li>
+<li>Click <strong>Scan and preview</strong>, check the metrics and save. <a href="tensorboard.html#filters">Filter runs and metrics</a> on the <strong>Dashboard</strong>.</li>
 <li>For the full TensorBoard UI, enter the Conda environment, switch to <strong>TensorBoard link</strong> and start the service. Once ready, click <strong>Open in browser</strong>.</li>
 </ol>
 <p>If the service is already running, <a href="tensorboard.html#forward">forward the existing instance</a>. If charts are empty, <a href="help.html#events">check the event files</a>.</p>
+<h2 id="research">Record experiments and schedule training</h2>
+<p>Select <a href="research.html#workspace">Research tools</a> in the server sidebar to save an experiment or <a href="research.html#conda">compare Conda environments</a>. To schedule training, review the GPU requirements in the <a href="research.html#queue">job queue</a> before enabling it. Scheduling continues when you leave the page.</p>
 <h2 id="finish">Finish a session</h2>
 <p>Click <strong>×</strong> on the main window and choose <strong>Minimize to system tray</strong> to keep monitoring. To stop the app, choose <strong>Quit</strong> from the tray menu. Closing a server tab only hides that workspace.</p>
 </article>
@@ -110,7 +112,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#git">Explore remote code history</a><a href="#experiment">Open training charts</a><a href="#finish">Finish a session</a>
+<a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#git">Explore remote code history</a><a href="#experiment">Open training charts</a><a href="#research">Record experiments and schedule training</a><a href="#finish">Finish a session</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

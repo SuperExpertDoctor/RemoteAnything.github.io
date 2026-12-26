@@ -74,8 +74,13 @@
 
 </div>
 <article>
+<h2 id="workspace">Open Research tools from the sidebar</h2>
+<p><a href="ssh.html#auth">Connect over SSH</a> and select <strong>Research tools</strong> just below <strong>TensorBoard</strong> in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard.</p>
+<p>When you switch pages or server tabs, return to the same server to continue editing. Click <strong>Save snapshot</strong> before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires <code>python3</code> on the server.</p>
+<blockquote>
+<p>This guide follows the <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main">main branch</a>. In release v1.5.0, open <strong>TensorBoard → Research tools</strong> in a separate window. Closing that window stops further launches in that version.</p>
+</blockquote>
 <h2 id="experiments">Record an experiment</h2>
-<p><a href="ssh.html#auth">Connect to the server</a>, open <strong>TensorBoard → Research tools</strong>, and check the server and SSH account at the top of the window. Browsing folders and downloading files use SFTP. Collecting remote metadata requires <code>python3</code> on the server.</p>
 <ol>
 <li>In <strong>Experiments → Linked task</strong>, choose a task or select <strong>Independent experiment</strong>. Save any edits before switching tasks because the selection repopulates the form.</li>
 <li>Check the experiment name and Conda environment. Replace the example paths below with paths on your server.</li>
@@ -90,7 +95,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Work folder</td>
+<td>Working directory</td>
 <td><code>/home/train/projects/GeoOPSD</code></td>
 <td>Starting directory for training. Relative script and config paths resolve from here</td>
 </tr>
@@ -105,7 +110,7 @@
 <td>Passed to the script with <code>--config</code> when filled in</td>
 </tr>
 <tr>
-<td>Log folder</td>
+<td>Log directory</td>
 <td><code>/home/train/projects/GeoOPSD/tf-logs</code></td>
 <td>Links the experiment to TensorBoard event files</td>
 </tr>
@@ -117,27 +122,13 @@
 <tr>
 <td>Git repository</td>
 <td><code>/home/train/repos/GeoOPSD</code></td>
-<td>Can point to a separate checkout. Click <strong>Open Git</strong> to inspect <a href="git-graph.html#graph">its history</a></td>
+<td>Can point to a separate checkout. Click <strong>Open repository</strong> to inspect <a href="git-graph.html#graph">its history</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>Enter the training <a href="processes.html#gpu">PID</a> and leave the field. If the current GPU sample contains that process, the app fills in its GPU indices. Enter <strong>Best accuracy</strong> manually or choose an accuracy series under <strong>Metric</strong> to use the highest value among the loaded samples. Check the run and tag first, especially when both training and validation accuracy are available.</p>
-<p>Add your notes and click <strong>Save snapshot</strong>. The list shows the latest 300 local snapshots for this server account. Select a snapshot and click <strong>Load</strong> to restore its fields or <strong>Export JSON</strong> to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. <a href="files.html#transfer">Download</a> code, weights and logs separately. Keep passwords and keys out of your notes.</p>
-<h2 id="checkpoints">Download checkpoints or prepare a resume command</h2>
-<p>In <strong>Checkpoints</strong>, select a folder and click <strong>Scan</strong>. The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again.</p>
-<ul>
-<li>Select files and click <strong>Toggle best</strong> to protect them during cleanup on this computer. Click again to remove the local mark.</li>
-<li>Select one or more files, click <strong>Download</strong> and choose a local folder. If names conflict, choose an empty folder or use <a href="files.html#conflict">File transfer</a> to resolve them.</li>
-<li>Fill in the script under <strong>Experiments</strong>, select one checkpoint and click <strong>Resume command</strong>. Check the environment, work folder and whether the script accepts <code>--config</code> and <code>--resume</code>. Edit the command as needed before copying it. Run the command yourself in a terminal when ready.</li>
-</ul>
-<h2 id="cleanup">Clean up old checkpoints</h2>
-<p><strong>Confirmation permanently deletes remote files.</strong> Download anything you need to keep first. Check the purpose of each file, particularly <code>.bin</code>, <code>.h5</code> and <code>.hdf5</code> files that may hold datasets.</p>
-<ol>
-<li>Scan the folder again, select older files with <strong>Ctrl</strong> or <strong>Shift</strong>, and click <strong>Clean selected</strong>. A batch can include 1 to 100 unprotected files.</li>
-<li>Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose <strong>Cancel</strong> if anything is unclear.</li>
-<li>After confirmation, review the deleted and skipped counts. Click <strong>Scan</strong> again to verify the result. If the connection drops, check the folder after reconnecting.</li>
-</ol>
-<p>Cleanup protects local best marks, names containing labels such as <code>best</code>, <code>last</code> or <code>latest</code>, the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease.</p>
+<p>Add your notes and click <strong>Save snapshot</strong>. The list shows the latest 300 local snapshots for this server account. In narrow windows the list moves below the form. Select a snapshot and click <strong>Load</strong> to restore its fields or <strong>Export JSON</strong> to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. <a href="files.html#transfer">Download</a> code, weights and logs separately. Keep passwords and keys out of your notes.</p>
+<figure><a class="zoom" href="../assets/en-experiments.webp"><img src="../assets/en-experiments.webp" width="1350" height="890" loading="lazy" alt="Experiment settings, metrics and local snapshots with sample data"></a><figcaption>Experiment settings, metrics and local snapshots with sample data</figcaption></figure>
 <h2 id="conda">Inspect and compare Conda environments</h2>
 <ol>
 <li>Open <strong>Conda</strong> and click <strong>List environments</strong>. If detection fails, enter the remote executable path, such as <code>~/miniconda3/bin/conda</code>.</li>
@@ -145,8 +136,41 @@
 <li>Choose B and click <strong>Compare</strong> to see missing packages, version differences and changes between pip and Conda installations.</li>
 </ol>
 <p>Both export buttons use A. <code>environment.yml</code> lists Conda and pip packages with version pins and omits private channel URLs and environment variables. <code>requirements.txt</code> lists Python packages and versions from installed <code>.dist-info</code> metadata. Check package sources, system dependencies and drivers separately when reproducing a run.</p>
+<figure><a class="zoom" href="../assets/en-conda.webp"><img src="../assets/en-conda.webp" width="1350" height="890" loading="lazy" alt="Check package versions and sources for the selected Conda environment"></a><figcaption>Check package versions and sources for the selected Conda environment</figcaption></figure>
+<h2 id="queue">Queue training by time and GPU availability</h2>
+<p>Each server has its own queue. Scheduling starts disabled. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible.</p>
+<ol>
+<li>Under <strong>Experiments</strong>, verify the trusted work folder, environment, <code>.py</code> or <code>.sh</code> script and optional config file. Use an absolute work path or one starting with <code>~/</code>. The account needs permission to write logs there.</li>
+<li>Open <strong>Job queue</strong> and check the script at the top. Use <strong>Edit experiment</strong> to change it. Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU.</li>
+<li>Enter any additional arguments, such as <code>--epochs 30</code>, then click <strong>Add to queue</strong>. Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it.</li>
+<li>Click <strong>Review and enable</strong>. Check the SSH account, scripts, arguments and resource conditions, then click <strong>Allow launches</strong>. The client waits for a fresh, valid GPU sample that meets the conditions.</li>
+<li>Select a job to see launch details and the log path. The process writes standard output and errors to <code>training-*.log</code> in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry.</li>
+</ol>
+<p><strong>An enabled queue keeps running when you switch pages or servers, or minimize to the system tray.</strong> Click <strong>Pause queue</strong> to prevent further launches. Disconnecting SSH or quitting the app also stops scheduling. Jobs already running on the server can continue.</p>
+<p>Reconnecting never replays the queue automatically. After a failure or disconnection, check the log and <a href="processes.html#end">remote processes</a> before starting another copy.</p>
+<figure><a class="zoom" href="../assets/en-queue.webp"><img src="../assets/en-queue.webp" width="1350" height="890" loading="lazy" alt="Three queued jobs with the launch command for the selected job"></a><figcaption>Three queued jobs with the launch command for the selected job</figcaption></figure>
+<h2 id="distributed">Inspect distributed workers</h2>
+<p>Open <strong>Distributed</strong> and click <strong>Inspect ranks</strong>. Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields.</p>
+<p>For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check <a href="processes.html#watch">Process monitoring</a> to confirm the job is running, then check which training fields the launcher sets.</p>
+<figure><a class="zoom" href="../assets/en-distributed.webp"><img src="../assets/en-distributed.webp" width="1350" height="890" loading="lazy" alt="Check local workers by rank and visible GPU"></a><figcaption>Check local workers by rank and visible GPU</figcaption></figure>
+<h2 id="checkpoints">Download checkpoints or prepare a resume command</h2>
+<p>In <strong>Checkpoints</strong>, select a folder and click <strong>Scan</strong>. The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again.</p>
+<ul>
+<li>Select files and click <strong>Toggle best</strong> to protect them during cleanup on this computer. Click again to remove the local mark.</li>
+<li>Select one or more files, click <strong>Download</strong> and choose a local folder. If names conflict, choose an empty folder or use <a href="files.html#conflict">File transfer</a> to resolve them.</li>
+<li>Fill in the script under <strong>Experiments</strong>, select one checkpoint and click <strong>Resume command</strong>. Check the environment, work folder and whether the script accepts <code>--config</code> and <code>--resume</code>. Edit the command as needed before copying it. Run the command yourself in a terminal when ready.</li>
+</ul>
+<figure><a class="zoom" href="../assets/en-weights.webp"><img src="../assets/en-weights.webp" width="1350" height="890" loading="lazy" alt="Review file sizes and protection status after a checkpoint scan"></a><figcaption>Review file sizes and protection status after a checkpoint scan</figcaption></figure>
+<h2 id="cleanup">Clean up old checkpoints</h2>
+<p><strong>Confirmation permanently deletes remote files.</strong> Download anything you need to keep first. Check the purpose of each file, particularly <code>.bin</code>, <code>.h5</code> and <code>.hdf5</code> files that may hold datasets.</p>
+<ol>
+<li>Scan the folder again, select older files with <strong>Ctrl</strong> or <strong>Shift</strong>, and click <strong>Clear selected</strong>. A batch can include 1 to 100 unprotected files.</li>
+<li>Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose <strong>Cancel</strong> if anything is unclear.</li>
+<li>After confirmation, review the deleted and skipped counts. Click <strong>Scan</strong> again to verify the result. If the connection drops, check the folder after reconnecting.</li>
+</ol>
+<p>Cleanup protects local best marks, names containing labels such as <code>best</code>, <code>last</code> or <code>latest</code>, the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease.</p>
 <h2 id="datasets">Preview research data</h2>
-<p>In <strong>Data and images</strong>, enter a remote path in A and click <strong>Preview</strong>. You can also right-click a file in the remote list in Terminal or File transfer and select <strong>Research preview</strong>. If a reader module is missing, click <strong>Find Conda environments</strong>, select a trusted environment with the module under <strong>Remote Python</strong>, and retry.</p>
+<p>In <strong>Data &amp; images</strong>, enter a remote path in A and click <strong>Preview</strong>. You can also right-click a file in the remote list in Terminal or File transfer and select <strong>Research preview</strong>. If a reader module is missing, click <strong>Find environments</strong>, select a trusted environment with the module under <strong>Remote Python</strong>, and retry.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -185,19 +209,7 @@
 <li>Choose <strong>Swipe</strong> and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences.</li>
 <li>Click <strong>Fit</strong> to reset the view. <strong>Export PNG</strong> saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies.</li>
 </ul>
-<h2 id="distributed">Inspect distributed workers</h2>
-<p>Open <strong>Distributed</strong> and click <strong>Inspect ranks</strong>. Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields.</p>
-<p>For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check <a href="processes.html#watch">Process monitoring</a> to confirm the job is running, then check which training fields the launcher sets.</p>
-<h2 id="queue">Queue training by time and GPU availability</h2>
-<p>Scheduling starts disabled. The queue belongs to the current Research tools window and SSH session. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible.</p>
-<ol>
-<li>Under <strong>Experiments</strong>, verify the trusted work folder, environment, <code>.py</code> or <code>.sh</code> script and optional config file. Use an absolute work path or one starting with <code>~/</code>. The account needs permission to write logs there.</li>
-<li>Open <strong>Queue</strong>. Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU.</li>
-<li>Enter any additional arguments, such as <code>--epochs 30</code>, then click <strong>Add to queue</strong>. Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it.</li>
-<li>Click <strong>Review and enable</strong>. Check the SSH account, scripts, arguments and resource conditions, then click <strong>Allow launches</strong>. The client waits for a fresh, valid GPU sample that meets the conditions.</li>
-<li>Select a job to see launch details and the log path. The process writes standard output and errors to <code>training-*.log</code> in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry.</li>
-</ol>
-<p>Click <strong>Pause queue</strong> to prevent further launches. Closing the window or disconnecting SSH also stops scheduling. Processes already started can continue running on the server. After a failure, disconnection or uncertain status, check the log and <a href="processes.html#end">remote processes</a> before starting another copy. Reconnecting never replays the queue automatically.</p>
+<figure><a class="zoom" href="../assets/en-swipe.webp"><img src="../assets/en-swipe.webp" width="1350" height="890" loading="lazy" alt="Drag the divider to compare two point cloud images of the same scene"></a><figcaption>Drag the divider to compare two point cloud images of the same scene</figcaption></figure>
 </article>
 <footer>
 <a href="tensorboard.html"><small>← Previous</small>TensorBoard</a>
@@ -206,7 +218,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#experiments">Record an experiment</a><a href="#checkpoints">Download checkpoints or prepare a resume command</a><a href="#cleanup">Clean up old checkpoints</a><a href="#conda">Inspect and compare Conda environments</a><a href="#datasets">Preview research data</a><a href="#images">Compare two images</a><a href="#distributed">Inspect distributed workers</a><a href="#queue">Queue training by time and GPU availability</a>
+<a href="#workspace">Open Research tools from the sidebar</a><a href="#experiments">Record an experiment</a><a href="#conda">Inspect and compare Conda environments</a><a href="#queue">Queue training by time and GPU availability</a><a href="#distributed">Inspect distributed workers</a><a href="#checkpoints">Download checkpoints or prepare a resume command</a><a href="#cleanup">Clean up old checkpoints</a><a href="#datasets">Preview research data</a><a href="#images">Compare two images</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

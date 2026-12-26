@@ -44,6 +44,8 @@ Double-click a regular file in either remote list or right-click **Open with…*
 
 After saving, return to the client and let the file settle. Choose **Sync to server** or **Not now**. The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under **Preferences → Files & cache**.
 
+To inspect arrays, tables or images, right-click a remote file and choose **Research preview**. The app opens [Data & images](research.html#datasets) on the same server, fills in A, clears B and starts the preview. Add a second image in B for a [swipe comparison](research.html#images).
+
 To inspect code history, right-click a remote project folder in Terminal or File transfer and select **Open in Git Graph**. See [branches, commits and diffs](git-graph.html#graph).
 
 ## Open a remote folder {#ide}

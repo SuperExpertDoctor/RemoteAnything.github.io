@@ -2,6 +2,8 @@
 
 从 **设置 → 界面语言 / Language** 选择简体中文或 English。**视图** 菜单可切换主题和恢复默认布局。拖动分隔线可调整侧栏、终端、文件传输和服务器管理区的大小。
 
+点击主导航上方的 **收起侧边栏** 可切换到图标导航。点击同一位置的 **展开侧边栏** 恢复宽度。TensorBoard 的[筛选栏](tensorboard.html#filters)可以单独折叠。两处折叠设置都会保留到下次启动。
+
 在 **偏好设置 → 远程开发** 可检查 [VS Code 和 PyCharm 的路径](files.html#editors)。在 [Git Graph](git-graph.html#diff) 中还可单独调整提交图、文件列表和差异区域的大小。
 
 ## 字体与在线红点 {#fonts}

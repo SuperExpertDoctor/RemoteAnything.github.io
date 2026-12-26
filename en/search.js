@@ -21,7 +21,13 @@ window.sections = [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
-    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Choose a run and metric on the Dashboard . For the full TensorBoard UI, enter the Conda environment, switch to TensorBoard link and start the service. Once ready, click Open in browser . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Filter runs and metrics on the Dashboard . For the full TensorBoard UI, enter the Conda environment, switch to TensorBoard link and start the service. Once ready, click Open in browser . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+  ],
+  [
+    "index.html#research",
+    "Quick start",
+    "Record experiments and schedule training",
+    "Select Research tools in the server sidebar to save an experiment or compare Conda environments . To schedule training, review the GPU requirements in the job queue before enabling it. Scheduling continues when you leave the page."
   ],
   [
     "index.html#finish",
@@ -117,7 +123,13 @@ window.sections = [
     "tensorboard.html#dashboard",
     "TensorBoard",
     "Dashboard",
-    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Switch folders with the top selector and copy the full path from the line underneath. Training loss, validation accuracy, learning rate and validation loss for two sample runs Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use TensorBoard link for images, histograms or other plugins. Switching views keeps running tunnels open."
+    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Switch folders with the top selector and copy the full path from the line underneath. Training loss, validation accuracy, learning rate and validation loss for two sample runs Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use TensorBoard link for images, histograms or other plugins. Switching views keeps running tunnels open."
+  ],
+  [
+    "tensorboard.html#filters",
+    "TensorBoard",
+    "Filter metrics and collapse the sidebar",
+    "If the run and metric pane is hidden, click Filters . Select the runs to compare and search by name or tag. For example, loss matches both train/loss and val/loss . Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position. Click Filters to hide the pane. Click Collapse sidebar at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart. Four wider charts with the navigation sidebar collapsed and the filters hidden"
   ],
   [
     "tensorboard.html#compare",
@@ -141,7 +153,7 @@ window.sections = [
     "tensorboard.html#launch",
     "TensorBoard",
     "Start a new instance",
-    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start on the TensorBoard link tab. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. A running experiment with its port mapping, log folder and process status"
+    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start on the TensorBoard link tab. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. Browser URL, Conda environment, port mapping and log directory"
   ],
   [
     "tensorboard.html#forward",
@@ -162,52 +174,58 @@ window.sections = [
     "Select Connection guide for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port."
   ],
   [
+    "research.html#workspace",
+    "Research tools",
+    "Open Research tools from the sidebar",
+    "Connect over SSH and select Research tools just below TensorBoard in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard. When you switch pages or server tabs, return to the same server to continue editing. Click Save snapshot before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires python3 on the server. This guide follows the main branch . In release v1.5.0, open TensorBoard → Research tools in a separate window. Closing that window stops further launches in that version."
+  ],
+  [
     "research.html#experiments",
     "Research tools",
     "Record an experiment",
-    "Connect to the server , open TensorBoard → Research tools , and check the server and SSH account at the top of the window. Browsing folders and downloading files use SFTP. Collecting remote metadata requires python3 on the server. In Experiments → Linked task , choose a task or select Independent experiment . Save any edits before switching tasks because the selection repopulates the form. Check the experiment name and Conda environment. Replace the example paths below with paths on your server. Field Example How the app uses it Work folder /home/train/projects/GeoOPSD Starting directory for training. Relative script and config paths resolve from here Script train.py Entry point for the resume command and queue Config file configs/train.yaml Passed to the script with --config when filled in Log folder /home/train/projects/GeoOPSD/tf-logs Links the experiment to TensorBoard event files Weights /home/train/checkpoints/run-01 Shared with the folder in Checkpoints Git repository /home/train/repos/GeoOPSD Can point to a separate checkout. Click Open Git to inspect its history Enter the training PID and leave the field. If the current GPU sample contains that process, the app fills in its GPU indices. Enter Best accuracy manually or choose an accuracy series under Metric to use the highest value among the loaded samples. Check the run and tag first, especially when both training and validation accuracy are available. Add your notes and click Save snapshot . The list shows the latest 300 local snapshots for this server account. Select a snapshot and click Load to restore its fields or Export JSON to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. Download code, weights and logs separately. Keep passwords and keys out of your notes."
-  ],
-  [
-    "research.html#checkpoints",
-    "Research tools",
-    "Download checkpoints or prepare a resume command",
-    "In Checkpoints , select a folder and click Scan . The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again. Select files and click Toggle best to protect them during cleanup on this computer. Click again to remove the local mark. Select one or more files, click Download and choose a local folder. If names conflict, choose an empty folder or use File transfer to resolve them. Fill in the script under Experiments , select one checkpoint and click Resume command . Check the environment, work folder and whether the script accepts --config and --resume . Edit the command as needed before copying it. Run the command yourself in a terminal when ready."
-  ],
-  [
-    "research.html#cleanup",
-    "Research tools",
-    "Clean up old checkpoints",
-    "Confirmation permanently deletes remote files. Download anything you need to keep first. Check the purpose of each file, particularly .bin , .h5 and .hdf5 files that may hold datasets. Scan the folder again, select older files with Ctrl or Shift , and click Clean selected . A batch can include 1 to 100 unprotected files. Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose Cancel if anything is unclear. After confirmation, review the deleted and skipped counts. Click Scan again to verify the result. If the connection drops, check the folder after reconnecting. Cleanup protects local best marks, names containing labels such as best , last or latest , the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease."
+    "In Experiments → Linked task , choose a task or select Independent experiment . Save any edits before switching tasks because the selection repopulates the form. Check the experiment name and Conda environment. Replace the example paths below with paths on your server. Field Example How the app uses it Working directory /home/train/projects/GeoOPSD Starting directory for training. Relative script and config paths resolve from here Script train.py Entry point for the resume command and queue Config file configs/train.yaml Passed to the script with --config when filled in Log directory /home/train/projects/GeoOPSD/tf-logs Links the experiment to TensorBoard event files Weights /home/train/checkpoints/run-01 Shared with the folder in Checkpoints Git repository /home/train/repos/GeoOPSD Can point to a separate checkout. Click Open repository to inspect its history Enter the training PID and leave the field. If the current GPU sample contains that process, the app fills in its GPU indices. Enter Best accuracy manually or choose an accuracy series under Metric to use the highest value among the loaded samples. Check the run and tag first, especially when both training and validation accuracy are available. Add your notes and click Save snapshot . The list shows the latest 300 local snapshots for this server account. In narrow windows the list moves below the form. Select a snapshot and click Load to restore its fields or Export JSON to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. Download code, weights and logs separately. Keep passwords and keys out of your notes. Experiment settings, metrics and local snapshots with sample data"
   ],
   [
     "research.html#conda",
     "Research tools",
     "Inspect and compare Conda environments",
-    "Open Conda and click List environments . If detection fails, enter the remote executable path, such as ~/miniconda3/bin/conda . Choose A and click Inspect A . The summary identifies Python, PyTorch, CUDA and TensorFlow versions from installed packages. A dash means no matching package was identified. The CUDA value describes packages in this environment. Check the server driver separately. Choose B and click Compare to see missing packages, version differences and changes between pip and Conda installations. Both export buttons use A. environment.yml lists Conda and pip packages with version pins and omits private channel URLs and environment variables. requirements.txt lists Python packages and versions from installed .dist-info metadata. Check package sources, system dependencies and drivers separately when reproducing a run."
-  ],
-  [
-    "research.html#datasets",
-    "Research tools",
-    "Preview research data",
-    "In Data and images , enter a remote path in A and click Preview . You can also right-click a file in the remote list in Terminal or File transfer and select Research preview . If a reader module is missing, click Find Conda environments , select a trusted environment with the module under Remote Python , and retry. Format Preview NPY, NPZ Shape, data type and sample values. Statistics cover up to the first 1,024 elements. NPZ checks up to 64 entries MAT, H5, HDF5, Parquet Variables, datasets or table schema. Standard MAT requires scipy , MAT 7.3 and HDF5 require h5py , and Parquet requires pyarrow CSV, JSON, YAML Up to the first 64 KiB of text. Large files show a partial preview Safetensors Tensor names, types and shapes from a header up to 256 KiB PLY, PCD, OBJ XY projection of up to 4,096 sampled points, coloured by Z height. Some compressed or unusual layouts provide headers only Previews show bounded samples or metadata. The reader skips pickled object payloads. Use Checkpoints to inspect sizes and download model files such as .pt and .pth ."
-  ],
-  [
-    "research.html#images",
-    "Research tools",
-    "Compare two images",
-    "Enter remote image paths for the same scene in A and B, then click Preview . Leave B empty to view a single image. PNG, JPG, BMP and WebP images can each be up to 24 MiB and 16 megapixels, with a maximum side length of 16,384 pixels. In Side by side , both images zoom and pan together. Scroll over a detail to zoom around the pointer, then drag to pan. The footer shows pixel coordinates and colour at the pointer. Choose Swipe and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences. Click Fit to reset the view. Export PNG saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies."
-  ],
-  [
-    "research.html#distributed",
-    "Research tools",
-    "Inspect distributed workers",
-    "Open Distributed and click Inspect ranks . Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields. For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check Process monitoring to confirm the job is running, then check which training fields the launcher sets."
+    "Open Conda and click List environments . If detection fails, enter the remote executable path, such as ~/miniconda3/bin/conda . Choose A and click Inspect A . The summary identifies Python, PyTorch, CUDA and TensorFlow versions from installed packages. A dash means no matching package was identified. The CUDA value describes packages in this environment. Check the server driver separately. Choose B and click Compare to see missing packages, version differences and changes between pip and Conda installations. Both export buttons use A. environment.yml lists Conda and pip packages with version pins and omits private channel URLs and environment variables. requirements.txt lists Python packages and versions from installed .dist-info metadata. Check package sources, system dependencies and drivers separately when reproducing a run. Check package versions and sources for the selected Conda environment"
   ],
   [
     "research.html#queue",
     "Research tools",
     "Queue training by time and GPU availability",
-    "Scheduling starts disabled. The queue belongs to the current Research tools window and SSH session. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible. Under Experiments , verify the trusted work folder, environment, .py or .sh script and optional config file. Use an absolute work path or one starting with ~/ . The account needs permission to write logs there. Open Queue . Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU. Enter any additional arguments, such as --epochs 30 , then click Add to queue . Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it. Click Review and enable . Check the SSH account, scripts, arguments and resource conditions, then click Allow launches . The client waits for a fresh, valid GPU sample that meets the conditions. Select a job to see launch details and the log path. The process writes standard output and errors to training-*.log in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry. Click Pause queue to prevent further launches. Closing the window or disconnecting SSH also stops scheduling. Processes already started can continue running on the server. After a failure, disconnection or uncertain status, check the log and remote processes before starting another copy. Reconnecting never replays the queue automatically."
+    "Each server has its own queue. Scheduling starts disabled. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible. Under Experiments , verify the trusted work folder, environment, .py or .sh script and optional config file. Use an absolute work path or one starting with ~/ . The account needs permission to write logs there. Open Job queue and check the script at the top. Use Edit experiment to change it. Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU. Enter any additional arguments, such as --epochs 30 , then click Add to queue . Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it. Click Review and enable . Check the SSH account, scripts, arguments and resource conditions, then click Allow launches . The client waits for a fresh, valid GPU sample that meets the conditions. Select a job to see launch details and the log path. The process writes standard output and errors to training-*.log in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry. An enabled queue keeps running when you switch pages or servers, or minimize to the system tray. Click Pause queue to prevent further launches. Disconnecting SSH or quitting the app also stops scheduling. Jobs already running on the server can continue. Reconnecting never replays the queue automatically. After a failure or disconnection, check the log and remote processes before starting another copy. Three queued jobs with the launch command for the selected job"
+  ],
+  [
+    "research.html#distributed",
+    "Research tools",
+    "Inspect distributed workers",
+    "Open Distributed and click Inspect ranks . Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields. For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check Process monitoring to confirm the job is running, then check which training fields the launcher sets. Check local workers by rank and visible GPU"
+  ],
+  [
+    "research.html#checkpoints",
+    "Research tools",
+    "Download checkpoints or prepare a resume command",
+    "In Checkpoints , select a folder and click Scan . The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again. Select files and click Toggle best to protect them during cleanup on this computer. Click again to remove the local mark. Select one or more files, click Download and choose a local folder. If names conflict, choose an empty folder or use File transfer to resolve them. Fill in the script under Experiments , select one checkpoint and click Resume command . Check the environment, work folder and whether the script accepts --config and --resume . Edit the command as needed before copying it. Run the command yourself in a terminal when ready. Review file sizes and protection status after a checkpoint scan"
+  ],
+  [
+    "research.html#cleanup",
+    "Research tools",
+    "Clean up old checkpoints",
+    "Confirmation permanently deletes remote files. Download anything you need to keep first. Check the purpose of each file, particularly .bin , .h5 and .hdf5 files that may hold datasets. Scan the folder again, select older files with Ctrl or Shift , and click Clear selected . A batch can include 1 to 100 unprotected files. Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose Cancel if anything is unclear. After confirmation, review the deleted and skipped counts. Click Scan again to verify the result. If the connection drops, check the folder after reconnecting. Cleanup protects local best marks, names containing labels such as best , last or latest , the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease."
+  ],
+  [
+    "research.html#datasets",
+    "Research tools",
+    "Preview research data",
+    "In Data & images , enter a remote path in A and click Preview . You can also right-click a file in the remote list in Terminal or File transfer and select Research preview . If a reader module is missing, click Find environments , select a trusted environment with the module under Remote Python , and retry. Format Preview NPY, NPZ Shape, data type and sample values. Statistics cover up to the first 1,024 elements. NPZ checks up to 64 entries MAT, H5, HDF5, Parquet Variables, datasets or table schema. Standard MAT requires scipy , MAT 7.3 and HDF5 require h5py , and Parquet requires pyarrow CSV, JSON, YAML Up to the first 64 KiB of text. Large files show a partial preview Safetensors Tensor names, types and shapes from a header up to 256 KiB PLY, PCD, OBJ XY projection of up to 4,096 sampled points, coloured by Z height. Some compressed or unusual layouts provide headers only Previews show bounded samples or metadata. The reader skips pickled object payloads. Use Checkpoints to inspect sizes and download model files such as .pt and .pth ."
+  ],
+  [
+    "research.html#images",
+    "Research tools",
+    "Compare two images",
+    "Enter remote image paths for the same scene in A and B, then click Preview . Leave B empty to view a single image. PNG, JPG, BMP and WebP images can each be up to 24 MiB and 16 megapixels, with a maximum side length of 16,384 pixels. In Side by side , both images zoom and pan together. Scroll over a detail to zoom around the pointer, then drag to pan. The footer shows pixel coordinates and colour at the pointer. Choose Swipe and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences. Click Fit to reset the view. Export PNG saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies. Drag the divider to compare two point cloud images of the same scene"
   ],
   [
     "processes.html#gpu",
@@ -261,7 +279,7 @@ window.sections = [
     "files.html#open",
     "Terminal & files",
     "Open a remote file",
-    "Double-click a regular file in either remote list or right-click Open with… . SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text. After saving, return to the client and let the file settle. Choose Sync to server or Not now . The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under Preferences → Files & cache . To inspect code history, right-click a remote project folder in Terminal or File transfer and select Open in Git Graph . See branches, commits and diffs ."
+    "Double-click a regular file in either remote list or right-click Open with… . SFTP downloads a cached copy. Choose a trusted local viewer for unknown extensions. Scripts are opened as text. After saving, return to the client and let the file settle. Choose Sync to server or Not now . The client compares remote metadata and contents before replacing the original. Conflicts preserve local edits. Reopen the file and choose the local copy to reconsider, or upload separately from the folder under Preferences → Files & cache . To inspect arrays, tables or images, right-click a remote file and choose Research preview . The app opens Data & images on the same server, fills in A, clears B and starts the preview. Add a second image in B for a swipe comparison . To inspect code history, right-click a remote project folder in Terminal or File transfer and select Open in Git Graph . See branches, commits and diffs ."
   ],
   [
     "files.html#ide",
@@ -375,7 +393,7 @@ window.sections = [
     "settings.html#language",
     "Settings, tray & logs",
     "Language and layout",
-    "Choose Simplified Chinese or English from Settings → 界面语言 / Language . Use View to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes. Use Preferences → Remote development to check VS Code and PyCharm paths . In Git Graph you can also resize the history, file list and diff panes independently."
+    "Choose Simplified Chinese or English from Settings → 界面语言 / Language . Use View to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes. Click Collapse sidebar above the navigation list to show icons only. Expand sidebar restores the previous width. The TensorBoard filters collapse independently. The app remembers both choices across restarts. Use Preferences → Remote development to check VS Code and PyCharm paths . In Git Graph you can also resize the history, file list and diff panes independently."
   ],
   [
     "settings.html#fonts",

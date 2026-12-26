@@ -1,4 +1,4 @@
-RemoteAnything v1.5.0 支持[内置训练看板](tensorboard.html#dashboard)、[科研工具](research.html)和[移动端](mobile.html)。桌面客户端提供中英文界面。
+本手册介绍 RemoteAnything [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main) 的桌面功能和[移动端](mobile.html)用法。下方下载链接对应 v1.5.0，部分界面与新版截图有所不同。
 
 ## 下载便携版 {#download}
 
@@ -29,10 +29,14 @@ RemoteAnything v1.5.0 支持[内置训练看板](tensorboard.html#dashboard)、[
 ## 打开训练曲线 {#experiment}
 
 1. 在目标服务器的 **TensorBoard** 面板点 **添加日志目录**，输入远端目录，例如 `/home/train/projects/GeoOPSD/tf-logs`。
-2. 点 **扫描并预览**，确认指标后保存。打开 **内置看板**，选择实验和指标即可看曲线。
+2. 点 **扫描并预览**，确认指标后保存。打开 **内置看板**，[筛选实验和指标](tensorboard.html#filters)即可看曲线。
 3. 需要完整插件时填写 Conda 环境，切换到 **TensorBoard 链接** 并启动。就绪后点击 **在本地浏览器打开**。
 
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
+
+## 记录实验与安排训练 {#research}
+
+在服务器侧边栏打开 [科研工具](research.html#workspace)，保存实验配置和指标，或[比较 Conda 环境](research.html#conda)。需要自动启动训练时，先核对[训练队列](research.html#queue)的资源条件，再确认启用。切换页面后调度仍会继续。
 
 ## 结束本次操作 {#finish}
 

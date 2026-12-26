@@ -74,7 +74,7 @@
 <img src="assets/devices.webp" alt="" width="820" height="524">
 </div>
 <article>
-<p>RemoteAnything v1.5.0 支持<a href="tensorboard.html#dashboard">内置训练看板</a>、<a href="research.html">科研工具</a>和<a href="mobile.html">移动端</a>。桌面客户端提供中英文界面。</p>
+<p>本手册介绍 RemoteAnything <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main">main 分支</a> 的桌面功能和<a href="mobile.html">移动端</a>用法。下方下载链接对应 v1.5.0，部分界面与新版截图有所不同。</p>
 <h2 id="download">下载便携版</h2>
 <p>第一次使用，建议下载便携压缩包。解压到可写目录，保留 <code>_runtime</code> 文件夹。Windows 双击 <code>RemoteAnything.exe</code>，Linux 在解压目录运行 <code>./RemoteAnything</code>。</p>
 <p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
@@ -96,10 +96,12 @@
 <h2 id="experiment">打开训练曲线</h2>
 <ol>
 <li>在目标服务器的 <strong>TensorBoard</strong> 面板点 <strong>添加日志目录</strong>，输入远端目录，例如 <code>/home/train/projects/GeoOPSD/tf-logs</code>。</li>
-<li>点 <strong>扫描并预览</strong>，确认指标后保存。打开 <strong>内置看板</strong>，选择实验和指标即可看曲线。</li>
+<li>点 <strong>扫描并预览</strong>，确认指标后保存。打开 <strong>内置看板</strong>，<a href="tensorboard.html#filters">筛选实验和指标</a>即可看曲线。</li>
 <li>需要完整插件时填写 Conda 环境，切换到 <strong>TensorBoard 链接</strong> 并启动。就绪后点击 <strong>在本地浏览器打开</strong>。</li>
 </ol>
 <p>如果服务已在服务器上运行，可直接<a href="tensorboard.html#forward">转发现有实例</a>。看不到曲线时，先检查<a href="help.html#events">日志目录和事件文件</a>。</p>
+<h2 id="research">记录实验与安排训练</h2>
+<p>在服务器侧边栏打开 <a href="research.html#workspace">科研工具</a>，保存实验配置和指标，或<a href="research.html#conda">比较 Conda 环境</a>。需要自动启动训练时，先核对<a href="research.html#queue">训练队列</a>的资源条件，再确认启用。切换页面后调度仍会继续。</p>
 <h2 id="finish">结束本次操作</h2>
 <p>想在后台继续监视，点击窗口右上角的 <strong>×</strong>，选 <strong>最小化到系统托盘</strong>。要彻底退出，用托盘菜单的 <strong>退出程序</strong>。关闭单个服务器标签只收起工作区。</p>
 </article>
@@ -110,7 +112,7 @@
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#git">查看远端代码历史</a><a href="#experiment">打开训练曲线</a><a href="#finish">结束本次操作</a>
+<a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#git">查看远端代码历史</a><a href="#experiment">打开训练曲线</a><a href="#research">记录实验与安排训练</a><a href="#finish">结束本次操作</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

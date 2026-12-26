@@ -2,6 +2,8 @@
 
 Choose Simplified Chinese or English from **Settings → 界面语言 / Language**. Use **View** to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes.
 
+Click **Collapse sidebar** above the navigation list to show icons only. **Expand sidebar** restores the previous width. The TensorBoard [filters](tensorboard.html#filters) collapse independently. The app remembers both choices across restarts.
+
 Use **Preferences → Remote development** to check [VS Code and PyCharm paths](files.html#editors). In [Git Graph](git-graph.html#diff) you can also resize the history, file list and diff panes independently.
 
 ## Fonts and online indicator {#fonts}

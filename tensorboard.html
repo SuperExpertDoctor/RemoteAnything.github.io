@@ -104,11 +104,18 @@
 </table></div>
 <h2 id="dashboard">内置看板</h2>
 <p>已有事件目录时，可以从 SSH 直接读取标量，无需安装或启动 TensorBoard。新建任务时选择“启动并转发 TensorBoard”以填写目录，保留底部启动选项未勾选。点 <strong>扫描并预览</strong> 检查首批记录，保存后选 <strong>内置看板</strong>。下拉菜单切换目录，顶部路径支持选中复制。</p>
-<figure><a class="zoom" href="assets/zh-studio.webp"><img src="assets/zh-studio.webp" width="1440" height="960" loading="lazy" alt="两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据"></a><figcaption>两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据</figcaption></figure>
-<p>左侧勾选实验和指标，输入名称或 Tag 筛选。双击实验可以改显示名与颜色。横轴有 Step 和相对时间两种。曲线可以保留原始值、采用 EMA 或滑动平均，也可用 PCHIP 插值。学习率保留原始变化。要看图像、直方图等插件，请切换到 <strong>TensorBoard 链接</strong>。切换视图不会停止已建立的转发。</p>
+<figure><a class="zoom" href="assets/zh-studio.webp"><img src="assets/zh-studio.webp" width="1440" height="940" loading="lazy" alt="两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据"></a><figcaption>两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据</figcaption></figure>
+<p>双击实验可以改显示名与颜色。横轴有 Step 和相对时间两种。曲线可以保留原始值、采用 EMA 或滑动平均，也可用 PCHIP 插值。学习率保留原始变化。要看图像、直方图等插件，请切换到 <strong>TensorBoard 链接</strong>。切换视图不会停止已建立的转发。</p>
+<h2 id="filters">筛选指标与折叠侧边栏</h2>
+<ol>
+<li>如果实验和指标栏已收起，点 <strong>筛选</strong> 展开。勾选要对比的实验，按名称或 Tag 搜索指标。例如，输入 <code>loss</code> 可找到 <code>train/loss</code> 和 <code>val/loss</code>。</li>
+<li>指标按 Tag 的第一段分组。收起暂时不用的组，再勾选或取消勾选指标。看板会保留当前搜索、分组展开状态和列表位置。</li>
+<li>再点 <strong>筛选</strong> 收起指标栏。点左上角 <strong>收起侧边栏</strong>，主导航只保留图标，图表自动加宽。两处可分别展开，重启后也会保留折叠设置。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-collapsed.webp"><img src="assets/zh-collapsed.webp" width="1440" height="940" loading="lazy" alt="同时收起主侧边栏和指标栏，为四张训练曲线留出更多宽度"></a><figcaption>同时收起主侧边栏和指标栏，为四张训练曲线留出更多宽度</figcaption></figure>
 <h2 id="compare">跨服务器对比与导出</h2>
 <p>选 <strong>跨服务器对比</strong>，勾选其他已连接服务器上的日志目录。同名指标叠加。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
-<figure><a class="zoom" href="assets/zh-compare.webp"><img src="assets/zh-compare.webp" width="1440" height="960" loading="lazy" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-compare.webp"><img src="assets/zh-compare.webp" width="1440" height="940" loading="lazy" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
 <p>统计表给出最新值、最佳值与步数，均值和标准差仅使用最近 100 个有效点。启用目标阈值后会显示达标 Step 和耗时。图表菜单可以设置单位、倍率、优化方向、纵轴范围、线宽和导出字体。导出 CSV 或 XLSX 可取得本地保留的原始点，PNG、SVG 和 PDF 输出当前图形，LaTeX 输出统计表。曲线的平滑与降采样只影响显示。</p>
 <h2 id="cache">刷新、缓存与传输量</h2>
 <ul>
@@ -157,7 +164,7 @@
 </tbody>
 </table></div>
 <p>如需立即运行服务，勾选 <strong>保存后启动 TensorBoard 并建立端口映射</strong>。如已保存，切换到 <strong>TensorBoard 链接</strong>，点击 <strong>启动</strong>。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片分别列出 <strong>Conda 环境</strong> 和 <strong>端口映射</strong>。点击日志目录或本地地址旁的复制按钮可取回完整值。仅转发模式会显示转发标记。</p>
-<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1440" height="960" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1440" height="940" loading="lazy" alt="浏览器访问地址、Conda 环境、端口映射和日志目录"></a><figcaption>浏览器访问地址、Conda 环境、端口映射和日志目录</figcaption></figure>
 <h2 id="forward">转发现有实例</h2>
 <p>选择 <strong>仅转发现有 TensorBoard</strong>，如果已知服务端口，直接填入远端端口。本地端口可以自动选择。远端自动模式会尝试识别当前用户的现有实例，发现多个时需要选择，未找到时尝试 <code>6006</code>。</p>
 <p>映射 <code>6006（远端）→ 16006（本地）</code> 表示浏览器在本机打开 <code>http://127.0.0.1:16006/</code>，流量通过 SSH 到达远端回环地址的 <code>6006</code>。实际网址以任务卡为准。</p>
@@ -178,7 +185,7 @@
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#mode">选择启动方式</a><a href="#dashboard">内置看板</a><a href="#compare">跨服务器对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a>
+<a href="#mode">选择启动方式</a><a href="#dashboard">内置看板</a><a href="#filters">筛选指标与折叠侧边栏</a><a href="#compare">跨服务器对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

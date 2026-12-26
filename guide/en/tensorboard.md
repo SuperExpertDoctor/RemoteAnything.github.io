@@ -14,7 +14,15 @@ Read scalars over SSH without installing or starting TensorBoard. In a new task,
 
 ![Training loss, validation accuracy, learning rate and validation loss for two sample runs](shot:studio)
 
-Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **TensorBoard link** for images, histograms or other plugins. Switching views keeps running tunnels open.
+Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **TensorBoard link** for images, histograms or other plugins. Switching views keeps running tunnels open.
+
+## Filter metrics and collapse the sidebar {#filters}
+
+1. If the run and metric pane is hidden, click **Filters**. Select the runs to compare and search by name or tag. For example, `loss` matches both `train/loss` and `val/loss`.
+2. Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position.
+3. Click **Filters** to hide the pane. Click **Collapse sidebar** at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart.
+
+![Four wider charts with the navigation sidebar collapsed and the filters hidden](shot:collapsed)
 
 ## Comparing and exporting {#compare}
 
@@ -53,7 +61,7 @@ Click **Add log directory**. This example uses TensorBoard from the `agentopsd` 
 
 Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** on the **TensorBoard link** tab. Once the task is **Running**, select **Open in browser**. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.
 
-![A running experiment with its port mapping, log folder and process status](shot:board)
+![Browser URL, Conda environment, port mapping and log directory](shot:board)
 
 ## Forward an existing instance {#forward}
 

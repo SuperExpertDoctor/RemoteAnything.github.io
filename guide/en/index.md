@@ -1,4 +1,4 @@
-RemoteAnything v1.5.0 adds a [training dashboard](tensorboard.html#dashboard), [research tools](research.html) and [mobile clients](mobile.html). The desktop app supports English and Chinese.
+This guide covers the RemoteAnything desktop app on [main](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main) and the [mobile clients](mobile.html). The downloads below are for v1.5.0. Some controls differ from the latest screenshots.
 
 ## Choose a download {#download}
 
@@ -29,10 +29,14 @@ Select a commit and a file to see the line-by-line diff. Git Graph reads existin
 ## Open training charts {#experiment}
 
 1. On the server tab open **TensorBoard → Add log directory**. Enter a remote log path such as `/home/train/projects/GeoOPSD/tf-logs`.
-2. Click **Scan and preview**, check the metrics and save. Choose a run and metric on the **Dashboard**.
+2. Click **Scan and preview**, check the metrics and save. [Filter runs and metrics](tensorboard.html#filters) on the **Dashboard**.
 3. For the full TensorBoard UI, enter the Conda environment, switch to **TensorBoard link** and start the service. Once ready, click **Open in browser**.
 
 If the service is already running, [forward the existing instance](tensorboard.html#forward). If charts are empty, [check the event files](help.html#events).
+
+## Record experiments and schedule training {#research}
+
+Select [Research tools](research.html#workspace) in the server sidebar to save an experiment or [compare Conda environments](research.html#conda). To schedule training, review the GPU requirements in the [job queue](research.html#queue) before enabling it. Scheduling continues when you leave the page.
 
 ## Finish a session {#finish}
 

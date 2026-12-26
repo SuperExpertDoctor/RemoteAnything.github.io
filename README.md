@@ -2,7 +2,7 @@
 
 [中文手册](https://superexpertdoctor.github.io/RemoteAnything.github.io/) · [English documentation](https://superexpertdoctor.github.io/RemoteAnything.github.io/en/) · [应用源码](https://github.com/SuperExpertDoctor/RemoteAnything) · [下载 v1.5.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0)
 
-本手册对应 RemoteAnything 的 main 分支。下载对应 v1.5.0，新增训练看板、科研工具与移动端指南。手册介绍中英文字体、在线角标、安装、SSH、多服务器管理、GPU 监视、TensorBoard、进程、终端、SFTP、[Git Graph](https://superexpertdoctor.github.io/RemoteAnything.github.io/git-graph.html)、提示词模板、通知中心、存档和日志管理、托盘及常见问题。中英文截图均来自客户端，使用演示数据。
+本手册对应 RemoteAnything 的 main 分支。下载链接对应 v1.5.0。新版[科研工具](https://superexpertdoctor.github.io/RemoteAnything.github.io/research.html)可从服务器侧边栏进入，另见[训练看板的筛选和折叠操作](https://superexpertdoctor.github.io/RemoteAnything.github.io/tensorboard.html#filters)及[移动端指南](https://superexpertdoctor.github.io/RemoteAnything.github.io/mobile.html)。手册介绍中英文字体、在线角标、安装、SSH、多服务器管理、GPU 监视、TensorBoard、进程、终端、SFTP、[Git Graph](https://superexpertdoctor.github.io/RemoteAnything.github.io/git-graph.html)、提示词模板、通知中心、存档和日志管理、托盘及常见问题。中英文截图均来自客户端，使用演示数据。
 
 ## 维护文档
 

@@ -104,11 +104,18 @@
 </table></div>
 <h2 id="dashboard">Dashboard</h2>
 <p>Read scalars over SSH without installing or starting TensorBoard. In a new task, choose <strong>Start and forward TensorBoard</strong> to enter a remote log folder. Leave the start checkbox clear. Use <strong>Scan and preview</strong> to inspect the first batch, then save and select <strong>Dashboard</strong>. Switch folders with the top selector and copy the full path from the line underneath.</p>
-<figure><a class="zoom" href="../assets/en-studio.webp"><img src="../assets/en-studio.webp" width="1440" height="960" loading="lazy" alt="Training loss, validation accuracy, learning rate and validation loss for two sample runs"></a><figcaption>Training loss, validation accuracy, learning rate and validation loss for two sample runs</figcaption></figure>
-<p>Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use <strong>TensorBoard link</strong> for images, histograms or other plugins. Switching views keeps running tunnels open.</p>
+<figure><a class="zoom" href="../assets/en-studio.webp"><img src="../assets/en-studio.webp" width="1440" height="940" loading="lazy" alt="Training loss, validation accuracy, learning rate and validation loss for two sample runs"></a><figcaption>Training loss, validation accuracy, learning rate and validation loss for two sample runs</figcaption></figure>
+<p>Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use <strong>TensorBoard link</strong> for images, histograms or other plugins. Switching views keeps running tunnels open.</p>
+<h2 id="filters">Filter metrics and collapse the sidebar</h2>
+<ol>
+<li>If the run and metric pane is hidden, click <strong>Filters</strong>. Select the runs to compare and search by name or tag. For example, <code>loss</code> matches both <code>train/loss</code> and <code>val/loss</code>.</li>
+<li>Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position.</li>
+<li>Click <strong>Filters</strong> to hide the pane. Click <strong>Collapse sidebar</strong> at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-collapsed.webp"><img src="../assets/en-collapsed.webp" width="1440" height="940" loading="lazy" alt="Four wider charts with the navigation sidebar collapsed and the filters hidden"></a><figcaption>Four wider charts with the navigation sidebar collapsed and the filters hidden</figcaption></figure>
 <h2 id="compare">Comparing and exporting</h2>
 <p>Use <strong>Compare servers</strong> to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.</p>
-<figure><a class="zoom" href="../assets/en-compare.webp"><img src="../assets/en-compare.webp" width="1440" height="960" loading="lazy" alt="Run comparison with raw statistics and smoothed curves using sample data"></a><figcaption>Run comparison with raw statistics and smoothed curves using sample data</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-compare.webp"><img src="../assets/en-compare.webp" width="1440" height="940" loading="lazy" alt="Run comparison with raw statistics and smoothed curves using sample data"></a><figcaption>Run comparison with raw statistics and smoothed curves using sample data</figcaption></figure>
 <p>The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only.</p>
 <h2 id="cache">Refresh, cache and traffic</h2>
 <ul>
@@ -157,7 +164,7 @@
 </tbody>
 </table></div>
 <p>Select <strong>Start TensorBoard and forward the port after saving</strong>, or save the task and click <strong>Start</strong> on the <strong>TensorBoard link</strong> tab. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.</p>
-<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1440" height="960" loading="lazy" alt="A running experiment with its port mapping, log folder and process status"></a><figcaption>A running experiment with its port mapping, log folder and process status</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1440" height="940" loading="lazy" alt="Browser URL, Conda environment, port mapping and log directory"></a><figcaption>Browser URL, Conda environment, port mapping and log directory</figcaption></figure>
 <h2 id="forward">Forward an existing instance</h2>
 <p>Choose <strong>Forward existing TensorBoard</strong> and enter the remote port if known. The local port can remain automatic. Remote discovery looks for instances owned by the current user. Choose a port if there are multiple instances. If none are found, the app tries <code>6006</code>.</p>
 <p>With <code>6006 (remote) → 16006 (local)</code>, the browser opens <code>http://127.0.0.1:16006/</code>. SSH forwards the traffic to port <code>6006</code> on the remote loopback interface. Use the actual URL on the task card.</p>
@@ -178,7 +185,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#mode">Choose a mode</a><a href="#dashboard">Dashboard</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a>
+<a href="#mode">Choose a mode</a><a href="#dashboard">Dashboard</a><a href="#filters">Filter metrics and collapse the sidebar</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>
