@@ -12,11 +12,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.4.0"
+VERSION = "v1.5.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
-    9: ("参考", "Reference"),
+    11: ("参考", "Reference"),
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
@@ -32,8 +32,11 @@ PAGES = [
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
-     "在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。",
-     "Launch a service in a remote Conda environment or forward an existing one over SSH."),
+     "在内置看板比较训练曲线，也可通过 SSH 转发到本机浏览器访问完整 TensorBoard。",
+     "Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser."),
+    ("research", "科研工具", "Research tools",
+     "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
+     "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
     ("processes", "进程监视与任务管理", "Processes & tasks",
      "在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。",
      "Track training jobs in the process monitor and inspect ports in task management."),
@@ -46,6 +49,9 @@ PAGES = [
     ("prompts", "Prompt Template", "Prompt Template",
      "在本机准备 SSH 和 TensorBoard 提示词，选择要分享的连接信息。",
      "Prepare SSH and TensorBoard prompts locally and choose which details to share."),
+    ("mobile", "移动端", "Mobile",
+     "连接手机上的 SSH 工作区，查看资源、训练曲线和小窗，使用终端和传输文件。",
+     "Open an SSH workspace on your phone, follow resources and training metrics, and transfer files."),
     ("settings", "设置、托盘与日志", "Settings, tray & logs",
      "调整界面和关闭行为，管理登录凭据、本地存档与日志容量。",
      "Configure the desktop, credentials, data storage and session log limits."),

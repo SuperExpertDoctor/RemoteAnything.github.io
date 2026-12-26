@@ -74,7 +74,7 @@ Click the bell next to **Settings** at the lower left. [Git watches](git-graph.h
 
 - A red dot on the **bell** indicates unread messages. A red dot on the **app icon** means at least one server is online.
 - Opening the list preserves unread messages. Click a card to mark it as read, or choose **Mark all as read**. Click **×** to close the list.
-- The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit.
+- The broom clears all read and unread messages after confirmation. Session logs are kept. The inbox holds the latest 100 messages until you quit.
 - With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox.
 
 Manage alerts and retries under **Settings → Preferences → SSH connections**. Each server has an independent timer. Manual disconnects are silent.
@@ -100,3 +100,10 @@ If credentials cannot be removed, the associated profiles are retained. Check fo
 ## Preview cache {#cache}
 
 Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-hour retention period. Active previews and unsynced edits are protected. Close your editor and back up edits before clearing the cache. External edits can grow files beyond the configured limit. Free space before downloading more files.
+
+
+## Notification categories and quiet hours {#events}
+
+In **Settings → Preferences → Notifications**, choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running.
+
+**Resource alerts** uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure [metric alerts](tensorboard.html#alerts) by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut.

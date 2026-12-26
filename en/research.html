@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research tools · RemoteAnything Docs</title>
+<meta name="description" content="Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="search.js?v=main-git-fonts"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">Docs</span>
+<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Chapters">
+
+<h3>Getting started</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
+
+<h3>Workspace</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="research.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>Research tools</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
+
+
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+
+<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>Mobile</a>
+
+<h3>Reference</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · Release notes</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
+<h1>Research tools</h1><p>Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits.</p></div>
+
+</div>
+<article>
+<h2 id="experiments">Record an experiment</h2>
+<p><a href="ssh.html#auth">Connect to the server</a>, open <strong>TensorBoard → Research tools</strong>, and check the server and SSH account at the top of the window. Browsing folders and downloading files use SFTP. Collecting remote metadata requires <code>python3</code> on the server.</p>
+<ol>
+<li>In <strong>Experiments → Linked task</strong>, choose a task or select <strong>Independent experiment</strong>. Save any edits before switching tasks because the selection repopulates the form.</li>
+<li>Check the experiment name and Conda environment. Replace the example paths below with paths on your server.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>How the app uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work folder</td>
+<td><code>/home/train/projects/GeoOPSD</code></td>
+<td>Starting directory for training. Relative script and config paths resolve from here</td>
+</tr>
+<tr>
+<td>Script</td>
+<td><code>train.py</code></td>
+<td>Entry point for the resume command and queue</td>
+</tr>
+<tr>
+<td>Config file</td>
+<td><code>configs/train.yaml</code></td>
+<td>Passed to the script with <code>--config</code> when filled in</td>
+</tr>
+<tr>
+<td>Log folder</td>
+<td><code>/home/train/projects/GeoOPSD/tf-logs</code></td>
+<td>Links the experiment to TensorBoard event files</td>
+</tr>
+<tr>
+<td>Weights</td>
+<td><code>/home/train/checkpoints/run-01</code></td>
+<td>Shared with the folder in <strong>Checkpoints</strong></td>
+</tr>
+<tr>
+<td>Git repository</td>
+<td><code>/home/train/repos/GeoOPSD</code></td>
+<td>Can point to a separate checkout. Click <strong>Open Git</strong> to inspect <a href="git-graph.html#graph">its history</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Enter the training <a href="processes.html#gpu">PID</a> and leave the field. If the current GPU sample contains that process, the app fills in its GPU indices. Enter <strong>Best accuracy</strong> manually or choose an accuracy series under <strong>Metric</strong> to use the highest value among the loaded samples. Check the run and tag first, especially when both training and validation accuracy are available.</p>
+<p>Add your notes and click <strong>Save snapshot</strong>. The list shows the latest 300 local snapshots for this server account. Select a snapshot and click <strong>Load</strong> to restore its fields or <strong>Export JSON</strong> to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. <a href="files.html#transfer">Download</a> code, weights and logs separately. Keep passwords and keys out of your notes.</p>
+<h2 id="checkpoints">Download checkpoints or prepare a resume command</h2>
+<p>In <strong>Checkpoints</strong>, select a folder and click <strong>Scan</strong>. The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again.</p>
+<ul>
+<li>Select files and click <strong>Toggle best</strong> to protect them during cleanup on this computer. Click again to remove the local mark.</li>
+<li>Select one or more files, click <strong>Download</strong> and choose a local folder. If names conflict, choose an empty folder or use <a href="files.html#conflict">File transfer</a> to resolve them.</li>
+<li>Fill in the script under <strong>Experiments</strong>, select one checkpoint and click <strong>Resume command</strong>. Check the environment, work folder and whether the script accepts <code>--config</code> and <code>--resume</code>. Edit the command as needed before copying it. Run the command yourself in a terminal when ready.</li>
+</ul>
+<h2 id="cleanup">Clean up old checkpoints</h2>
+<p><strong>Confirmation permanently deletes remote files.</strong> Download anything you need to keep first. Check the purpose of each file, particularly <code>.bin</code>, <code>.h5</code> and <code>.hdf5</code> files that may hold datasets.</p>
+<ol>
+<li>Scan the folder again, select older files with <strong>Ctrl</strong> or <strong>Shift</strong>, and click <strong>Clean selected</strong>. A batch can include 1 to 100 unprotected files.</li>
+<li>Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose <strong>Cancel</strong> if anything is unclear.</li>
+<li>After confirmation, review the deleted and skipped counts. Click <strong>Scan</strong> again to verify the result. If the connection drops, check the folder after reconnecting.</li>
+</ol>
+<p>Cleanup protects local best marks, names containing labels such as <code>best</code>, <code>last</code> or <code>latest</code>, the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease.</p>
+<h2 id="conda">Inspect and compare Conda environments</h2>
+<ol>
+<li>Open <strong>Conda</strong> and click <strong>List environments</strong>. If detection fails, enter the remote executable path, such as <code>~/miniconda3/bin/conda</code>.</li>
+<li>Choose A and click <strong>Inspect A</strong>. The summary identifies Python, PyTorch, CUDA and TensorFlow versions from installed packages. A dash means no matching package was identified. The CUDA value describes packages in this environment. Check the server driver separately.</li>
+<li>Choose B and click <strong>Compare</strong> to see missing packages, version differences and changes between pip and Conda installations.</li>
+</ol>
+<p>Both export buttons use A. <code>environment.yml</code> lists Conda and pip packages with version pins and omits private channel URLs and environment variables. <code>requirements.txt</code> lists Python packages and versions from installed <code>.dist-info</code> metadata. Check package sources, system dependencies and drivers separately when reproducing a run.</p>
+<h2 id="datasets">Preview research data</h2>
+<p>In <strong>Data and images</strong>, enter a remote path in A and click <strong>Preview</strong>. You can also right-click a file in the remote list in Terminal or File transfer and select <strong>Research preview</strong>. If a reader module is missing, click <strong>Find Conda environments</strong>, select a trusted environment with the module under <strong>Remote Python</strong>, and retry.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Preview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPY, NPZ</td>
+<td>Shape, data type and sample values. Statistics cover up to the first 1,024 elements. NPZ checks up to 64 entries</td>
+</tr>
+<tr>
+<td>MAT, H5, HDF5, Parquet</td>
+<td>Variables, datasets or table schema. Standard MAT requires <code>scipy</code>, MAT 7.3 and HDF5 require <code>h5py</code>, and Parquet requires <code>pyarrow</code></td>
+</tr>
+<tr>
+<td>CSV, JSON, YAML</td>
+<td>Up to the first 64 KiB of text. Large files show a partial preview</td>
+</tr>
+<tr>
+<td>Safetensors</td>
+<td>Tensor names, types and shapes from a header up to 256 KiB</td>
+</tr>
+<tr>
+<td>PLY, PCD, OBJ</td>
+<td>XY projection of up to 4,096 sampled points, coloured by Z height. Some compressed or unusual layouts provide headers only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Previews show bounded samples or metadata. The reader skips pickled object payloads. Use <strong>Checkpoints</strong> to inspect sizes and download model files such as <code>.pt</code> and <code>.pth</code>.</p>
+<h2 id="images">Compare two images</h2>
+<p>Enter remote image paths for the same scene in A and B, then click <strong>Preview</strong>. Leave B empty to view a single image. PNG, JPG, BMP and WebP images can each be up to 24 MiB and 16 megapixels, with a maximum side length of 16,384 pixels.</p>
+<ul>
+<li>In <strong>Side by side</strong>, both images zoom and pan together. Scroll over a detail to zoom around the pointer, then drag to pan. The footer shows pixel coordinates and colour at the pointer.</li>
+<li>Choose <strong>Swipe</strong> and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences.</li>
+<li>Click <strong>Fit</strong> to reset the view. <strong>Export PNG</strong> saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies.</li>
+</ul>
+<h2 id="distributed">Inspect distributed workers</h2>
+<p>Open <strong>Distributed</strong> and click <strong>Inspect ranks</strong>. Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields.</p>
+<p>For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check <a href="processes.html#watch">Process monitoring</a> to confirm the job is running, then check which training fields the launcher sets.</p>
+<h2 id="queue">Queue training by time and GPU availability</h2>
+<p>Scheduling starts disabled. The queue belongs to the current Research tools window and SSH session. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible.</p>
+<ol>
+<li>Under <strong>Experiments</strong>, verify the trusted work folder, environment, <code>.py</code> or <code>.sh</code> script and optional config file. Use an absolute work path or one starting with <code>~/</code>. The account needs permission to write logs there.</li>
+<li>Open <strong>Queue</strong>. Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU.</li>
+<li>Enter any additional arguments, such as <code>--epochs 30</code>, then click <strong>Add to queue</strong>. Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it.</li>
+<li>Click <strong>Review and enable</strong>. Check the SSH account, scripts, arguments and resource conditions, then click <strong>Allow launches</strong>. The client waits for a fresh, valid GPU sample that meets the conditions.</li>
+<li>Select a job to see launch details and the log path. The process writes standard output and errors to <code>training-*.log</code> in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry.</li>
+</ol>
+<p>Click <strong>Pause queue</strong> to prevent further launches. Closing the window or disconnecting SSH also stops scheduling. Processes already started can continue running on the server. After a failure, disconnection or uncertain status, check the log and <a href="processes.html#end">remote processes</a> before starting another copy. Reconnecting never replays the queue automatically.</p>
+</article>
+<footer>
+<a href="tensorboard.html"><small>← Previous</small>TensorBoard</a>
+<a class="next" href="processes.html"><small>Next →</small>Processes &amp; tasks</a>
+</footer>
+</main>
+<aside>
+<h3>On this page</h3>
+<a href="#experiments">Record an experiment</a><a href="#checkpoints">Download checkpoints or prepare a resume command</a><a href="#cleanup">Clean up old checkpoints</a><a href="#conda">Inspect and compare Conda environments</a><a href="#datasets">Preview research data</a><a href="#images">Compare two images</a><a href="#distributed">Inspect distributed workers</a><a href="#queue">Queue training by time and GPU availability</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

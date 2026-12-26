@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TensorBoard · RemoteAnything Docs</title>
-<meta name="description" content="Launch a service in a remote Conda environment or forward an existing one over SSH.">
+<meta name="description" content="Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script defer src="search.js?v=main-git-fonts"></script>
@@ -42,6 +42,9 @@
 <a href="tensorboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 
 
+<a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>Research tools</a>
+
+
 <a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
 
 
@@ -53,18 +56,21 @@
 
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
+
+<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>Mobile</a>
+
 <h3>Reference</h3>
 <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · Release notes</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · Release notes</a>
 </nav>
 <main id="main">
 <div class="intro">
 <div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
-<h1>TensorBoard</h1><p>Launch a service in a remote Conda environment or forward an existing one over SSH.</p></div>
+<h1>TensorBoard</h1><p>Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser.</p></div>
 
 </div>
 <article>
@@ -80,6 +86,11 @@
 </thead>
 <tbody>
 <tr>
+<td>Compare scalars</td>
+<td>Dashboard</td>
+<td>Reading stops, training continues</td>
+</tr>
+<tr>
 <td>Logs exist, but the service needs starting</td>
 <td>Start and forward TensorBoard</td>
 <td>Stops the managed instance and its tunnel</td>
@@ -91,9 +102,26 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="dashboard">Dashboard</h2>
+<p>Read scalars over SSH without installing or starting TensorBoard. In a new task, choose <strong>Start and forward TensorBoard</strong> to enter a remote log folder. Leave the start checkbox clear. Use <strong>Scan and preview</strong> to inspect the first batch, then save and select <strong>Dashboard</strong>. Switch folders with the top selector and copy the full path from the line underneath.</p>
+<figure><a class="zoom" href="../assets/en-studio.webp"><img src="../assets/en-studio.webp" width="1440" height="960" loading="lazy" alt="Training loss, validation accuracy, learning rate and validation loss for two sample runs"></a><figcaption>Training loss, validation accuracy, learning rate and validation loss for two sample runs</figcaption></figure>
+<p>Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use <strong>TensorBoard link</strong> for images, histograms or other plugins. Switching views keeps running tunnels open.</p>
+<h2 id="compare">Comparing and exporting</h2>
+<p>Use <strong>Compare servers</strong> to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.</p>
+<figure><a class="zoom" href="../assets/en-compare.webp"><img src="../assets/en-compare.webp" width="1440" height="960" loading="lazy" alt="Run comparison with raw statistics and smoothed curves using sample data"></a><figcaption>Run comparison with raw statistics and smoothed curves using sample data</figcaption></figure>
+<p>The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only.</p>
+<h2 id="cache">Refresh, cache and traffic</h2>
+<ul>
+<li>Use <strong>Log settings</strong> for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth.</li>
+<li>Under <strong>Settings → Preferences → Training dashboard</strong>, the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling.</li>
+<li>A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept.</li>
+</ul>
+<h2 id="alerts">Metric alerts</h2>
+<p>Open <strong>Metric alerts</strong>, choose a run and metric, then enable a rule. Watch for NaN or Inf, targets, sudden increases, new records or stalled updates. Configure raw thresholds, consecutive samples and cooldown. Rules pause during initial loading, disconnects and backlog replay.</p>
+<p>To detect CUDA OOM or completion markers, specify the separate text file used for training output and set a completion marker. See <a href="settings.html#events">Notifications</a> for delivery settings or <a href="research.html#experiments">Research tools</a> for experiment records.</p>
 <h2 id="launch">Start a new instance</h2>
 <p>Click <strong>Add log directory</strong>. This example uses TensorBoard from the <code>agentopsd</code> environment to read logs for GeoOPSD.</p>
-<figure><a class="zoom" href="../assets/en-editor.webp"><img src="../assets/en-editor.webp" width="512" height="546" loading="lazy" alt="Adding a directory with independent automatic port options"></a><figcaption>Adding a directory with independent automatic port options</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-editor.webp"><img src="../assets/en-editor.webp" width="620" height="546" loading="lazy" alt="Adding a directory with independent automatic port options"></a><figcaption>Adding a directory with independent automatic port options</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -128,8 +156,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Check <strong>Start after saving</strong> and save. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.</p>
-<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1260" height="850" loading="lazy" alt="A running experiment with its port mapping, log folder and process status"></a><figcaption>A running experiment with its port mapping, log folder and process status</figcaption></figure>
+<p>Select <strong>Start TensorBoard and forward the port after saving</strong>, or save the task and click <strong>Start</strong> on the <strong>TensorBoard link</strong> tab. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.</p>
+<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1440" height="960" loading="lazy" alt="A running experiment with its port mapping, log folder and process status"></a><figcaption>A running experiment with its port mapping, log folder and process status</figcaption></figure>
 <h2 id="forward">Forward an existing instance</h2>
 <p>Choose <strong>Forward existing TensorBoard</strong> and enter the remote port if known. The local port can remain automatic. Remote discovery looks for instances owned by the current user. Choose a port if there are multiple instances. If none are found, the app tries <code>6006</code>.</p>
 <p>With <code>6006 (remote) → 16006 (local)</code>, the browser opens <code>http://127.0.0.1:16006/</code>. SSH forwards the traffic to port <code>6006</code> on the remote loopback interface. Use the actual URL on the task card.</p>
@@ -145,12 +173,12 @@
 </article>
 <footer>
 <a href="resources.html"><small>← Previous</small>Resources &amp; GPU radar</a>
-<a class="next" href="processes.html"><small>Next →</small>Processes &amp; tasks</a>
+<a class="next" href="research.html"><small>Next →</small>Research tools</a>
 </footer>
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#mode">Choose a mode</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a>
+<a href="#mode">Choose a mode</a><a href="#dashboard">Dashboard</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

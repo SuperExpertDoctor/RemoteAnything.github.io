@@ -60,3 +60,8 @@ Quit from the tray before upgrading. For portable builds, preserve `archive` and
 ## Windows maintenance {#maintenance}
 
 Finish transfers and quit from the tray. Reopening the installer checks your account’s installation record. Update an older build or repair the same build. Downgrades are blocked. You can also start the uninstaller. Updates preserve data and uninstall keeps it by default. Back up local edits before explicitly removing the preview cache. Portable builds remain separate.
+
+
+## Mobile {#mobile}
+
+See [Mobile](mobile.html) for the Android test download, host key checks and HarmonyOS project requirements.

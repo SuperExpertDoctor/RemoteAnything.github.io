@@ -1,4 +1,4 @@
-This guide follows [main](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main). The v1.4.0 downloads predate [Git watches and local network access](git-graph.html#watch) and [fonts and badge placement](settings.html#fonts).
+RemoteAnything v1.5.0 adds a [training dashboard](tensorboard.html#dashboard), [research tools](research.html) and [mobile clients](mobile.html). The desktop app supports English and Chinese.
 
 ## Choose a download {#download}
 
@@ -28,11 +28,9 @@ Select a commit and a file to see the line-by-line diff. Git Graph reads existin
 
 ## Open training charts {#experiment}
 
-Assume the remote Conda environment `agentopsd` has TensorBoard installed and the event files are in `/home/train/projects/GeoOPSD/tf-logs`.
-
-1. Open **TensorBoard → Add log directory** and choose **Start and forward TensorBoard**.
-2. Enter the environment and remote log path. Leave both ports on **Automatic** and select **Start after saving**.
-3. When the card shows **Running**, click **Open in browser**. The card displays the actual port mapping and the experiment name `GeoOPSD`.
+1. On the server tab open **TensorBoard → Add log directory**. Enter a remote log path such as `/home/train/projects/GeoOPSD/tf-logs`.
+2. Click **Scan and preview**, check the metrics and save. Choose a run and metric on the **Dashboard**.
+3. For the full TensorBoard UI, enter the Conda environment, switch to **TensorBoard link** and start the service. Once ready, click **Open in browser**.
 
 If the service is already running, [forward the existing instance](tensorboard.html#forward). If charts are empty, [check the event files](help.html#events).
 

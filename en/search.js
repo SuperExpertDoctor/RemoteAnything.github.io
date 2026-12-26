@@ -21,7 +21,7 @@ window.sections = [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
-    "Assume the remote Conda environment agentopsd has TensorBoard installed and the event files are in /home/train/projects/GeoOPSD/tf-logs . Open TensorBoard → Add log directory and choose Start and forward TensorBoard . Enter the environment and remote log path. Leave both ports on Automatic and select Start after saving . When the card shows Running , click Open in browser . The card displays the actual port mapping and the experiment name GeoOPSD . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Choose a run and metric on the Dashboard . For the full TensorBoard UI, enter the Conda environment, switch to TensorBoard link and start the service. Once ready, click Open in browser . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
   ],
   [
     "index.html#finish",
@@ -58,6 +58,12 @@ window.sections = [
     "Installation",
     "Windows maintenance",
     "Finish transfers and quit from the tray. Reopening the installer checks your account’s installation record. Update an older build or repair the same build. Downgrades are blocked. You can also start the uninstaller. Updates preserve data and uninstall keeps it by default. Back up local edits before explicitly removing the preview cache. Portable builds remain separate."
+  ],
+  [
+    "install.html#mobile",
+    "Installation",
+    "Mobile",
+    "See Mobile for the Android test download, host key checks and HarmonyOS project requirements."
   ],
   [
     "ssh.html#auth",
@@ -105,13 +111,37 @@ window.sections = [
     "tensorboard.html#mode",
     "TensorBoard",
     "Choose a mode",
-    "After SSH connects, open TensorBoard on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines. Situation Mode When stopped Logs exist, but the service needs starting Start and forward TensorBoard Stops the managed instance and its tunnel TensorBoard is already running Forward existing TensorBoard Closes the tunnel and leaves the service running"
+    "After SSH connects, open TensorBoard on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines. Situation Mode When stopped Compare scalars Dashboard Reading stops, training continues Logs exist, but the service needs starting Start and forward TensorBoard Stops the managed instance and its tunnel TensorBoard is already running Forward existing TensorBoard Closes the tunnel and leaves the service running"
+  ],
+  [
+    "tensorboard.html#dashboard",
+    "TensorBoard",
+    "Dashboard",
+    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Switch folders with the top selector and copy the full path from the line underneath. Training loss, validation accuracy, learning rate and validation loss for two sample runs Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use TensorBoard link for images, histograms or other plugins. Switching views keeps running tunnels open."
+  ],
+  [
+    "tensorboard.html#compare",
+    "TensorBoard",
+    "Comparing and exporting",
+    "Use Compare servers to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ. Run comparison with raw statistics and smoothed curves using sample data The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only."
+  ],
+  [
+    "tensorboard.html#cache",
+    "TensorBoard",
+    "Refresh, cache and traffic",
+    "Use Log settings for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth. Under Settings → Preferences → Training dashboard , the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling. A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept."
+  ],
+  [
+    "tensorboard.html#alerts",
+    "TensorBoard",
+    "Metric alerts",
+    "Open Metric alerts , choose a run and metric, then enable a rule. Watch for NaN or Inf, targets, sudden increases, new records or stalled updates. Configure raw thresholds, consecutive samples and cooldown. Rules pause during initial loading, disconnects and backlog replay. To detect CUDA OOM or completion markers, specify the separate text file used for training output and set a completion marker. See Notifications for delivery settings or Research tools for experiment records."
   ],
   [
     "tensorboard.html#launch",
     "TensorBoard",
     "Start a new instance",
-    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Check Start after saving and save. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. A running experiment with its port mapping, log folder and process status"
+    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start on the TensorBoard link tab. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. A running experiment with its port mapping, log folder and process status"
   ],
   [
     "tensorboard.html#forward",
@@ -130,6 +160,54 @@ window.sections = [
     "TensorBoard",
     "Use the connection guide",
     "Select Connection guide for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port."
+  ],
+  [
+    "research.html#experiments",
+    "Research tools",
+    "Record an experiment",
+    "Connect to the server , open TensorBoard → Research tools , and check the server and SSH account at the top of the window. Browsing folders and downloading files use SFTP. Collecting remote metadata requires python3 on the server. In Experiments → Linked task , choose a task or select Independent experiment . Save any edits before switching tasks because the selection repopulates the form. Check the experiment name and Conda environment. Replace the example paths below with paths on your server. Field Example How the app uses it Work folder /home/train/projects/GeoOPSD Starting directory for training. Relative script and config paths resolve from here Script train.py Entry point for the resume command and queue Config file configs/train.yaml Passed to the script with --config when filled in Log folder /home/train/projects/GeoOPSD/tf-logs Links the experiment to TensorBoard event files Weights /home/train/checkpoints/run-01 Shared with the folder in Checkpoints Git repository /home/train/repos/GeoOPSD Can point to a separate checkout. Click Open Git to inspect its history Enter the training PID and leave the field. If the current GPU sample contains that process, the app fills in its GPU indices. Enter Best accuracy manually or choose an accuracy series under Metric to use the highest value among the loaded samples. Check the run and tag first, especially when both training and validation accuracy are available. Add your notes and click Save snapshot . The list shows the latest 300 local snapshots for this server account. Select a snapshot and click Load to restore its fields or Export JSON to save a separate copy. If you supplied a Git path and PID, the app also tries to record the commit, branch and process details. Snapshots store metadata and paths. Download code, weights and logs separately. Keep passwords and keys out of your notes."
+  ],
+  [
+    "research.html#checkpoints",
+    "Research tools",
+    "Download checkpoints or prepare a resume command",
+    "In Checkpoints , select a folder and click Scan . The list shows common checkpoint files in that folder, newest first. The summary shows total and selected sizes. If a run has its own subfolder, open it and scan again. Select files and click Toggle best to protect them during cleanup on this computer. Click again to remove the local mark. Select one or more files, click Download and choose a local folder. If names conflict, choose an empty folder or use File transfer to resolve them. Fill in the script under Experiments , select one checkpoint and click Resume command . Check the environment, work folder and whether the script accepts --config and --resume . Edit the command as needed before copying it. Run the command yourself in a terminal when ready."
+  ],
+  [
+    "research.html#cleanup",
+    "Research tools",
+    "Clean up old checkpoints",
+    "Confirmation permanently deletes remote files. Download anything you need to keep first. Check the purpose of each file, particularly .bin , .h5 and .hdf5 files that may hold datasets. Scan the folder again, select older files with Ctrl or Shift , and click Clean selected . A batch can include 1 to 100 unprotected files. Verify the server, full paths, number of protected files and estimated space savings. Expand the details for longer lists. Choose Cancel if anything is unclear. After confirmation, review the deleted and skipped counts. Click Scan again to verify the result. If the connection drops, check the folder after reconnecting. Cleanup protects local best marks, names containing labels such as best , last or latest , the newest checkpoint, linked files and files updated in the last two minutes. The server checks file identity and usage again before deletion. It skips changed or busy files and files for which the filesystem cannot grant an exclusive lease."
+  ],
+  [
+    "research.html#conda",
+    "Research tools",
+    "Inspect and compare Conda environments",
+    "Open Conda and click List environments . If detection fails, enter the remote executable path, such as ~/miniconda3/bin/conda . Choose A and click Inspect A . The summary identifies Python, PyTorch, CUDA and TensorFlow versions from installed packages. A dash means no matching package was identified. The CUDA value describes packages in this environment. Check the server driver separately. Choose B and click Compare to see missing packages, version differences and changes between pip and Conda installations. Both export buttons use A. environment.yml lists Conda and pip packages with version pins and omits private channel URLs and environment variables. requirements.txt lists Python packages and versions from installed .dist-info metadata. Check package sources, system dependencies and drivers separately when reproducing a run."
+  ],
+  [
+    "research.html#datasets",
+    "Research tools",
+    "Preview research data",
+    "In Data and images , enter a remote path in A and click Preview . You can also right-click a file in the remote list in Terminal or File transfer and select Research preview . If a reader module is missing, click Find Conda environments , select a trusted environment with the module under Remote Python , and retry. Format Preview NPY, NPZ Shape, data type and sample values. Statistics cover up to the first 1,024 elements. NPZ checks up to 64 entries MAT, H5, HDF5, Parquet Variables, datasets or table schema. Standard MAT requires scipy , MAT 7.3 and HDF5 require h5py , and Parquet requires pyarrow CSV, JSON, YAML Up to the first 64 KiB of text. Large files show a partial preview Safetensors Tensor names, types and shapes from a header up to 256 KiB PLY, PCD, OBJ XY projection of up to 4,096 sampled points, coloured by Z height. Some compressed or unusual layouts provide headers only Previews show bounded samples or metadata. The reader skips pickled object payloads. Use Checkpoints to inspect sizes and download model files such as .pt and .pth ."
+  ],
+  [
+    "research.html#images",
+    "Research tools",
+    "Compare two images",
+    "Enter remote image paths for the same scene in A and B, then click Preview . Leave B empty to view a single image. PNG, JPG, BMP and WebP images can each be up to 24 MiB and 16 megapixels, with a maximum side length of 16,384 pixels. In Side by side , both images zoom and pan together. Scroll over a detail to zoom around the pointer, then drag to pan. The footer shows pixel coordinates and colour at the pointer. Choose Swipe and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences. Click Fit to reset the view. Export PNG saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies."
+  ],
+  [
+    "research.html#distributed",
+    "Research tools",
+    "Inspect distributed workers",
+    "Open Distributed and click Inspect ranks . Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields. For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check Process monitoring to confirm the job is running, then check which training fields the launcher sets."
+  ],
+  [
+    "research.html#queue",
+    "Research tools",
+    "Queue training by time and GPU availability",
+    "Scheduling starts disabled. The queue belongs to the current Research tools window and SSH session. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible. Under Experiments , verify the trusted work folder, environment, .py or .sh script and optional config file. Use an absolute work path or one starting with ~/ . The account needs permission to write logs there. Open Queue . Leave GPU blank for automatic selection or enter a single index. Set the earliest start in your computer’s local time, minimum free VRAM and maximum utilization. For example, require at least 4,096 MiB free and at most 10% utilization. The app checks recent samples and cannot reserve a GPU. Enter any additional arguments, such as --epochs 30 , then click Add to queue . Quote values containing spaces. For another run, edit the parameters and add another job. Each entry keeps the settings in effect when you added it. Click Review and enable . Check the SSH account, scripts, arguments and resource conditions, then click Allow launches . The client waits for a fresh, valid GPU sample that meets the conditions. Select a job to see launch details and the log path. The process writes standard output and errors to training-*.log in the work folder. After a successful exit, the queue waits for another fresh sample before checking the next entry. Click Pause queue to prevent further launches. Closing the window or disconnecting SSH also stops scheduling. Processes already started can continue running on the server. After a failure, disconnection or uncertain status, check the log and remote processes before starting another copy. Reconnecting never replays the queue automatically."
   ],
   [
     "processes.html#gpu",
@@ -264,6 +342,36 @@ window.sections = [
     "Secrets default to <redacted> . Prefer a local SSH agent, key path or interactive authentication. If you need the full credentials, verify the recipient before confirming Include credentials . Sign-in method Information included after confirmation Password Login password Pasted key Private key text and passphrase Key file Path and passphrase. Confirm Include private key text separately to read the file The app can use an active connection or an available saved credential when the vault is enabled. Copying, leaving the page or waiting 60 seconds masks the preview again. This cannot revoke copied or pasted data . Clipboard history, sync services, AI logs and chats may retain copies. Never post full prompts in issue reports."
   ],
   [
+    "mobile.html#install",
+    "Mobile",
+    "Install and connect",
+    "Download the Android debug APK · SHA-256 The Android test APK requires Android 9 or later. Check the source and SHA-256 checksum before installing. Different test builds may use different debug signing keys. HarmonyOS is available as an ArkTS and C++ project . It requires DevEco Studio, a developer signature and an ARM64 device. Device verification is pending. The mobile interface currently uses Chinese labels. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
+  ],
+  [
+    "mobile.html#fingerprint",
+    "Mobile",
+    "Verify the host fingerprint",
+    "Ask the administrator for the SSH host key fingerprint through a trusted channel. If you have access to an independent server console, run the following command there to list the fingerprints of public host keys in the default OpenSSH directory. For custom host key locations or ports, confirm which SSH service is in use. See OpenSSH host keys and ssh-keygen . for key in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -E sha256 -lf \"$key\" done Compare the full string beginning with SHA256: on your phone. Trust only an exact match. Cancel if you cannot verify it. After a server rebuild or key rotation, verify the new fingerprint independently. On Android, long-press the offline server card, tap Reset host trust (重置主机信任) , reconnect and check the fingerprint again."
+  ],
+  [
+    "mobile.html#monitor",
+    "Mobile",
+    "Multiple servers, alerts and compact windows",
+    "Resources refresh about every five seconds. CPU and network rates require two samples. The Linux host needs Python 3 and NVIDIA monitoring requires nvidia-smi . Return to the server list to add another host while keeping existing connections open. Action Android HarmonyOS project Check GPUs GPU 雷达 combines all hosts. Tap a GPU for recent trends Switch hosts to view GPU load and memory Enable alerts Open 设置 → 系统通知 . Idle thresholds are adjustable Open 消息 → 开启系统通知 Use a small window Tap 小窗 in Resources or Training and allow picture-in-picture Resize the app on a device that supports freeform windows The default idle rule requires at most 5% GPU utilization and 1024 MiB of used GPU memory for two consecutive samples. Android polls in the foreground and picture-in-picture. The phone may suspend background work. Alerts can stop after locking the screen or closing the app. Check the update time and connection status."
+  ],
+  [
+    "mobile.html#training",
+    "Mobile",
+    "View training logs",
+    "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. On Android, select runs for the same metric, drag to inspect values or pinch to zoom in on recent steps. Statistics cover the finite samples held in memory. HarmonyOS displays one series at a time. TensorBoard link (TensorBoard 链接) starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as http://127.0.0.1:16006/ . Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap Stop (停止) when finished. Other apps on the phone may also be able to reach the local port. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
+  ],
+  [
+    "mobile.html#tools",
+    "Mobile",
+    "Terminal and files",
+    "The terminal supports line input, arrow keys and Ctrl+C. Full-screen terminal programs may render incorrectly. Android also offers process, port, Conda environment and read-only Git history views under More (更多) . File transfers require SFTP on the server. On Android, browse a remote folder, tap a file to download it or tap Upload (上传) to select a local file. Long-press an entry to use its path for training logs. On HarmonyOS, enter the full remote filename before choosing a direction. Choose a new name if the destination exists. Check for partial files after an interrupted transfer."
+  ],
+  [
     "settings.html#language",
     "Settings, tray & logs",
     "Language and layout",
@@ -309,7 +417,7 @@ window.sections = [
     "settings.html#notifications",
     "Settings, tray & logs",
     "SSH interruptions and notifications",
-    "Click the bell next to Settings at the lower left. Git watches add commit and push events to the inbox. SSH notifications cover connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each SSH card shows the server name, user@IP, status and local event time. See the server’s session log for process exits and idle GPU events . SSH events in the inbox with a red dot on each unread card A red dot on the bell indicates unread messages. A red dot on the app icon means at least one server is online. Opening the list preserves unread messages. Click a card to mark it as read, or choose Mark all as read . Click × to close the list. The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit. With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox. Manage alerts and retries under Settings → Preferences → SSH connections . Each server has an independent timer. Manual disconnects are silent. SSH connections lets you set the interruption threshold, recovery notices and maximum retries The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch."
+    "Click the bell next to Settings at the lower left. Git watches add commit and push events to the inbox. SSH notifications cover connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each SSH card shows the server name, user@IP, status and local event time. See the server’s session log for process exits and idle GPU events . SSH events in the inbox with a red dot on each unread card A red dot on the bell indicates unread messages. A red dot on the app icon means at least one server is online. Opening the list preserves unread messages. Click a card to mark it as read, or choose Mark all as read . Click × to close the list. The broom clears all read and unread messages after confirmation. Session logs are kept. The inbox holds the latest 100 messages until you quit. With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox. Manage alerts and retries under Settings → Preferences → SSH connections . Each server has an independent timer. Manual disconnects are silent. SSH connections lets you set the interruption threshold, recovery notices and maximum retries The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch."
   ],
   [
     "settings.html#cleanup",
@@ -322,6 +430,12 @@ window.sections = [
     "Settings, tray & logs",
     "Preview cache",
     "Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-hour retention period. Active previews and unsynced edits are protected. Close your editor and back up edits before clearing the cache. External edits can grow files beyond the configured limit. Free space before downloading more files."
+  ],
+  [
+    "settings.html#events",
+    "Settings, tray & logs",
+    "Notification categories and quiet hours",
+    "In Settings → Preferences → Notifications , choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running. Resource alerts uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure metric alerts by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut."
   ],
   [
     "help.html#ssh",

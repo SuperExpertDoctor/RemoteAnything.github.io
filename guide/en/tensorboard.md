@@ -4,8 +4,37 @@ After SSH connects, open **TensorBoard** on the server tab. Each task has its ow
 
 | Situation | Mode | When stopped |
 |---|---|---|
+| Compare scalars | Dashboard | Reading stops, training continues |
 | Logs exist, but the service needs starting | Start and forward TensorBoard | Stops the managed instance and its tunnel |
 | TensorBoard is already running | Forward existing TensorBoard | Closes the tunnel and leaves the service running |
+
+## Dashboard {#dashboard}
+
+Read scalars over SSH without installing or starting TensorBoard. In a new task, choose **Start and forward TensorBoard** to enter a remote log folder. Leave the start checkbox clear. Use **Scan and preview** to inspect the first batch, then save and select **Dashboard**. Switch folders with the top selector and copy the full path from the line underneath.
+
+![Training loss, validation accuracy, learning rate and validation loss for two sample runs](shot:studio)
+
+Check runs and tags in the left pane. Search by name or tag and double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **TensorBoard link** for images, histograms or other plugins. Switching views keeps running tunnels open.
+
+## Comparing and exporting {#compare}
+
+Use **Compare servers** to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
+
+![Run comparison with raw statistics and smoothed curves using sample data](shot:compare)
+
+The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only.
+
+## Refresh, cache and traffic {#cache}
+
+- Use **Log settings** for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth.
+- Under **Settings → Preferences → Training dashboard**, the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling.
+- A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept.
+
+## Metric alerts {#alerts}
+
+Open **Metric alerts**, choose a run and metric, then enable a rule. Watch for NaN or Inf, targets, sudden increases, new records or stalled updates. Configure raw thresholds, consecutive samples and cooldown. Rules pause during initial loading, disconnects and backlog replay.
+
+To detect CUDA OOM or completion markers, specify the separate text file used for training output and set a completion marker. See [Notifications](settings.html#events) for delivery settings or [Research tools](research.html#experiments) for experiment records.
 
 ## Start a new instance {#launch}
 
@@ -22,7 +51,7 @@ Click **Add log directory**. This example uses TensorBoard from the `agentopsd` 
 | Remote port | Listening port on the server |
 | Local port | The port the local browser connects to |
 
-Check **Start after saving** and save. Once the task is **Running**, select **Open in browser**. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.
+Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** on the **TensorBoard link** tab. Once the task is **Running**, select **Open in browser**. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.
 
 ![A running experiment with its port mapping, log folder and process status](shot:board)
 

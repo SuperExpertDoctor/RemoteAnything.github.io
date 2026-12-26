@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TensorBoard · RemoteAnything 使用手册</title>
-<meta name="description" content="在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。">
+<meta name="description" content="在内置看板比较训练曲线，也可通过 SSH 转发到本机浏览器访问完整 TensorBoard。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="search.js?v=main-git-fonts"></script>
@@ -42,6 +42,9 @@
 <a href="tensorboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 
 
+<a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
+
+
 <a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
 
 
@@ -53,18 +56,21 @@
 
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
+
+<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>移动端</a>
+
 <h3>参考</h3>
 <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
 <div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
-<h1>TensorBoard</h1><p>在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。</p></div>
+<h1>TensorBoard</h1><p>在内置看板比较训练曲线，也可通过 SSH 转发到本机浏览器访问完整 TensorBoard。</p></div>
 
 </div>
 <article>
@@ -80,6 +86,11 @@
 </thead>
 <tbody>
 <tr>
+<td>直接查看训练曲线</td>
+<td>内置看板</td>
+<td>停止读取，训练继续</td>
+</tr>
+<tr>
 <td>有日志目录，需要启动服务</td>
 <td>启动并转发 TensorBoard</td>
 <td>结束该任务启动的实例和转发</td>
@@ -91,9 +102,26 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="dashboard">内置看板</h2>
+<p>已有事件目录时，可以从 SSH 直接读取标量，无需安装或启动 TensorBoard。新建任务时选择“启动并转发 TensorBoard”以填写目录，保留底部启动选项未勾选。点 <strong>扫描并预览</strong> 检查首批记录，保存后选 <strong>内置看板</strong>。下拉菜单切换目录，顶部路径支持选中复制。</p>
+<figure><a class="zoom" href="assets/zh-studio.webp"><img src="assets/zh-studio.webp" width="1440" height="960" loading="lazy" alt="两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据"></a><figcaption>两个实验的训练损失、验证准确率、学习率和验证损失，使用演示数据</figcaption></figure>
+<p>左侧勾选实验和指标，输入名称或 Tag 筛选。双击实验可以改显示名与颜色。横轴有 Step 和相对时间两种。曲线可以保留原始值、采用 EMA 或滑动平均，也可用 PCHIP 插值。学习率保留原始变化。要看图像、直方图等插件，请切换到 <strong>TensorBoard 链接</strong>。切换视图不会停止已建立的转发。</p>
+<h2 id="compare">跨服务器对比与导出</h2>
+<p>选 <strong>跨服务器对比</strong>，勾选其他已连接服务器上的日志目录。同名指标叠加。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
+<figure><a class="zoom" href="assets/zh-compare.webp"><img src="assets/zh-compare.webp" width="1440" height="960" loading="lazy" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
+<p>统计表给出最新值、最佳值与步数，均值和标准差仅使用最近 100 个有效点。启用目标阈值后会显示达标 Step 和耗时。图表菜单可以设置单位、倍率、优化方向、纵轴范围、线宽和导出字体。导出 CSV 或 XLSX 可取得本地保留的原始点，PNG、SVG 和 PDF 输出当前图形，LaTeX 输出统计表。曲线的平滑与降采样只影响显示。</p>
+<h2 id="cache">刷新、缓存与传输量</h2>
+<ul>
+<li><strong>日志设置</strong> 可指定递归扫描、每行图表数、刷新间隔和降采样方式。自动模式优先在远端用 Python 3 解析。远端解析不可用时可确认改用 SFTP 在电脑解码。该模式会传输原始文件数据，流量较大。</li>
+<li><strong>设置 → 偏好设置 → 训练可视化</strong> 中，默认每 10 秒刷新，单条曲线绘制上限为 2,000 点。省流量模式下常规刷新间隔至少 60 秒。首轮或积压数据会分批追赶。未显示且未设置提醒的来源暂停轮询。</li>
+<li>每个日志源保留最多 50,000 个标量点，每条序列最多 20,000 点。磁盘缓存默认上限 500 MiB，可关闭或单独清空。清空只移除电脑上的指标和读取位置，下次可能需要重新扫描。远端训练事件文件始终保留。</li>
+</ul>
+<h2 id="alerts">指标提醒</h2>
+<p>点 <strong>指标提醒</strong> 选择实验和指标，启用规则。可检查 NaN 或 Inf、阈值达标、相邻记录突增、最佳值更新和长时间无更新。按原始单位填写阈值，并设置连续样本数与冷却时间。首次回放、断线和历史追赶时暂停判断，避免把旧记录当作新的告警。</p>
+<p>如需检查 CUDA OOM 和训练结束标志，指定程序实际写入的文本输出文件，填写结束标志。它与事件文件是两种数据源。提醒进入<a href="settings.html#events">通知中心</a>，也可以在<a href="research.html#experiments">科研工具</a>保存实验信息。</p>
 <h2 id="launch">启动新实例</h2>
 <p>点击 <strong>添加日志目录</strong>。下面的示例会启动环境 <code>agentopsd</code> 中的 TensorBoard，读取 GeoOPSD 项目的训练日志。</p>
-<figure><a class="zoom" href="assets/zh-editor.webp"><img src="assets/zh-editor.webp" width="512" height="546" loading="lazy" alt="添加日志目录时，两个端口可以分别开启自动选择"></a><figcaption>添加日志目录时，两个端口可以分别开启自动选择</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-editor.webp"><img src="assets/zh-editor.webp" width="620" height="546" loading="lazy" alt="添加日志目录时，两个端口可以分别开启自动选择"></a><figcaption>添加日志目录时，两个端口可以分别开启自动选择</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -128,8 +156,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>选中 <strong>保存后启动此任务</strong> 并保存。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片分别列出 <strong>Conda 环境</strong> 和 <strong>端口映射</strong>。点击日志目录或本地地址旁的复制按钮可取回完整值。仅转发模式会显示转发标记。</p>
-<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1260" height="850" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
+<p>如需立即运行服务，勾选 <strong>保存后启动 TensorBoard 并建立端口映射</strong>。如已保存，切换到 <strong>TensorBoard 链接</strong>，点击 <strong>启动</strong>。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片分别列出 <strong>Conda 环境</strong> 和 <strong>端口映射</strong>。点击日志目录或本地地址旁的复制按钮可取回完整值。仅转发模式会显示转发标记。</p>
+<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1440" height="960" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
 <h2 id="forward">转发现有实例</h2>
 <p>选择 <strong>仅转发现有 TensorBoard</strong>，如果已知服务端口，直接填入远端端口。本地端口可以自动选择。远端自动模式会尝试识别当前用户的现有实例，发现多个时需要选择，未找到时尝试 <code>6006</code>。</p>
 <p>映射 <code>6006（远端）→ 16006（本地）</code> 表示浏览器在本机打开 <code>http://127.0.0.1:16006/</code>，流量通过 SSH 到达远端回环地址的 <code>6006</code>。实际网址以任务卡为准。</p>
@@ -145,12 +173,12 @@
 </article>
 <footer>
 <a href="resources.html"><small>← 上一篇</small>资源监视与 GPU 雷达</a>
-<a class="next" href="processes.html"><small>下一篇 →</small>进程监视与任务管理</a>
+<a class="next" href="research.html"><small>下一篇 →</small>科研工具</a>
 </footer>
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#mode">选择启动方式</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a>
+<a href="#mode">选择启动方式</a><a href="#dashboard">内置看板</a><a href="#compare">跨服务器对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

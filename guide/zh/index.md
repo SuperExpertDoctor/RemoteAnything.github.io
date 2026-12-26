@@ -1,4 +1,4 @@
-本文档对应 [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main)。[Git 监视与网络辅助](git-graph.html#watch)、[字体与在线红点](settings.html#fonts) 等更新尚未包含在下载页的 v1.4.0 中。
+RemoteAnything v1.5.0 支持[内置训练看板](tensorboard.html#dashboard)、[科研工具](research.html)和[移动端](mobile.html)。桌面客户端提供中英文界面。
 
 ## 下载便携版 {#download}
 
@@ -28,11 +28,9 @@
 
 ## 打开训练曲线 {#experiment}
 
-假设远端 Conda 环境 `agentopsd` 已安装 TensorBoard，事件文件位于 `/home/train/projects/GeoOPSD/tf-logs`。
-
-1. 打开 **TensorBoard → 添加日志目录**，选择 **启动并转发 TensorBoard**。
-2. 填写上面的环境名和远端日志目录。两端都保留 **自动选择**，勾选 **保存后启动此任务**。
-3. 看到 **运行中** 后点击 **在本地浏览器打开**。任务卡会显示实际端口和实验名 `GeoOPSD`。
+1. 在目标服务器的 **TensorBoard** 面板点 **添加日志目录**，输入远端目录，例如 `/home/train/projects/GeoOPSD/tf-logs`。
+2. 点 **扫描并预览**，确认指标后保存。打开 **内置看板**，选择实验和指标即可看曲线。
+3. 需要完整插件时填写 Conda 环境，切换到 **TensorBoard 链接** 并启动。就绪后点击 **在本地浏览器打开**。
 
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
 

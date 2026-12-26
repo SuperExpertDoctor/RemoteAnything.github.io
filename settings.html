@@ -42,6 +42,9 @@
 <a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 
 
+<a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
+
+
 <a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
 
 
@@ -53,13 +56,16 @@
 
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
 
+
+<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>移动端</a>
+
 <h3>参考</h3>
 <a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 
 
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.4.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.4.0 · 发行说明</a>
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明</a>
 </nav>
 <main id="main">
 <div class="intro">
@@ -156,7 +162,7 @@
 <ul>
 <li><strong>铃铛红点</strong> 表示有未读消息。<strong>应用图标红点</strong> 表示至少有一台服务器已连接。</li>
 <li>打开列表会保留未读状态。点击卡片标记该条已读，或用 <strong>全部标记已读</strong>。点击 <strong>×</strong> 关闭通知中心。</li>
-<li>小扫帚直接清空所有已读和未读消息，保留会话日志。通知中心仅保留本次运行的最近 100 条消息。</li>
+<li>点击小扫帚并确认后会清空所有已读和未读消息，保留会话日志。通知中心仅保留本次运行的最近 100 条消息。</li>
 <li>主窗口打开时，消息留在通知中心。最小化到托盘后通过系统通知提醒。点击系统通知可回到通知中心。系统未显示提醒时仍可在客户端查看消息。</li>
 </ul>
 <p>在 <strong>设置 → 偏好设置 → SSH 连接管理</strong> 配置断线处理。各服务器独立计时，主动断开不会触发告警。</p>
@@ -194,15 +200,18 @@
 <p>如果删除存档时有凭据无法移除，相关存档会保留。检查目录权限并解锁系统密钥环后重试。</p>
 <h2 id="cache">预览缓存</h2>
 <p>文件缓存默认上限 512 MiB，超过 50 MiB 的单个文件先询问，保留时间默认 24 小时。活动预览和本地修改受保护。使用 <strong>清理缓存</strong> 前请先关闭编辑器并备份改动。若用户在外部编辑器中扩大了文件，缓存可能超过预设值，清理空间后才能继续下载。</p>
+<h2 id="events">消息类型与静音</h2>
+<p>打开 <strong>设置 → 偏好设置 → 消息通知</strong>，可分别控制 SSH、Git、GPU 空闲、进程退出、训练指标、传输完成、存储和显存提醒。夜间静音按本机时间 22:00 至次日 08:00 生效，消息仍进入通知中心。打开严重异常例外后，SSH 失败、进程退出、非法指标或显存不足可继续触发系统通知。清除通知不会中断监视。</p>
+<p>在 <strong>资源告警</strong> 调节磁盘可用空间、GPU 显存占比和连续采样次数。默认分别为 5 GiB、98% 和 3 次。<a href="tensorboard.html#alerts">指标提醒</a>按实验与指标分别设置。输入框提供右键编辑菜单，密码框限制复制和剪切。</p>
 </article>
 <footer>
-<a href="prompts.html"><small>← 上一篇</small>Prompt Template</a>
+<a href="mobile.html"><small>← 上一篇</small>移动端</a>
 <a class="next" href="help.html"><small>下一篇 →</small>常见问题</a>
 </footer>
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a>
+<a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

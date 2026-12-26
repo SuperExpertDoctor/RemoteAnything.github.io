@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动端 · RemoteAnything 使用手册</title>
+<meta name="description" content="连接手机上的 SSH 工作区，查看资源、训练曲线和小窗，使用终端和传输文件。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js?v=main-git-fonts"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+
+<a href="mobile.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>移动端</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
+<h1>移动端</h1><p>连接手机上的 SSH 工作区，查看资源、训练曲线和小窗，使用终端和传输文件。</p></div>
+
+</div>
+<article>
+<h2 id="install">安装与连接</h2>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Android-debug.apk">下载 Android 调试 APK</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.0/RemoteAnything-Android-debug.apk.sha256">SHA-256</a></p>
+<p>Android 测试版支持 Android 9 及以上版本。使用项目提供的调试 APK，安装前请核对来源和 SHA-256 校验值。不同构建可能使用不同的调试签名。鸿蒙端目前提供 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main/src/mobile">ArkTS 和 C++ 工程</a>，需要 DevEco Studio、开发者签名和 ARM64 设备，尚未通过真机验证。</p>
+<ol>
+<li>在 <strong>服务器</strong> 页点 <strong>＋</strong>，分别填写主机地址、端口和用户名。</li>
+<li>选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。</li>
+<li>核对服务器指纹后登录。手机保存连接资料和主机指纹。密码、私钥与口令不会写入应用存档。使用粘贴功能时，留意系统剪贴板和输入法的历史记录。</li>
+</ol>
+<h2 id="fingerprint">首次核对主机指纹</h2>
+<p>请管理员通过可信渠道提供服务器 SSH 主机公钥的 SHA256 指纹。能访问独立管理控制台时，可在控制台运行以下命令，查看 OpenSSH 默认位置的主机公钥指纹。命令只读取公钥。自定义密钥位置或端口时，请确认对应的 SSH 服务。参见 <a href="https://man.openbsd.org/sshd#FILES">OpenSSH 主机密钥</a>和 <a href="https://man.openbsd.org/ssh-keygen.1">ssh-keygen</a>。</p>
+<pre><code class="language-bash">for key in /etc/ssh/ssh_host_*_key.pub; do
+  ssh-keygen -E sha256 -lf &quot;$key&quot;
+done
+</code></pre>
+<p>逐字核对手机弹窗中以 <code>SHA256:</code> 开头的完整字符串。<strong>只有完全一致才点信任</strong>。如果不匹配或无法核实，请取消。主机重装或管理员轮换密钥后，先独立确认新指纹。Android 可长按离线服务器卡片，选择 <strong>重置主机信任</strong>，再连接并核对。</p>
+<h2 id="monitor">多台服务器、提醒与小窗</h2>
+<p>资源页约每 5 秒从远程 Linux 采集一次数据，CPU 和网络速率需等待两个样本。服务器需要 Python 3，NVIDIA 显卡监测还需要 <code>nvidia-smi</code>。返回服务器页添加下一台即可保留已有连接。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Android</th>
+<th>HarmonyOS 工程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看 GPU</td>
+<td><strong>GPU 雷达</strong> 汇总多台主机，点单卡查看近期曲线</td>
+<td>切换主机查看显卡和显存</td>
+</tr>
+<tr>
+<td>接收提醒</td>
+<td><strong>设置 → 系统通知</strong>，可调空闲阈值</td>
+<td><strong>消息 → 开启系统通知</strong></td>
+</tr>
+<tr>
+<td>保留小窗</td>
+<td>在资源或训练页点 <strong>小窗</strong>，允许画中画</td>
+<td>在支持自由窗口的设备上缩窄应用，自动显示精简视图</td>
+</tr>
+</tbody>
+</table></div>
+<p>默认空闲条件为 GPU 利用率不超过 5%，已用显存不超过 1024 MiB。连续两次都满足才提醒。Android 在前台和画中画期间轮询。手机系统可能暂停后台进程，锁屏或退出后不保证持续告警。请核对小窗里的更新时间和断线提示。</p>
+<h2 id="training">查看训练日志</h2>
+<p>进入 <strong>训练</strong>，填写服务器上的绝对路径，例如 <code>/home/train/project/tf-logs</code>。</p>
+<ul>
+<li><strong>内置看板</strong> 约每 10 秒增量读取事件文件，直接显示标量。Android 可勾选同一指标的多组实验，滑动查看采样值，双指缩放最近步数。原始统计只覆盖手机内存保留的有限记录。鸿蒙端逐条切换指标。</li>
+<li><strong>TensorBoard 链接</strong> 启动服务器上的原版服务，可指定 Conda 环境名。应用通过 SSH 生成手机本地的 <code>http://127.0.0.1:端口/</code> 链接。等待服务启动后在浏览器打开。Android 可选端口，鸿蒙端使用远程 6006。保持 SSH 连接，用完点 <strong>停止</strong>。本机其他应用也可能访问这个端口。</li>
+</ul>
+<p>没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 <code>tensorboard</code> 或 <code>conda</code>，再核对端口是否冲突。</p>
+<h2 id="tools">终端与文件</h2>
+<p>终端支持逐行命令、方向键和 Ctrl+C，适合查看日志、运行短命令。全屏终端程序的显示可能不完整。Android 的 <strong>更多</strong> 提供进程、端口、Conda 环境和只读 Git 提交图。</p>
+<p>SFTP 需要服务器启用文件传输子系统。Android 可浏览远端目录，点文件下载，点 <strong>上传</strong> 选择本机文件，长按远端条目可将路径用于训练看板。鸿蒙端填写完整远程文件名后再选择方向。上传遇到重名文件请更换目标名称，中断后检查是否有未完成的文件。</p>
+</article>
+<footer>
+<a href="prompts.html"><small>← 上一篇</small>Prompt Template</a>
+<a class="next" href="settings.html"><small>下一篇 →</small>设置、托盘与日志</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#install">安装与连接</a><a href="#fingerprint">首次核对主机指纹</a><a href="#monitor">多台服务器、提醒与小窗</a><a href="#training">查看训练日志</a><a href="#tools">终端与文件</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>

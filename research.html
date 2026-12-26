@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科研工具 · RemoteAnything 使用手册</title>
+<meta name="description" content="保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search.js?v=main-git-fonts"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+
+
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>English</a>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+
+<h3>入门指南</h3>
+<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+
+
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+
+
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+
+<h3>服务器工作区</h3>
+<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+
+
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+
+
+<a href="research.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
+
+
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+
+
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+
+
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+
+
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+
+
+<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>移动端</a>
+
+<h3>参考</h3>
+<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+
+
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+
+<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明</a>
+</nav>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
+<h1>科研工具</h1><p>保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。</p></div>
+
+</div>
+<article>
+<h2 id="experiments">记录一次实验</h2>
+<p><a href="ssh.html#auth">连接服务器</a> 后，打开 <strong>TensorBoard → 科研工具</strong>，核对窗口顶部的服务器和 SSH 账号。浏览远端目录和下载文件使用 SFTP，读取实验信息需要远端能运行 <code>python3</code>。</p>
+<ol>
+<li>在 <strong>实验记录 → 关联任务</strong> 选择现有任务，或选 <strong>独立实验</strong>。先保存当前填写的内容再切换任务，切换会重新填写表单。</li>
+<li>核对实验名称和 Conda 环境，补全远端路径。下面以一次训练为例，请换成自己的路径。</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作目录</td>
+<td><code>/home/train/projects/GeoOPSD</code></td>
+<td>训练启动位置，脚本和配置的相对路径从这里算起</td>
+</tr>
+<tr>
+<td>训练脚本</td>
+<td><code>train.py</code></td>
+<td>恢复命令和训练队列使用的入口</td>
+</tr>
+<tr>
+<td>配置文件</td>
+<td><code>configs/train.yaml</code></td>
+<td>填写后会给脚本传入 <code>--config</code></td>
+</tr>
+<tr>
+<td>日志目录</td>
+<td><code>/home/train/projects/GeoOPSD/tf-logs</code></td>
+<td>关联 TensorBoard 事件文件</td>
+</tr>
+<tr>
+<td>权重目录</td>
+<td><code>/home/train/checkpoints/run-01</code></td>
+<td>与 <strong>权重管理</strong> 的目录同步</td>
+</tr>
+<tr>
+<td>Git 仓库</td>
+<td><code>/home/train/repos/GeoOPSD</code></td>
+<td>可独立指定。点 <strong>打开仓库</strong> 查看 <a href="git-graph.html#graph">Git 历史</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>填入训练进程的 <a href="processes.html#gpu">PID</a> 后移开焦点。若当前 GPU 采样中有这个进程，客户端会填入 GPU 序号。<strong>最佳准确率</strong> 可以手动填写，也可以从 <strong>指标来源</strong> 选择关联任务已读取的准确率曲线，取现有样本中的最大值。先核对运行名称和指标，尤其要区分训练集与验证集。</p>
+<p>写好备注后点击 <strong>保存快照</strong>。右侧按服务器账号列出本机最近 300 条快照。选中一条后点击 <strong>载入</strong> 恢复表单，或点 <strong>导出 JSON</strong> 保存到其他位置。填写了 Git 仓库和 PID 时，客户端会尝试记录提交、分支和进程信息。快照只保存记录和路径，代码、权重与日志需<a href="files.html#transfer">另行下载</a>。请勿在备注中填写密钥或口令。</p>
+<h2 id="checkpoints">下载权重或生成恢复命令</h2>
+<p>在 <strong>权重管理</strong> 选择目录，点击 <strong>扫描</strong>。列表只读取当前层的常见权重文件，按修改时间从新到旧排列。顶部显示总大小和已选大小。找不到某次训练的权重时，进入它的子目录再扫描。</p>
+<ul>
+<li>选中文件并点 <strong>切换最佳标记</strong>。星标保存在本机，清理时会保护该文件。再次点击可取消星标。</li>
+<li>选择一个或多个文件，点 <strong>下载</strong>，指定本机目录。如果有同名文件，请改用空目录或使用<a href="files.html#conflict">文件传输助手</a>处理冲突。</li>
+<li>在 <strong>实验记录</strong> 填好训练脚本，选中一个权重后点 <strong>恢复命令</strong>。核对环境、目录和脚本是否接受 <code>--config</code>、<code>--resume</code>，按需编辑再复制。复制命令不会启动训练。</li>
+</ul>
+<h2 id="cleanup">清理旧权重</h2>
+<p><strong>确认后会永久删除远端文件。</strong> 先下载需要保留的副本。<code>.bin</code>、<code>.h5</code> 和 <code>.hdf5</code> 也可能是数据文件，请逐项核对用途。</p>
+<ol>
+<li>重新扫描目录，用 <strong>Ctrl</strong> 或 <strong>Shift</strong> 多选旧文件，点击 <strong>清理所选</strong>。一次可清理 1 至 100 个未受保护的文件。</li>
+<li>核对服务器、完整路径、受保护文件数和预计释放空间。文件较多时展开详细信息。任何一项不确定都可选 <strong>取消</strong>。</li>
+<li>确认后查看已删除和跳过的数量，再次 <strong>扫描</strong> 核实结果。若中途断线，重连后先检查目录。</li>
+</ol>
+<p>客户端会保留手动标记的文件、名称含 <code>best</code>、<code>last</code>、<code>latest</code> 等标记的文件、最新权重、链接关联的文件和两分钟内更新的文件。删除前会重新检查文件身份和占用情况。文件已变化、仍被占用或服务器文件系统无法提供独占文件租约时，会跳过该文件。</p>
+<h2 id="conda">查看和对比 Conda 环境</h2>
+<ol>
+<li>进入 <strong>Conda 环境</strong>，点击 <strong>列出环境</strong>。找不到 Conda 时，填写远端可执行文件路径，例如 <code>~/miniconda3/bin/conda</code>。</li>
+<li>选定 A，点击 <strong>查看 A</strong>。上方按已安装的包显示 Python、PyTorch、CUDA 和 TensorFlow 版本。<code>—</code> 表示未识别到对应包。CUDA 这一项反映环境中的包版本，驱动信息需在服务器上单独核对。</li>
+<li>选择 B，点击 <strong>对比</strong>，查看缺失的包、版本差异及 Conda 与 pip 安装来源的差异。</li>
+</ol>
+<p>两个导出按钮都使用 A。<code>environment.yml</code> 记录 Conda 和 pip 包及版本，省略私有源地址和环境变量。<code>requirements.txt</code> 从 Python 的 <code>.dist-info</code> 安装记录提取包名和版本。复现实验时还需核对软件源、系统依赖和驱动。</p>
+<h2 id="datasets">预览科研数据</h2>
+<p>在 <strong>数据与图像</strong> 将远端文件路径填入 A，点击 <strong>预览</strong>。也可在终端或文件传输助手的远端文件列表中右键选择 <strong>科研文件预览</strong>。缺少读取模块时，点击 <strong>查找 Conda 环境</strong>，从 <strong>远端 Python</strong> 选择装有相应模块的可信环境，再次预览。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>可查看的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPY、NPZ</td>
+<td>形状、类型和部分数值。统计值最多取前 1024 个元素，NPZ 最多检查前 64 项</td>
+</tr>
+<tr>
+<td>MAT、H5、HDF5、Parquet</td>
+<td>变量、数据集或表结构。普通 MAT 需要 <code>scipy</code>，MAT 7.3 和 HDF5 需要 <code>h5py</code>，Parquet 需要 <code>pyarrow</code></td>
+</tr>
+<tr>
+<td>CSV、JSON、YAML</td>
+<td>最多读取开头 64 KiB，较大的文件只显示部分文本</td>
+</tr>
+<tr>
+<td>Safetensors</td>
+<td>读取不超过 256 KiB 的文件头，查看张量名称、类型和形状</td>
+</tr>
+<tr>
+<td>PLY、PCD、OBJ</td>
+<td>最多采样 4096 个点做 XY 投影，颜色表示 Z 高度。部分压缩或特殊布局只能显示头信息</td>
+</tr>
+</tbody>
+</table></div>
+<p>预览只读取有限样本或结构。对象数组不会加载 pickle 内容，<code>.pt</code>、<code>.pth</code> 等模型文件可在 <strong>权重管理</strong> 中查看大小和下载。</p>
+<h2 id="images">对比两张图片</h2>
+<p>把同一场景的两张远端图片分别填入 A、B，点击 <strong>预览</strong>。只看一张时留空 B。支持 PNG、JPG、BMP、WebP，每张最多 24 MiB、1600 万像素，单边不超过 16384 像素。</p>
+<ul>
+<li><strong>并排对比</strong> 下，两图同步缩放和平移。把指针放在细节上滚动滚轮，拖动查看邻近区域。底部显示指针位置的像素坐标和颜色。</li>
+<li>切换到 <strong>滑动对比</strong>，拖动滑块移动分界线。两张图按中心对齐，比较像素差异前应先核对尺寸和位置。</li>
+<li>点击 <strong>适应</strong> 重置视图。<strong>导出 PNG</strong> 保存当前窗口中可见的对比区域，保留缩放和分界线位置。需要原图时请另行下载。</li>
+</ul>
+<h2 id="distributed">核对分布式训练进程</h2>
+<p>进入 <strong>分布式训练</strong>，点击 <strong>检查进程</strong>，按 Master 地址和端口核对 PID、Rank、Local、World、可见 GPU 和 Slurm 作业号。这里只检查当前服务器上属于该 SSH 用户、且暴露相应环境字段的进程。</p>
+<p>多机训练时，在每台服务器上分别检查。单台主机显示的进程数可能小于 World。列表为空时，先在<a href="processes.html#watch">进程监视</a>中确认训练是否仍在运行，再检查启动器是否设置了分布式训练字段。</p>
+<h2 id="queue">按时间和 GPU 资源排队训练</h2>
+<p>队列默认关闭，只在当前科研工具窗口和 SSH 连接中有效。任务按加入顺序串行运行。队首条件暂未满足时，后面的任务也会等待。</p>
+<ol>
+<li>在 <strong>实验记录</strong> 核对可信的工作目录、环境、<code>.py</code> 或 <code>.sh</code> 脚本和可选配置文件。工作目录要用绝对路径或 <code>~/</code> 开头的路径，并允许写入日志。</li>
+<li>打开 <strong>训练队列</strong>。GPU 留空可自动选择，或指定一个序号。设置最早启动时间（本机时间）、最少空闲显存和最高利用率。例如，空闲显存至少 4096 MiB 且利用率不超过 10%。资源检查依据最近采样，无法独占 GPU。</li>
+<li>填写附加参数，例如 <code>--epochs 30</code>，点击 <strong>加入队列</strong>。参数含空格时用引号包住。需要另一组参数时修改后再加入。每项保留加入时的设置。</li>
+<li>点击 <strong>确认并启用</strong>，逐项核对 SSH 账号、脚本、参数和资源条件，再点 <strong>允许自动启动</strong>。客户端收到新的有效 GPU 采样且条件满足后才会启动任务。</li>
+<li>选中任务查看启动信息和日志路径。标准输出与错误写入工作目录下的 <code>training-*.log</code>。当前任务成功退出后，队列等待新的 GPU 采样再检查下一项。</li>
+</ol>
+<p><strong>暂停调度</strong>、关闭窗口或断开 SSH 会阻止后续任务启动。已启动的远端进程可以继续运行。遇到失败、连接中断或状态不明时，请先核对日志和<a href="processes.html#end">远端进程</a>，避免重复启动。重连不会自动重放队列。</p>
+</article>
+<footer>
+<a href="tensorboard.html"><small>← 上一篇</small>TensorBoard</a>
+<a class="next" href="processes.html"><small>下一篇 →</small>进程监视与任务管理</a>
+</footer>
+</main>
+<aside>
+<h3>本页目录</h3>
+<a href="#experiments">记录一次实验</a><a href="#checkpoints">下载权重或生成恢复命令</a><a href="#cleanup">清理旧权重</a><a href="#conda">查看和对比 Conda 环境</a><a href="#datasets">预览科研数据</a><a href="#images">对比两张图片</a><a href="#distributed">核对分布式训练进程</a><a href="#queue">按时间和 GPU 资源排队训练</a>
+<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
+</aside>
+</div>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><input autofocus type="search" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+</body>
+</html>
