@@ -2,77 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Terminal &amp; files · RemoteAnything Docs</title>
 <meta name="description" content="Navigate remote folders with Bash and move scripts and model weights over SFTP.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=main-git-fonts"></script>
-<script defer src="../assets/app.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=4c5ddf43fb">
+<script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
+<script defer src="search.js?v=053499883e"></script>
+<script defer src="../assets/app.js?v=d334137341"></script>
 </head>
 <body>
-
-
-
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="bar">
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
-<a class="brand" href="index.html"><img src="../assets/logo.png" width="32" height="32" alt="">RemoteAnything</a>
+<button id="menu" aria-controls="chapters" aria-haspopup="dialog" aria-label="Browse chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="../assets/logo.png" width="33" height="33" alt="">RemoteAnything</a>
 <span class="docs">Docs</span>
-<button id="search" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
-<a id="lang" lang="zh-CN" href="../files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg>中文</a>
+<button id="search" aria-haspopup="dialog" aria-label="Search docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="zh-CN" href="../files.html" aria-label="中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg><span>中文</span><strong>中文</strong></a>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13z"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"></path></svg>
+</button>
 <a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div></header>
 <div class="layout">
 <nav id="nav" aria-label="Chapters">
-
-<h3>Getting started</h3>
-<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
-
-
+<h2>Getting started</h2><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>Quick start</a>
 <a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Installation</a>
-
-
 <a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH &amp; servers</a>
-
-<h3>Workspace</h3>
-<a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
-
-
+<h2>Workspace</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
 <a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
-
-
 <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>Research tools</a>
-
-
 <a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
-
-
 <a href="files.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
-
-
 <a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
-
-
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
-
-
-<a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>Mobile</a>
-
-<h3>Reference</h3>
-<a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
-
-
+<h2>Mobile</h2><a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>Android &amp; HarmonyOS</a>
+<a href="apple.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M10 18h4"></path></svg>iPhone &amp; iPad</a>
+<h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
-
-<a class="release" href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · Release notes</a>
-</nav>
-<main id="main">
-<div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
-<h1>Terminal &amp; files</h1><p>Navigate remote folders with Bash and move scripts and model weights over SFTP.</p></div>
-
+<div class="links">
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
+</nav>
+<main id="main" class="files">
+<div class="intro">
+<div class="heading">
+<div class="eyebrow">Workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
+<h1>Terminal &amp; files</h1>
+<p>Navigate remote folders with Bash and move scripts and model weights over SFTP.</p>
+</div>
+</div>
+<aside>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
+<div class="outline"><a href="#terminal">Change directories in the terminal</a><a href="#transfer">Upload and download</a><a href="#conflict">Resolve name conflicts</a><a href="#pause">Pause or interrupt</a><a href="#open">Open a remote file</a><a href="#ide">Open a remote folder</a><a href="#editors">Configure remote development</a></div>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</aside>
+<div class="prose">
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#terminal">Change directories in the terminal</a><a href="#transfer">Upload and download</a><a href="#conflict">Resolve name conflicts</a><a href="#pause">Pause or interrupt</a><a href="#open">Open a remote file</a><a href="#ide">Open a remote folder</a><a href="#editors">Configure remote development</a></details>
 <article>
 <h2 id="terminal">Change directories in the terminal</h2>
 <p>Open <strong>Terminal</strong>. The remote directory is on the left and an interactive Bash session is on the right. Try these commands in the shell.</p>
@@ -105,7 +92,7 @@ pwd
 </table></div>
 <p>Neither arrow is selected initially. Click an arrow to select it, click it again to clear it, or choose the opposite arrow. File selections remain. Start requires files and a direction. The direction stays locked while transferring or paused.</p>
 <p>Confirm the direction and destination, then start the transfer. The progress area shows file count, bytes, speed and estimated time left.</p>
-<figure><a class="zoom" href="../assets/en-files.webp"><img src="../assets/en-files.webp" width="1260" height="850" loading="lazy" alt="Local and remote folders with direction controls between them"></a><figcaption>Local and remote folders with direction controls between them</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-files.webp"><img src="../assets/en-files.webp" width="1260" height="850" loading="lazy" decoding="async" alt="Local and remote folders with direction controls between them"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Local and remote folders with direction controls between them</figcaption></figure>
 <h2 id="conflict">Resolve name conflicts</h2>
 <ul>
 <li><strong>Overwrite</strong> replaces the destination. The source stays unchanged.</li>
@@ -122,7 +109,7 @@ pwd
 <p>To inspect arrays, tables or images, right-click a remote file and choose <strong>Research preview</strong>. The app opens <a href="research.html#datasets">Data &amp; images</a> on the same server, fills in A, clears B and starts the preview. Add a second image in B for a <a href="research.html#images">swipe comparison</a>.</p>
 <p>To inspect code history, right-click a remote project folder in Terminal or File transfer and select <strong>Open in Git Graph</strong>. See <a href="git-graph.html#graph">branches, commits and diffs</a>.</p>
 <h2 id="ide">Open a remote folder</h2>
-<figure><a class="zoom" href="../assets/en-terminal.webp"><img src="../assets/en-terminal.webp" width="1280" height="860" loading="lazy" alt="Editor selector below the remote tree, with Bash on the right"></a><figcaption>Editor selector below the remote tree, with Bash on the right</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-terminal.webp"><img src="../assets/en-terminal.webp" width="1280" height="860" loading="lazy" decoding="async" alt="Editor selector below the remote tree, with Bash on the right"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Editor selector below the remote tree, with Bash on the right</figcaption></figure>
 <p>In <strong>Terminal</strong>, browse to your folder on the left. Choose VS Code or PyCharm below the listing and select <strong>Open remote folder</strong>. The left pane determines which folder opens. Right-click the shell to copy, paste, clear, change directories or restart an exited session. Use <code>Ctrl+Shift+C</code> and <code>Ctrl+Shift+V</code> for the clipboard. <code>Ctrl+C</code> interrupts the command.</p>
 <ul>
 <li><strong>VS Code</strong> requires OpenSSH and the Remote - SSH extension. With a key file or nonstandard port, the app asks before appending a dedicated Host entry to <code>~/.ssh/config</code>. Check your IDE’s SSH configuration and connection target.</li>
@@ -155,24 +142,27 @@ pwd
 </tr>
 </tbody>
 </table></div>
-<figure><a class="zoom" href="../assets/en-ide.webp"><img src="../assets/en-ide.webp" width="960" height="630" loading="lazy" alt="Remote development detects VS Code and shows that PyCharm still needs configuration"></a><figcaption>Remote development detects VS Code and shows that PyCharm still needs configuration</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-ide.webp"><img src="../assets/en-ide.webp" width="960" height="630" loading="lazy" decoding="async" alt="Remote development detects VS Code and shows that PyCharm still needs configuration"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Remote development detects VS Code and shows that PyCharm still needs configuration</figcaption></figure>
 <p>To choose a version or resolve a missing editor, click <strong>Browse</strong> and select the local executable. An explicit path takes priority. Clear it to restore automatic detection. Click <strong>Detect again</strong> to check the result. After changing environment variables, you may need to quit from the tray and restart. The optional remote IDE directory takes a Linux path on the server.</p>
 </article>
 <footer>
-<a href="processes.html"><small>← Previous</small>Processes &amp; tasks</a>
-<a class="next" href="git-graph.html"><small>Next →</small>Git Graph</a>
-</footer>
-</main>
-<aside>
-<h3>On this page</h3>
-<a href="#terminal">Change directories in the terminal</a><a href="#transfer">Upload and download</a><a href="#conflict">Resolve name conflicts</a><a href="#pause">Pause or interrupt</a><a href="#open">Open a remote file</a><a href="#ide">Open a remote folder</a><a href="#editors">Configure remote development</a>
-<a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
-</aside>
+<a href="processes.html"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"></path></svg> Previous</small>Processes &amp; tasks</a><a class="next" href="git-graph.html"><small>Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></small>Git Graph</a></footer>
 </div>
-<dialog id="finder" aria-label="Search docs">
-<div class="query"><input autofocus type="search" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
-<div id="results"></div>
+</main>
+</div>
+<dialog id="chapters" aria-label="Browse chapters">
+<div class="dialog-bar"><strong>Chapters</strong><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
 </dialog>
-<dialog id="preview" aria-label="Screenshot preview"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>
+<dialog id="finder" aria-label="Search docs">
+<div class="query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><input autofocus type="search" maxlength="180" aria-label="Keywords" placeholder="Find topics, actions or errors…"><button aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="matches" role="status"></div><div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="Screenshot preview">
+<div class="dialog-bar"><span id="caption"></span>
+<button id="scale" aria-label="Original size" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6 M7 10h6 M10 7v6"></path></svg></button>
+<button class="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+</div>
+<div class="picture" tabindex="0"><img alt=""></div>
+</dialog>
 </body>
 </html>

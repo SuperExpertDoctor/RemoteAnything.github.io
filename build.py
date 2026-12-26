@@ -1,4 +1,5 @@
 """Render and check the static site. Run with Python 3.10+."""
+from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -16,12 +17,13 @@ VERSION = "v1.5.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
-    11: ("参考", "Reference"),
+    10: ("移动端", "Mobile"),
+    12: ("参考", "Reference"),
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
-     "通过 SSH 连接 Linux 服务器，查看远端 Git 提交和 TensorBoard 训练曲线。",
-     "Connect to a Linux server over SSH, explore Git history and open TensorBoard charts."),
+     "从第一次 SSH 连接开始，查看 GPU 负载，对比训练曲线，取回实验结果。",
+     "Connect over SSH to check GPUs, compare training runs and retrieve your results."),
     ("install", "下载与安装", "Installation",
      "选择适合你的 Windows 或 Linux 版本，并检查远端环境。",
      "Choose a desktop package for Windows or Linux and check the remote host."),
@@ -49,9 +51,12 @@ PAGES = [
     ("prompts", "Prompt Template", "Prompt Template",
      "在本机准备 SSH 和 TensorBoard 提示词，选择要分享的连接信息。",
      "Prepare SSH and TensorBoard prompts locally and choose which details to share."),
-    ("mobile", "移动端", "Mobile",
+    ("mobile", "Android 与鸿蒙", "Android & HarmonyOS",
      "连接手机上的 SSH 工作区，查看资源、训练曲线和小窗，使用终端和传输文件。",
      "Open an SSH workspace on your phone, follow resources and training metrics, and transfer files."),
+    ("apple", "iPhone 与 iPad", "iPhone & iPad",
+     "用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。",
+     "Connect over SSH, compare training runs and follow a metric on the Lock Screen with the SwiftUI client."),
     ("settings", "设置、托盘与日志", "Settings, tray & logs",
      "调整界面和关闭行为，管理登录凭据、本地存档与日志容量。",
      "Configure the desktop, credentials, data storage and session log limits."),
@@ -59,8 +64,15 @@ PAGES = [
      "从连接、采样和事件文件入手，定位工作区中常见的问题。",
      "Check the connection, resource samples and event files to narrow down problems."),
 ]
+# Each row uses equal-width frames in a single WebP. The browser reuses that
+# image as individually labelled, swipeable crops on small screens.
+FRAME_LABELS = {
+    "apple-iphone": (("资源监视", "训练看板", "锁屏"), ("Resources", "Training", "Lock Screen")),
+    "apple-tools": (("终端", "文件", "通知"), ("Terminal", "Files", "Notifications")),
+    "apple-metrics": (("资源监视", "训练看板"), ("Resources", "Training")),
+}
 TEMPLATE = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True,
-                       undefined=StrictUndefined).get_template("page.html")
+                       undefined=StrictUndefined, trim_blocks=True).get_template("page.html")
 
 
 def plain(html):
@@ -70,6 +82,10 @@ def plain(html):
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text.strip() + "\n", encoding="utf-8", newline="\n")
+
+
+def revision(filename):
+    return sha256((ROOT / "assets" / filename).read_bytes()).hexdigest()[:10]
 
 
 def render(lang):
@@ -84,18 +100,27 @@ def render(lang):
 
     def figure(match):
         alt, name = match.groups()
-        file = f"{lang}-{name}.webp"
+        file = f"{name}.webp" if name.startswith("apple-") else f"{lang}-{name}.webp"
         with Image.open(ROOT / "assets" / file) as im:
             width, height = im.size
-        return (f'<figure><a class="zoom" href="{assets}{file}">'
+        gallery = ""
+        if name in FRAME_LABELS:
+            labels = "|".join(FRAME_LABELS[name][pick])
+            gallery = f' data-frames="{labels}"'
+        return (f'<figure{gallery}><a class="zoom" href="{assets}{file}">'
                 f'<img src="{assets}{file}" width="{width}" height="{height}" '
-                f'loading="lazy" alt="{alt}"></a><figcaption>{alt}</figcaption></figure>')
+                f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+                'stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>'
+                f'</span></a><figcaption>{alt}</figcaption></figure>')
 
+    css_rev, js_rev = revision("style.css"), revision("app.js")
+    outputs = []
     for i, page in enumerate(pages):
         src = ROOT / "guide" / lang / (page["id"]+".md")
         md = src.read_text(encoding="utf-8-sig").replace(
             "(release:", f"({REPO}/releases/download/{VERSION}/")
-        body = markdown(md, extensions=["tables", "attr_list", "fenced_code"])
+        body = markdown(md, extensions=["tables", "attr_list", "fenced_code", "sane_lists"])
         body = re.sub(r'<p><img alt="([^"]+)" src="shot:([\w-]+)" /></p>', figure, body)
         body = body.replace("<table>", '<div class="table"><table>').replace(
             "</table>", "</table></div>")
@@ -112,11 +137,17 @@ def render(lang):
         for (anchor, title), content in zip(toc, parts[3::3]):
             search.append([page["url"]+"#"+anchor, page["title"],
                            unescape(title), plain(content)])
+        outputs.append((page, toc, body))
+
+    index = "window.sections = " + json.dumps(search, ensure_ascii=False, indent=2) + ";"
+    write(out / "search.js", index)
+    index_rev = sha256(index.encode("utf-8")).hexdigest()[:10]
+    for i, (page, toc, body) in enumerate(outputs):
         write(out / page["url"], TEMPLATE.render(
             zh=zh, t=lambda a, b: a if zh else b, page=page, pages=pages, i=i,
-            groups=groups, toc=toc, assets=assets, body=body, repo=REPO, version=VERSION))
-    write(out / "search.js", "window.sections = " +
-          json.dumps(search, ensure_ascii=False, indent=2) + ";")
+            group=groups[max(n for n in groups if n <= i)], groups=groups,
+            toc=toc, assets=assets, body=body, repo=REPO, version=VERSION,
+            css_rev=css_rev, js_rev=js_rev, index_rev=index_rev))
     print(f"{lang}: {len(pages)} pages, {len(search)} sections")
 
 

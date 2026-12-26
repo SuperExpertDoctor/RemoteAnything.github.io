@@ -1,3 +1,5 @@
+Using an Apple device? See [iPhone and iPad](apple.html) for source builds and Live Activities.
+
 ## Install and connect {#install}
 
 [Download the Android debug APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)

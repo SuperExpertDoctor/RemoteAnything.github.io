@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iPhone 与 iPad · RemoteAnything 使用手册</title>
+<meta name="description" content="用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css?v=4c5ddf43fb">
+<script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
+<script defer src="search.js?v=4a4efc1896"></script>
+<script defer src="assets/app.js?v=d334137341"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-haspopup="dialog" aria-label="打开章节目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<a class="brand" href="index.html"><img src="assets/logo.png" width="33" height="33" alt="">RemoteAnything</a>
+<span class="docs">使用手册</span>
+<button id="search" aria-haspopup="dialog" aria-label="搜索文档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<a id="lang" lang="en" href="en/apple.html" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0q-1 9-8 12M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6"></path></svg><span>English</span><strong>EN</strong></a>
+<button id="theme" aria-label="深色模式" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13z"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"></path></svg>
+</button>
+<a class="github" href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="章节">
+<h2>入门指南</h2><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
+<a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
+<a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+<h2>服务器工作区</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
+<a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
+<a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+<a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
+<a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
+<a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
+<h2>移动端</h2><a href="mobile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2z M10 5h4 M11 19h2"></path></svg>Android 与鸿蒙</a>
+<a href="apple.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M10 18h4"></path></svg>iPhone 与 iPad</a>
+<h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
+<a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
+<div class="links">
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div>
+</nav>
+<main id="main" class="apple">
+<div class="intro">
+<div class="heading">
+<div class="eyebrow">移动端 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
+<h1>iPhone 与 iPad</h1>
+<p>用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。</p>
+<div class="actions">
+<a class="primary" href="#build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"></path></svg>从源码构建</a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main/src/mobile/ios">iOS 工程<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</div>
+</div>
+</div>
+<aside>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
+<div class="outline"><a href="#build">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></div>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+</aside>
+<div class="prose">
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></details>
+<article>
+<figure data-frames="资源监视|训练看板|锁屏"><a class="zoom" href="assets/apple-iphone.webp"><img src="assets/apple-iphone.webp" width="1816" height="1264" loading="lazy" decoding="async" alt="iPhone 设计预览，使用演示数据。资源监视、训练看板与锁屏实时活动"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 设计预览，使用演示数据。资源监视、训练看板与锁屏实时活动</figcaption></figure>
+<h2 id="build">从源码构建</h2>
+<p><strong>适用于 iOS 17、iPadOS 17 及以上版本。</strong> v1.5.0 未提供 IPA 或 App Store 下载，请在 Mac 上获取 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">main 分支的完整源码</a>后构建。</p>
+<ol>
+<li>安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。</li>
+<li>在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。</li>
+</ol>
+<pre><code class="language-bash">cd src/mobile/ios
+bash Native/prepare.sh
+xcodegen generate
+open RemoteAnything.xcodeproj
+</code></pre>
+<ol start="3">
+<li>在 Xcode 选择 <strong>RemoteAnything</strong> 方案和一台 iPhone 或 iPad 模拟器。想先看示例，在 <strong>Edit Scheme → Run → Arguments</strong> 的启动参数里加入 <code>-demo</code> 再运行。演示模式不需要 SSH 凭据。连接自己的服务器前取消这项参数，重新运行。</li>
+<li>真机安装时，为 <strong>RemoteAnything</strong> 和 <strong>Monitor</strong> 选择同一个开发团队，将工程的 <code>APP_ID</code> 换为自己的标识符。应用与扩展分别使用该标识符和带 <code>.monitor</code> 后缀的标识符。修改 <code>project.yml</code> 后重新运行 <code>xcodegen generate</code>。</li>
+</ol>
+<p>也可以直接运行客户端，在 <strong>服务器</strong> 页点 <strong>查看演示数据</strong>。演示使用本地样本，只展示流程，不会执行远端命令或传输文件。</p>
+<h2 id="connect">添加 SSH 服务器</h2>
+<ol>
+<li>在 <strong>服务器</strong> 页点 <strong>添加 SSH 服务器</strong>，输入地址、用户名和 SSH 端口。服务器名称可留空，默认使用地址、用户名和端口。</li>
+<li>选择密码、私钥文件或粘贴私钥。加密私钥还需要口令。首次访问局域网服务器时，允许应用访问本地网络。</li>
+<li>需要记住密码或密钥时，打开 <strong>在本机钥匙串中保存凭据</strong>。再次使用时按系统提示通过 Face ID、Touch ID 或设备密码解锁。凭据与原主机、端口、账号和指纹关联。</li>
+<li>点 <strong>连接服务器</strong>，按照<a href="mobile.html#fingerprint">主机指纹核对步骤</a>验证 SSH 主机身份。完全一致时点 <strong>确认并连接</strong>。遇到指纹不符时，先联系服务器管理员核对变更。</li>
+</ol>
+<p>最多同时连接 6 台服务器。连接后，点顶部服务器名称可切换主机。使用系统「快捷指令」中的 <strong>打开服务器</strong> 可回到已连接的工作区。目标离线时会显示服务器列表，仍需手动登录。</p>
+<h2 id="resources">监视 GPU 和主机资源</h2>
+<p>进入 <strong>资源</strong> 后，点选 GPU 序号查看该卡的利用率和显存。总数包括正在被使用的卡，空闲数量取决于利用率和显存阈值。CPU 和网速需要至少两次有效采样才能计算。若没有数据，先检查<a href="install.html#server">服务器运行环境</a>。</p>
+<p>点 <strong>空闲</strong> 调整提醒条件。默认条件为 GPU 利用率不超过 5% 且已用显存不超过 1024 MiB。连续两次采样符合条件后发出提醒。在 <strong>更多 → GPU 资源雷达</strong> 中还可按型号、可用显存或空闲状态筛选当前服务器的 GPU。</p>
+<h2 id="training">比较训练曲线</h2>
+<p>在 <strong>训练看板</strong> 中点 <strong>添加日志目录</strong>，输入远端路径，例如 <code>/home/train/project/tf-logs</code>。要查找嵌套的实验，勾选 <strong>包含子目录</strong>，点 <strong>开始同步</strong>。</p>
+<ul>
+<li><strong>内置看板</strong> 直接读取事件文件。最多同时选择五个实验。按标签的第一段展开 <code>train</code> 或 <code>val</code>，在曲线上滑动，查看与所选 Step 最近的采样。</li>
+<li><strong>看板设置</strong> 可叠加原始曲线或调整指数平滑。点 <strong>原始记录</strong> 可核对极值。每个连接最多保留 128 条序列和 8 万个点，统计只覆盖当前保留的样本。多个服务器同时同步日志时，最多两路并行读取和解析，其余请求按顺序等待。</li>
+</ul>
+<p>iPhone 适合纵向滚动查看指标。iPad 横向有足够宽度时，可在侧边栏切换功能，并排查看多张图。</p>
+<figure><a class="zoom" href="assets/apple-ipad.webp"><img src="assets/apple-ipad.webp" width="1591" height="1209" loading="lazy" decoding="async" alt="iPad 横屏设计预览。左侧切换页面，右侧对比训练损失和学习率"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPad 横屏设计预览。左侧切换页面，右侧对比训练损失和学习率</figcaption></figure>
+<h2 id="link">打开原版 TensorBoard</h2>
+<ol>
+<li>选择 <strong>TensorBoard 链接</strong>。填写远端 Conda 环境，或留空使用 SSH 环境中的 <code>tensorboard</code>。</li>
+<li>远端和本地端口可以指定，也可留空自动分配。点 <strong>启动并转发</strong>，等待本地回环地址出现，再点 <strong>在浏览器中打开</strong>。</li>
+<li>请保持应用在前台。其他本地应用也可能访问此端口。用完后点 <strong>停止转发</strong>，再切换日志目录。</li>
+</ol>
+<h2 id="activity">锁屏与灵动岛</h2>
+<p>允许应用使用实时活动。点 GPU 卡片的图钉，或点训练指标的图钉并选择一个实验。一次固定一项读数。锁屏卡片显示指标、趋势和最近更新时间。支持灵动岛的机型还可以查看精简读数。</p>
+<p><strong>先核对更新时间。</strong> 客户端在前台通过 SSH 采样，进入后台后可能暂停。锁屏卡片可能保留上次读数，不能据此判断服务器仍在线。回到应用检查连接和最新样本。服务器名称和指标可能显示在锁屏上，请根据需要使用不含敏感信息的名称。</p>
+<p>如需关闭卡片，在 <strong>更多</strong> 中点 <strong>结束锁屏实时活动</strong>。</p>
+<h2 id="files">终端与文件</h2>
+<p>使用终端查看训练日志或输入命令。点常用命令会立即发送，控制键包括 Esc、Tab、Ctrl+C 和方向键。离开设备前，请确认长时间运行的任务不依赖当前交互式终端。</p>
+<p>在 <strong>远程文件</strong> 中浏览目录。点文件下载，或点上传按钮从系统文件选择器选择文件。长按日志目录或点右侧菜单，选 <strong>用于训练看板</strong>，即可带入路径。服务器需要启用 SFTP。从系统「文件」中使用 RemoteAnything 打开文件时，先核对待上传的服务器和目录，再确认上传。上传遇到同名文件会停止。传输中断后请检查目标文件是否完整。</p>
+<h2 id="tools">更多工具与通知</h2>
+<ul>
+<li>进入 <strong>更多</strong>，可查看当前用户进程、GPU 显存、监听端口和 Conda 环境。在 <strong>Git Graph</strong> 输入远端仓库路径，点 <strong>打开</strong> 读取服务器已有的提交历史。</li>
+<li>点铃铛打开 <strong>通知中心</strong>，点消息查看详情并标为已读，也可点 <strong>全部已读</strong>。通知中心最多保留本次使用期间的 80 条消息。需要系统提醒时，在 <strong>更多</strong> 打开 <strong>允许系统通知</strong> 并授予权限。后台暂停采样期间不会产生新读数或空闲提醒。</li>
+</ul>
+<figure data-frames="终端|文件|通知"><a class="zoom" href="assets/apple-tools.webp"><img src="assets/apple-tools.webp" width="1816" height="1264" loading="lazy" decoding="async" alt="iPhone 设计预览。SSH 终端、远端文件和通知中心"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 设计预览。SSH 终端、远端文件和通知中心</figcaption></figure>
+</article>
+<footer>
+<a href="mobile.html"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"></path></svg> 上一篇</small>Android 与鸿蒙</a><a class="next" href="settings.html"><small>下一篇 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></small>设置、托盘与日志</a></footer>
+</div>
+</main>
+</div>
+<dialog id="chapters" aria-label="章节目录">
+<div class="dialog-bar"><strong>章节目录</strong><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+</dialog>
+<dialog id="finder" aria-label="搜索文档">
+<div class="query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path></svg><input autofocus type="search" maxlength="180" aria-label="关键词" placeholder="搜索章节、操作或错误信息…"><button aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+<div id="matches" role="status"></div><div id="results"></div>
+</dialog>
+<dialog id="preview" aria-label="截图预览">
+<div class="dialog-bar"><span id="caption"></span>
+<button id="scale" aria-label="原图大小" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6 M7 10h6 M10 7v6"></path></svg></button>
+<button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+</div>
+<div class="picture" tabindex="0"><img alt=""></div>
+</dialog>
+</body>
+</html>

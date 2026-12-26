@@ -1,0 +1,75 @@
+![iPhone design preview with sample data. Resources, training charts and a Lock Screen Live Activity](shot:apple-iphone)
+
+## Build the client {#build}
+
+**The iOS and iPadOS project is on the main branch.** It targets iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA or App Store download. Build from the [full repository](https://github.com/SuperExpertDoctor/RemoteAnything) on a Mac.
+
+1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
+2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
+
+```bash
+cd src/mobile/ios
+bash Native/prepare.sh
+xcodegen generate
+open RemoteAnything.xcodeproj
+```
+
+3. Select the **RemoteAnything** scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add `-demo` under **Edit Scheme → Run → Arguments** and run the app. Disable this argument and relaunch before connecting to your server.
+4. To run on a physical device, assign **RemoteAnything** and **Monitor** to the same development team and set a unique `APP_ID` in the project. The app uses that identifier and the extension adds `.monitor`. Run `xcodegen generate` again after editing `project.yml`.
+
+You can also launch the app and tap **查看演示数据** on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files.
+
+## Add an SSH server {#connect}
+
+1. Under **Servers (服务器)**, tap **添加 SSH 服务器** and enter the host, username and SSH port. Leave the name empty to use a combination of those fields.
+2. Choose a password, a private key file or a pasted private key. Supply the passphrase for an encrypted key. Allow local network access when connecting to a server on your LAN.
+3. To save credentials, enable **在本机钥匙串中保存凭据**. Unlock them with Face ID, Touch ID or the device passcode when prompted. Saved credentials are tied to the original host, port, account and fingerprint.
+4. Tap **连接服务器** and [verify the SSH fingerprint](mobile.html#fingerprint). Tap **确认并连接** only for an exact match. If the key has changed, check with your server administrator before proceeding.
+
+Keep up to six SSH sessions open. Tap the server name at the top to switch hosts. The **打开服务器** action in Shortcuts returns to an active workspace. If the target is offline, choose it from the server list and sign in manually.
+
+## Monitor GPUs and host resources {#resources}
+
+Under **Resources (资源)**, select a GPU by index to view utilization and memory use. The total includes busy GPUs. The idle count depends on utilization and memory thresholds. CPU and network rates require two valid samples. If readings are missing, check the [server requirements](install.html#server).
+
+Tap **空闲** to adjust alerts. The default rule requires at most 5% utilization and 1024 MiB of used GPU memory for two consecutive samples. Open **更多 → GPU 资源雷达** to filter GPUs on the current server by model, free memory or idle status.
+
+## Compare training runs {#training}
+
+In **Training (训练看板)**, tap **添加日志目录** and enter a remote path such as `/home/train/project/tf-logs`. Enable **包含子目录** to include nested runs. Tap **开始同步**.
+
+- **Dashboard (内置看板)** reads event files directly. Choose up to five runs. Expand groups by tag prefix, such as `train` or `val`, then drag across a chart to inspect the nearest sample for each run.
+- **Dashboard settings (看板设置)** lets you overlay raw values and adjust exponential smoothing. Tap **原始记录** to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples.
+
+Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side.
+
+![iPad landscape design preview with workspace navigation, training loss and learning rate](shot:apple-ipad)
+
+## Open TensorBoard in the browser {#link}
+
+1. Select **TensorBoard 链接**. Enter a remote Conda environment, or leave it blank to use `tensorboard` from the SSH environment.
+2. Specify the remote and local ports, or leave them blank for automatic selection. Tap **启动并转发**, wait for the loopback URL and tap **在浏览器中打开**.
+3. Keep the app in the foreground. Other apps on the device may be able to access the local port. Tap **停止转发** before switching log directories.
+
+## Lock Screen and Dynamic Island {#activity}
+
+Allow Live Activities, then tap the pin on a GPU card. For a training metric, tap its pin and select one run. You can follow one reading at a time. The Lock Screen card includes a metric, a trend and the last update time. Devices with Dynamic Island can show a compact reading.
+
+**Check the timestamp first.** The client samples over SSH in the foreground. When the app is in the background, updates can pause and the last reading may remain visible even after connectivity changes. Reopen the app to check the connection and recent samples. Server names and metrics may be visible on the Lock Screen. Choose a non-sensitive name if needed.
+
+To remove the card, open **More (更多)** and tap **结束锁屏实时活动**.
+
+## Terminal and files {#files}
+
+Use the terminal to inspect logs or enter commands. Quick commands run immediately. Control keys include Esc, Tab, Ctrl+C and arrow keys. Before leaving the device, check that long-running work can continue independently of this terminal session.
+
+Under **Remote files (远程文件)**, tap a file to download it or use the upload button to choose a file from the system picker. Long-press a log directory or open its menu and choose **用于训练看板** to use its path in Training. The server must support SFTP. Check for incomplete files before retrying an interrupted transfer.
+
+Opening a document from Files in RemoteAnything prompts you to confirm the server and upload path. Uploads stop when a file with the same name already exists.
+
+## More tools and notifications {#tools}
+
+- Open **More (更多)** to inspect your processes, GPU memory, listening ports and Conda environments. Under **Git Graph**, enter a remote repository path and tap **打开** to read the history already on the server.
+- Tap the bell to open **通知中心**. Open a message to mark it read or choose **全部已读**. This list keeps up to 80 messages from the current session. To receive system notifications, enable **允许系统通知** under **更多** and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts.
+
+![iPhone design preview showing an SSH terminal, remote files and the notification center](shot:apple-tools)

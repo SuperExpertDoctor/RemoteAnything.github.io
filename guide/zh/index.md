@@ -1,4 +1,4 @@
-本手册介绍 RemoteAnything [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main) 的桌面功能和[移动端](mobile.html)用法。下方下载链接对应 v1.5.0，部分界面与新版截图有所不同。
+这份手册对应 [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main)。桌面下载为 v1.5.0，界面可能与新版截图略有不同。
 
 ## 下载便携版 {#download}
 
@@ -7,6 +7,8 @@
 [Windows x64 · ZIP](release:RemoteAnything-Portable-x64.zip) [Linux x64 · tar.gz](release:RemoteAnything-Portable-x64.tar.gz)
 
 需要安装程序、DEB 或 AppImage？查看[各版本区别和安装方法](install.html)。
+
+使用手机或平板？查看 [Android 与鸿蒙](mobile.html) 或 [iPhone 与 iPad 的源码构建步骤](apple.html#build)。
 
 ## 连接第一台服务器 {#connect}
 

@@ -5,62 +5,117 @@ const input = $('#finder input');
 const results = $('#results');
 const preview = $('#preview');
 const menu = $('#menu');
+const chapters = $('#chapters');
+const nav = $('#nav');
+const layout = $('.layout');
+const compact = $('.compact');
+const narrow = window.matchMedia('(max-width:880px)');
+const dark = window.matchMedia('(prefers-color-scheme:dark)');
+const theme = $('#theme');
 
-function toggleMenu(open) {
-  $('#nav').classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
+function setTheme(value) {
+  document.documentElement.dataset.theme = value;
+  theme.setAttribute('aria-pressed', String(value === 'dark'));
 }
-menu.onclick = () => toggleMenu(!$('#nav').classList.contains('open'));
-window.matchMedia('(max-width:820px)').addEventListener('change', () => toggleMenu(false));
+const preferred = () => dark.matches ? 'dark' : 'light';
+let manual = document.documentElement.dataset.theme;
+setTheme(manual || preferred());
+dark.onchange = () => { if (!manual) setTheme(preferred()); };
+theme.onclick = () => {
+  manual = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(manual);
+  try { localStorage.setItem('ra-doc-theme', manual); } catch {}
+};
 
+// Reuse the chapter list inside a modal drawer on narrow screens.
+function placeNavigation() {
+  if (narrow.matches) chapters.append(nav);
+  else {
+    chapters.close();
+    layout.prepend(nav);
+    const link = nav.querySelector('[aria-current=page]');
+    if (link.offsetTop + link.offsetHeight > nav.clientHeight)
+      nav.scrollTop = link.offsetTop - nav.clientHeight / 2;
+  }
+}
+narrow.onchange = placeNavigation;
+placeNavigation();
+menu.onclick = () => {
+  chapters.showModal();
+  nav.querySelector('[aria-current=page]').scrollIntoView({block:'nearest'});
+};
+compact.querySelectorAll('a').forEach(a => {
+  a.onclick = () => { compact.open = false; };
+});
 const language = $('#lang');
 const target = language.getAttribute('href');
 const syncHash = () => language.setAttribute('href', target + location.hash);
 window.addEventListener('hashchange', syncHash);
 syncHash();
 
-const sections = Array.from(document.querySelectorAll('article h2'));
-const toc = document.querySelectorAll('aside a[href^="#"]');
+const headings = Array.from(document.querySelectorAll('article h2'));
+const toc = document.querySelectorAll('.outline a');
+let pending = false;
+let active = -1;
 function current() {
-  const i = sections.filter(h => h.getBoundingClientRect().top <= 110).length;
-  const bottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 2;
-  toc.forEach((a, n) => a.classList.toggle('active', n === (bottom ? toc.length-1 : Math.max(i-1, 0))));
+  pending = false;
+  const bottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 3;
+  const index = bottom ? toc.length - 1 :
+    Math.max(0, headings.filter(h => h.getBoundingClientRect().top <= 116).length - 1);
+  if (index === active) return;
+  toc[active]?.removeAttribute('aria-current');
+  active = index;
+  toc[index].setAttribute('aria-current', 'location');
 }
-window.addEventListener('scroll', current, {passive:true});
-window.addEventListener('resize', current);
+function trackSection() {
+  if (!pending) requestAnimationFrame(current);
+  pending = true;
+}
+window.addEventListener('scroll', trackSection, {passive:true});
+window.addEventListener('resize', trackSection);
 current();
 
+const statusLine = $('#matches');
+const entries = (window.sections || []).map(([url, page, heading, body]) => ({
+  url, title:page + ' · ' + heading, body,
+  headingKey:heading.toLowerCase(), pageKey:page.toLowerCase(), bodyKey:body.toLowerCase()
+}));
 function showResults() {
-  const query = input.value.trim().toLowerCase();
-  const words = query.split(/\s+/);
+  const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const found = [];
-  for (const [url,page,heading,body] of window.sections) {
-    const title = page+' · '+heading;
-    const haystack = (title+' '+body).toLowerCase();
-    if (!words.every(w => haystack.includes(w))) continue;
-    const score = words.reduce((n,w) => n + (heading.toLowerCase().includes(w) ? 3 :
-      page.toLowerCase().includes(w) ? 2 : 1),0);
-    const start = Math.max(0, body.toLowerCase().indexOf(words[0])-24);
-    const a = document.createElement('a');
-    a.href = url;
-    a.textContent = title;
-    const snippet = document.createElement('small');
-    snippet.textContent = (start ? '…' : '') + body.slice(start,start+105) +
-      (body.length>start+105 ? '…' : '');
-    a.append(snippet);
-    a.onclick = () => finder.close();
-    found.push({score,a});
+  for (const row of entries) {
+    const ranks = words.map(w => row.headingKey.includes(w) ? 3 :
+      row.pageKey.includes(w) ? 2 : row.bodyKey.includes(w) ? 1 : 0);
+    if (!ranks.includes(0)) found.push({row, score:ranks.reduce((a,b) => a+b, 0)});
+    if (!words.length && found.length === 6) break;
   }
-  results.replaceChildren(...found.sort((a,b) => b.score-a.score).map(row => row.a));
-  if (!found.length) results.textContent = zh ? '没有匹配结果，请试试其他关键词。' : 'No matches. Try another keyword.';
+  results.replaceChildren();
+  for (const {row} of found.sort((a,b) => b.score-a.score)) {
+    const a = document.createElement('a');
+    a.href = row.url;
+    a.textContent = row.title;
+    if (words.length) {
+      const start = Math.max(0, row.bodyKey.indexOf(words[0]) - 24);
+      const snippet = document.createElement('small');
+      snippet.textContent = (start ? '…' : '') + row.body.slice(start,start+110) +
+        (row.body.length > start+110 ? '…' : '');
+      a.append(snippet);
+    }
+    a.onclick = () => finder.close();
+    results.append(a);
+  }
+  if (!words.length) statusLine.textContent = zh ? '快速上手' : 'Quick start';
+  else if (!found.length) statusLine.textContent = zh ? '没有匹配结果，请试试其他关键词。' : 'No matches. Try another keyword.';
+  else statusLine.textContent = zh ? '找到 ' + found.length + ' 个章节' :
+    found.length + (found.length === 1 ? ' section' : ' sections');
   results.scrollTop = 0;
 }
 function search() {
-  toggleMenu(false);
   showResults();
   finder.showModal();
   input.select();
 }
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K';
 $('#search').onclick = search;
 input.oninput = showResults;
 finder.onkeydown = e => {
@@ -77,20 +132,85 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     if (!$('dialog[open]')) search();
   }
-  if (e.key === 'Escape') toggleMenu(false);
 });
 document.querySelectorAll('dialog').forEach(d => {
-  d.querySelector('button').onclick = () => d.close();
+  d.querySelector('.close,button:not(#scale)').onclick = () => d.close();
   d.onclick = e => { if (e.target === d) d.close(); };
 });
+
+// A single image carries the entire desktop group. On narrow screens,
+// expose each equal-width frame as a scroll-snap target with its own label.
+document.querySelectorAll('figure[data-frames]').forEach(figure => {
+  const labels = figure.dataset.frames.split('|');
+  const original = figure.querySelector('.zoom');
+  const source = original.querySelector('img');
+  const width = Math.round(Number(source.getAttribute('width')) / labels.length);
+  const height = Number(source.getAttribute('height'));
+  const controls = document.createElement('div');
+  controls.className = 'switcher';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', zh ? '切换截图' : 'Select screen');
+  const strip = document.createElement('div');
+  strip.className = 'strip';
+  function selected(index) {
+    Array.from(controls.children).forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  labels.forEach((label, i) => {
+    const button = document.createElement('button');
+    button.textContent = label;
+    const tile = original.cloneNode(true);
+    tile.classList.add('frame');
+    const image = tile.querySelector('img');
+    image.width = width;
+    image.alt = label + ' · ' + source.alt;
+    image.style.aspectRatio = width + '/' + height;
+    image.style.objectPosition = (i * 100 / (labels.length - 1)) + '% center';
+    button.onclick = () => {
+      strip.scrollLeft = i * strip.clientWidth;
+      selected(i);
+    };
+    controls.append(button);
+    strip.append(tile);
+  });
+  strip.onscroll = () => {
+    if (strip.clientWidth) selected(Math.round(strip.scrollLeft / strip.clientWidth));
+  };
+  selected(0);
+  original.after(controls, strip);
+});
+
+const picture = $('#preview img');
+const scale = $('#scale');
+const pane = $('.picture');
+scale.onclick = () => {
+  const large = preview.classList.toggle('large');
+  scale.setAttribute('aria-pressed', String(large));
+  if (large) pane.scrollTo((pane.scrollWidth-pane.clientWidth)/2, 0);
+};
+picture.onclick = () => scale.click();
+preview.onclose = () => {
+  if (preview.open) return;
+  preview.classList.remove('large', 'single');
+  picture.removeAttribute('style');
+  scale.setAttribute('aria-pressed', 'false');
+  picture.removeAttribute('src');
+};
 document.querySelectorAll('.zoom').forEach(a => {
   a.onclick = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const img = $('#preview img');
-    img.src = a.href;
-    img.alt = a.firstElementChild.alt;
-    img.onclick = () => preview.close();
+    const source = a.querySelector('img');
+    if (a.classList.contains('frame')) {
+      preview.classList.add('single');
+      picture.style.objectPosition = source.style.objectPosition;
+      picture.style.aspectRatio = source.style.aspectRatio;
+      picture.style.setProperty('--full-width', source.getAttribute('width') + 'px');
+    }
+    picture.src = a.href;
+    picture.alt = source.alt;
+    $('#caption').textContent = source.alt;
     preview.showModal();
   };
 });

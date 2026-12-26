@@ -1,3 +1,5 @@
+使用苹果设备？[前往 iPhone 与 iPad 指南](apple.html)，了解如何从源码构建客户端和使用实时活动。
+
 ## 安装与连接 {#install}
 
 [下载 Android 调试 APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)

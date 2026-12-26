@@ -1,4 +1,4 @@
-This guide covers the RemoteAnything desktop app on [main](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main) and the [mobile clients](mobile.html). The downloads below are for v1.5.0. Some controls differ from the latest screenshots.
+This guide follows the [main branch](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main). Desktop downloads are for v1.5.0, so some screens may differ.
 
 ## Choose a download {#download}
 
@@ -7,6 +7,8 @@ For a first run, extract the portable archive into a writable folder and keep `_
 [Windows x64 · ZIP](release:RemoteAnything-Portable-x64.zip) [Linux x64 · tar.gz](release:RemoteAnything-Portable-x64.tar.gz)
 
 Prefer a Windows installer, DEB or AppImage? See [installation options](install.html).
+
+On a phone or tablet? See [Android & HarmonyOS](mobile.html) or [build the iPhone and iPad app](apple.html#build).
 
 ## Connect your first server {#connect}
 

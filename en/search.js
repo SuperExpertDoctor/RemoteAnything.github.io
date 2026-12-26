@@ -3,7 +3,7 @@ window.sections = [
     "index.html#download",
     "Quick start",
     "Choose a download",
-    "For a first run, extract the portable archive into a writable folder and keep _runtime beside the executable. Double-click RemoteAnything.exe on Windows or run ./RemoteAnything from the extracted directory on Linux. Windows x64 · ZIP Linux x64 · tar.gz Prefer a Windows installer, DEB or AppImage? See installation options ."
+    "For a first run, extract the portable archive into a writable folder and keep _runtime beside the executable. Double-click RemoteAnything.exe on Windows or run ./RemoteAnything from the extracted directory on Linux. Windows x64 · ZIP Linux x64 · tar.gz Prefer a Windows installer, DEB or AppImage? See installation options . On a phone or tablet? See Android & HarmonyOS or build the iPhone and iPad app ."
   ],
   [
     "index.html#connect",
@@ -69,7 +69,7 @@ window.sections = [
     "install.html#mobile",
     "Installation",
     "Mobile",
-    "See Mobile for the Android test download, host key checks and HarmonyOS project requirements."
+    "Android & HarmonyOS covers the Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA."
   ],
   [
     "ssh.html#auth",
@@ -361,33 +361,81 @@ window.sections = [
   ],
   [
     "mobile.html#install",
-    "Mobile",
+    "Android & HarmonyOS",
     "Install and connect",
     "Download the Android debug APK · SHA-256 The Android test APK requires Android 9 or later. Check the source and SHA-256 checksum before installing. Different test builds may use different debug signing keys. HarmonyOS is available as an ArkTS and C++ project . It requires DevEco Studio, a developer signature and an ARM64 device. Device verification is pending. The mobile interface currently uses Chinese labels. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
   ],
   [
     "mobile.html#fingerprint",
-    "Mobile",
+    "Android & HarmonyOS",
     "Verify the host fingerprint",
     "Ask the administrator for the SSH host key fingerprint through a trusted channel. If you have access to an independent server console, run the following command there to list the fingerprints of public host keys in the default OpenSSH directory. For custom host key locations or ports, confirm which SSH service is in use. See OpenSSH host keys and ssh-keygen . for key in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -E sha256 -lf \"$key\" done Compare the full string beginning with SHA256: on your phone. Trust only an exact match. Cancel if you cannot verify it. After a server rebuild or key rotation, verify the new fingerprint independently. On Android, long-press the offline server card, tap Reset host trust (重置主机信任) , reconnect and check the fingerprint again."
   ],
   [
     "mobile.html#monitor",
-    "Mobile",
+    "Android & HarmonyOS",
     "Multiple servers, alerts and compact windows",
     "Resources refresh about every five seconds. CPU and network rates require two samples. The Linux host needs Python 3 and NVIDIA monitoring requires nvidia-smi . Return to the server list to add another host while keeping existing connections open. Action Android HarmonyOS project Check GPUs GPU 雷达 combines all hosts. Tap a GPU for recent trends Switch hosts to view GPU load and memory Enable alerts Open 设置 → 系统通知 . Idle thresholds are adjustable Open 消息 → 开启系统通知 Use a small window Tap 小窗 in Resources or Training and allow picture-in-picture Resize the app on a device that supports freeform windows The default idle rule requires at most 5% GPU utilization and 1024 MiB of used GPU memory for two consecutive samples. Android polls in the foreground and picture-in-picture. The phone may suspend background work. Alerts can stop after locking the screen or closing the app. Check the update time and connection status."
   ],
   [
     "mobile.html#training",
-    "Mobile",
+    "Android & HarmonyOS",
     "View training logs",
     "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. On Android, select runs for the same metric, drag to inspect values or pinch to zoom in on recent steps. Statistics cover the finite samples held in memory. HarmonyOS displays one series at a time. TensorBoard link (TensorBoard 链接) starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as http://127.0.0.1:16006/ . Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap Stop (停止) when finished. Other apps on the phone may also be able to reach the local port. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
   ],
   [
     "mobile.html#tools",
-    "Mobile",
+    "Android & HarmonyOS",
     "Terminal and files",
     "The terminal supports line input, arrow keys and Ctrl+C. Full-screen terminal programs may render incorrectly. Android also offers process, port, Conda environment and read-only Git history views under More (更多) . File transfers require SFTP on the server. On Android, browse a remote folder, tap a file to download it or tap Upload (上传) to select a local file. Long-press an entry to use its path for training logs. On HarmonyOS, enter the full remote filename before choosing a direction. Choose a new name if the destination exists. Check for partial files after an interrupted transfer."
+  ],
+  [
+    "apple.html#build",
+    "iPhone & iPad",
+    "Build the client",
+    "The iOS and iPadOS project is on the main branch. It targets iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA or App Store download. Build from the full repository on a Mac. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
+  ],
+  [
+    "apple.html#connect",
+    "iPhone & iPad",
+    "Add an SSH server",
+    "Under Servers (服务器) , tap 添加 SSH 服务器 and enter the host, username and SSH port. Leave the name empty to use a combination of those fields. Choose a password, a private key file or a pasted private key. Supply the passphrase for an encrypted key. Allow local network access when connecting to a server on your LAN. To save credentials, enable 在本机钥匙串中保存凭据 . Unlock them with Face ID, Touch ID or the device passcode when prompted. Saved credentials are tied to the original host, port, account and fingerprint. Tap 连接服务器 and verify the SSH fingerprint . Tap 确认并连接 only for an exact match. If the key has changed, check with your server administrator before proceeding. Keep up to six SSH sessions open. Tap the server name at the top to switch hosts. The 打开服务器 action in Shortcuts returns to an active workspace. If the target is offline, choose it from the server list and sign in manually."
+  ],
+  [
+    "apple.html#resources",
+    "iPhone & iPad",
+    "Monitor GPUs and host resources",
+    "Under Resources (资源) , select a GPU by index to view utilization and memory use. The total includes busy GPUs. The idle count depends on utilization and memory thresholds. CPU and network rates require two valid samples. If readings are missing, check the server requirements . Tap 空闲 to adjust alerts. The default rule requires at most 5% utilization and 1024 MiB of used GPU memory for two consecutive samples. Open 更多 → GPU 资源雷达 to filter GPUs on the current server by model, free memory or idle status."
+  ],
+  [
+    "apple.html#training",
+    "iPhone & iPad",
+    "Compare training runs",
+    "In Training (训练看板) , tap 添加日志目录 and enter a remote path such as /home/train/project/tf-logs . Enable 包含子目录 to include nested runs. Tap 开始同步 . Dashboard (内置看板) reads event files directly. Choose up to five runs. Expand groups by tag prefix, such as train or val , then drag across a chart to inspect the nearest sample for each run. Dashboard settings (看板设置) lets you overlay raw values and adjust exponential smoothing. Tap 原始记录 to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. iPad landscape design preview with workspace navigation, training loss and learning rate"
+  ],
+  [
+    "apple.html#link",
+    "iPhone & iPad",
+    "Open TensorBoard in the browser",
+    "Select TensorBoard 链接 . Enter a remote Conda environment, or leave it blank to use tensorboard from the SSH environment. Specify the remote and local ports, or leave them blank for automatic selection. Tap 启动并转发 , wait for the loopback URL and tap 在浏览器中打开 . Keep the app in the foreground. Other apps on the device may be able to access the local port. Tap 停止转发 before switching log directories."
+  ],
+  [
+    "apple.html#activity",
+    "iPhone & iPad",
+    "Lock Screen and Dynamic Island",
+    "Allow Live Activities, then tap the pin on a GPU card. For a training metric, tap its pin and select one run. You can follow one reading at a time. The Lock Screen card includes a metric, a trend and the last update time. Devices with Dynamic Island can show a compact reading. Check the timestamp first. The client samples over SSH in the foreground. When the app is in the background, updates can pause and the last reading may remain visible even after connectivity changes. Reopen the app to check the connection and recent samples. Server names and metrics may be visible on the Lock Screen. Choose a non-sensitive name if needed. To remove the card, open More (更多) and tap 结束锁屏实时活动 ."
+  ],
+  [
+    "apple.html#files",
+    "iPhone & iPad",
+    "Terminal and files",
+    "Use the terminal to inspect logs or enter commands. Quick commands run immediately. Control keys include Esc, Tab, Ctrl+C and arrow keys. Before leaving the device, check that long-running work can continue independently of this terminal session. Under Remote files (远程文件) , tap a file to download it or use the upload button to choose a file from the system picker. Long-press a log directory or open its menu and choose 用于训练看板 to use its path in Training. The server must support SFTP. Check for incomplete files before retrying an interrupted transfer. Opening a document from Files in RemoteAnything prompts you to confirm the server and upload path. Uploads stop when a file with the same name already exists."
+  ],
+  [
+    "apple.html#tools",
+    "iPhone & iPad",
+    "More tools and notifications",
+    "Open More (更多) to inspect your processes, GPU memory, listening ports and Conda environments. Under Git Graph , enter a remote repository path and tap 打开 to read the history already on the server. Tap the bell to open 通知中心 . Open a message to mark it read or choose 全部已读 . This list keeps up to 80 messages from the current session. To receive system notifications, enable 允许系统通知 under 更多 and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts. iPhone design preview showing an SSH terminal, remote files and the notification center"
   ],
   [
     "settings.html#language",
