@@ -2,9 +2,9 @@
 
 Open **Process monitor**. Each PID appears once per server, even when a process uses several GPUs.
 
-| PID | Name | GPUs | VRAM | Memory |
+| PID | Name | GPU IDs | VRAM (MiB) | RSS (MiB) |
 |---|---|---|---|---|
-| 4491 | python | 1/2 | 444 MiB/462 MiB | 3872 MiB |
+| 4491 | python | 1/2 | 444 / 462 | 3872 |
 
 PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under **Task manager → Process control**.
 

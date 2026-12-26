@@ -1,3 +1,5 @@
+This guide follows [main](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main). The v1.4.0 downloads predate [Git watches and local network access](git-graph.html#watch) and [fonts and badge placement](settings.html#fonts).
+
 ## Choose a download {#download}
 
 For a first run, extract the portable archive into a writable folder and keep `_runtime` beside the executable. Double-click `RemoteAnything.exe` on Windows or run `./RemoteAnything` from the extracted directory on Linux.

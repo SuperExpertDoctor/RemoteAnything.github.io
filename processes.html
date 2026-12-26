@@ -7,7 +7,7 @@
 <meta name="description" content="在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
 <h1>进程监视与任务管理</h1><p>在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。</p></div>
 
 </div>
@@ -75,9 +75,9 @@
 <tr>
 <th>PID</th>
 <th>进程名</th>
-<th>GPU 使用</th>
-<th>显存占用</th>
-<th>内存使用</th>
+<th>GPU 编号</th>
+<th>显存占用 (MiB)</th>
+<th>内存 RSS (MiB)</th>
 </tr>
 </thead>
 <tbody>
@@ -85,8 +85,8 @@
 <td>4491</td>
 <td>python</td>
 <td>1/2</td>
-<td>444 MiB/462 MiB</td>
-<td>3872 MiB</td>
+<td>444 / 462</td>
+<td>3872</td>
 </tr>
 </tbody>
 </table></div>
@@ -97,7 +97,7 @@
 <li>在 <strong>监视对象</strong> 中切换规则，选择要显示的进程和时间范围。没有规则时，下方两张图为空。第一个样本只显示一个点。</li>
 <li>左图将单个进程在多张卡上的显存相加，右图显示 RSS。若数值稳定，曲线可能是水平线。判断进程是否还在计算，可同时查看最近采样时间、CPU 与读写活动。</li>
 </ol>
-<figure><a class="zoom" href="assets/zh-process.webp"><img src="assets/zh-process.webp" width="1280" height="1160" loading="lazy" alt="进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象"></a><figcaption>进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-process.webp"><img src="assets/zh-process.webp" width="1260" height="1100" loading="lazy" alt="进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象"></a><figcaption>进程监视中可同时跟踪多个任务，并切换下方曲线的监视对象</figcaption></figure>
 <p>规则只跟踪当前 SSH 用户的进程。首次匹配后，按 PID 和启动时间识别原进程。连续两次完整采样确认退出后，客户端将事件写入服务器的<a href="settings.html#logs">会话日志</a>。低活动、切换目录或断线都不足以判定进程退出。断线期间的退出可能无法检测。</p>
 <p>每台服务器最多添加 16 条规则，保留最多 64 条进程历史序列。超过 256 个匹配项时请缩小范围。<strong>移除</strong> 只取消规则，训练继续运行。</p>
 <h2 id="ports">检测和释放端口</h2>

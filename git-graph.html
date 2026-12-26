@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Git Graph · RemoteAnything 使用手册</title>
-<meta name="description" content="用当前 SSH 连接查看远端分支、合并记录与文件差异。无需在本机克隆仓库。">
+<meta name="description" content="通过 SSH 浏览提交与差异，订阅新提交和成功推送，按需核对 GitHub 分支。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -63,14 +63,14 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
-<h1>Git Graph</h1><p>用当前 SSH 连接查看远端分支、合并记录与文件差异。无需在本机克隆仓库。</p></div>
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
+<h1>Git Graph</h1><p>通过 SSH 浏览提交与差异，订阅新提交和成功推送，按需核对 GitHub 分支。</p></div>
 
 </div>
 <article>
 <h2 id="open">打开远端仓库</h2>
 <ol>
-<li><a href="ssh.html#auth">连接服务器</a>，在对应的服务器标签页选择 <strong>Git Graph</strong>。确认右上角的用户名和地址。</li>
+<li><a href="ssh.html#auth">连接服务器</a>，在对应的服务器标签页选择 <strong>Git Graph</strong>。确认当前服务器标签和在线状态。</li>
 <li>在 <strong>远端路径</strong> 填写项目目录，例如 <code>/home/train/projects/GeoOPSD</code>。也可以点击 <strong>浏览</strong>，通过 SFTP 选择目录。单击选中子目录，双击进入该目录。没有选中子目录时，使用当前目录。</li>
 <li>核对底部的 <strong>已选目录</strong>。点击 <strong>确定</strong> 将路径填回输入框，再点击 <strong>打开仓库</strong> 读取历史。</li>
 </ol>
@@ -115,6 +115,46 @@
 <li>要查看合并带来的变化，选择双圈提交，从 <strong>对比</strong> 切换父提交。选择第一个父提交通常可以看到合并给原分支带来的改动。</li>
 </ol>
 <p>拖动分隔线调整图、文件列表和代码区域的大小。点击详情栏右侧的箭头收起或展开。文件和差异按需读取，内存只缓存最近 8 项。二进制文件仅显示状态。一次对比最多读取 2000 个变更文件，差异预览上限为 192 KiB、4000 行、每行 2048 个字符。</p>
+<h2 id="watch">监视提交与推送</h2>
+<p>打开仓库后，点击右上角 <strong>监视提醒</strong>。选择全部本地分支或某一个分支，勾选 <strong>本地提交</strong>、<strong>推送成功</strong> 中的至少一项，再点击 <strong>开启监视</strong>。默认每 30 秒检查一次，可设为 5 至 3600 秒。首次检查只记录起点。</p>
+<figure><a class="zoom" href="assets/zh-git-watch.webp"><img src="assets/zh-git-watch.webp" width="470" height="383" loading="lazy" alt="监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止"></a><figcaption>监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止</figcaption></figure>
+<p>这里的“本地”指当前 SSH 服务器上的工作副本。在该目录提交一次再成功推送，通常会看到两条消息。窗口打开时，点击左下角铃铛查看，最小化到托盘后由系统通知。点击 <strong>刷新</strong> 重新读取提交图并重置监视按钮上的新增数量。通知中心的已读状态单独管理。</p>
+<figure><a class="zoom" href="assets/zh-git-events.webp"><img src="assets/zh-git-events.webp" width="454" height="344" loading="lazy" alt="通知中心分别显示服务器工作副本的本地提交和推送成功记录"></a><figcaption>通知中心分别显示服务器工作副本的本地提交和推送成功记录</figcaption></figure>
+<ul>
+<li>切换标签或打开其他仓库，已有监视会继续。离线期间暂停，重连后从最近一次成功检查继续。退出客户端会结束本次会话的任务。在 <strong>设置 → 偏好设置 → Git 监视</strong> 可查看和停止任务，也可调整新任务默认值。</li>
+<li>监视读取最近 256 条 Git 引用日志（reflog）。推送成功依赖本地远程跟踪引用中的 <code>update by push</code> 记录。重复推送相同提交、失败推送、切换分支不会产生新的成功提醒。禁用或清理引用日志、直接推送到 URL、短时间出现大量变动，都可能造成漏报。别人在 GitHub 上的新推送不会自动出现在这里。</li>
+</ul>
+<h2 id="network">检查 GitHub 与本地网络辅助</h2>
+<p>打开仓库和监视提交都无需访问 GitHub。若 <code>origin</code> 指向可识别的 github.com 仓库，点击 <strong>检测 GitHub</strong> 可以从服务器通过 HTTPS 读取公开分支，比较当前检出分支的提交。点击状态可查看最近检测时间和结果。</p>
+<figure><a class="zoom" href="assets/zh-git-access.webp"><img src="assets/zh-git-access.webp" width="470" height="318" loading="lazy" alt="服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项"></a><figcaption>服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>看到的状态</th>
+<th>如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服务器直连</td>
+<td>服务器可访问 GitHub。点击查看分支数量和当前提交是否一致。</td>
+</tr>
+<tr>
+<td>直连失败</td>
+<td>在网络不可达或超时时，选择 <strong>使用本地网络</strong> 或 <strong>取消</strong>。取消后仍可读已有历史，点击状态可再次选择。最小化期间需回到对应仓库确认。</td>
+</tr>
+<tr>
+<td>本地网络辅助</td>
+<td>客户端仅从本机查询同一仓库的公开分支，不转发 SSH 凭据，不代理终端命令。点击状态可重新检测或停用。</td>
+</tr>
+<tr>
+<td>检测失败</td>
+<td>核对仓库地址、公开访问权限或证书。权限和证书错误不会触发自动切换。</td>
+</tr>
+</tbody>
+</table></div>
+<p>启用检测后，<strong>刷新</strong> 也会重新查询分支。默认优先恢复服务器直连。切换仓库、恢复直连或断开 SSH 都会结束本地授权。进入 <strong>设置 → 偏好设置 → GitHub 网络</strong> 可以设置超时、直连尝试次数、是否询问和恢复直连偏好，或清除授权。</p>
+<figure><a class="zoom" href="assets/zh-git-network.webp"><img src="assets/zh-git-network.webp" width="920" height="650" loading="lazy" alt="GitHub 网络设置与本次会话授权管理"></a><figcaption>GitHub 网络设置与本次会话授权管理</figcaption></figure>
 <h2 id="refresh">刷新和只读范围</h2>
 <p><strong>刷新</strong> 重新读取这台服务器上已有的 Git 历史。切换筛选分支只改变显示范围。客户端不会执行 <code>fetch</code>、<code>pull</code>、<code>push</code> 或切换工作区分支。</p>
 <p>尚未提交的代码不会出现在提交图里。查看训练曲线请在 <a href="tensorboard.html#launch">TensorBoard</a> 中选择事件目录，两项功能相互独立。</p>
@@ -166,7 +206,7 @@ git -C /home/train/projects/GeoOPSD rev-parse --show-toplevel
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a>
+<a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#watch">监视提交与推送</a><a href="#network">检查 GitHub 与本地网络辅助</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

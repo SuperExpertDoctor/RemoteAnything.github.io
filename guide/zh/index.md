@@ -1,3 +1,5 @@
+本文档对应 [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main)。[Git 监视与网络辅助](git-graph.html#watch)、[字体与在线红点](settings.html#fonts) 等更新尚未包含在下载页的 v1.4.0 中。
+
 ## 下载便携版 {#download}
 
 第一次使用，建议下载便携压缩包。解压到可写目录，保留 `_runtime` 文件夹。Windows 双击 `RemoteAnything.exe`，Linux 在解压目录运行 `./RemoteAnything`。

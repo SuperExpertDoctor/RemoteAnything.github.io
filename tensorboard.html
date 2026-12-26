@@ -7,7 +7,7 @@
 <meta name="description" content="在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
 <h1>TensorBoard</h1><p>在远端 Conda 环境启动服务，或通过 SSH 在本机浏览器访问现有实例。</p></div>
 
 </div>
@@ -128,8 +128,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>选中 <strong>保存后启动此任务</strong> 并保存。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片上的 <strong>TensorBoard 路径</strong> 指所选的 Conda 环境，<strong>日志目录</strong> 才是训练程序写入的位置。</p>
-<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1280" height="860" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
+<p>选中 <strong>保存后启动此任务</strong> 并保存。卡片显示 <strong>运行中</strong> 后，点 <strong>在本地浏览器打开</strong>。卡片分别列出 <strong>Conda 环境</strong> 和 <strong>端口映射</strong>。点击日志目录或本地地址旁的复制按钮可取回完整值。仅转发模式会显示转发标记。</p>
+<figure><a class="zoom" href="assets/zh-board.webp"><img src="assets/zh-board.webp" width="1260" height="850" loading="lazy" alt="运行中的实验展示实际端口、日志目录和进程状态"></a><figcaption>运行中的实验展示实际端口、日志目录和进程状态</figcaption></figure>
 <h2 id="forward">转发现有实例</h2>
 <p>选择 <strong>仅转发现有 TensorBoard</strong>，如果已知服务端口，直接填入远端端口。本地端口可以自动选择。远端自动模式会尝试识别当前用户的现有实例，发现多个时需要选择，未找到时尝试 <code>6006</code>。</p>
 <p>映射 <code>6006（远端）→ 16006（本地）</code> 表示浏览器在本机打开 <code>http://127.0.0.1:16006/</code>，流量通过 SSH 到达远端回环地址的 <code>6006</code>。实际网址以任务卡为准。</p>

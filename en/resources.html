@@ -7,7 +7,7 @@
 <meta name="description" content="Read utilization, network and storage metrics and find idle GPUs across servers.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -63,14 +63,14 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
 <h1>Resources &amp; GPU radar</h1><p>Read utilization, network and storage metrics and find idle GPUs across servers.</p></div>
 
 </div>
 <article>
 <h2 id="charts">Read the charts</h2>
 <p>Open <strong>Resources</strong> on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates.</p>
-<figure><a class="zoom" href="../assets/en-resource.webp"><img src="../assets/en-resource.webp" width="1280" height="860" loading="lazy" alt="Resource monitor with network traffic, storage by filesystem and CPU readings"></a><figcaption>Resource monitor with network traffic, storage by filesystem and CPU readings</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-resource.webp"><img src="../assets/en-resource.webp" width="1260" height="850" loading="lazy" alt="Resource monitor with network traffic, storage by filesystem and CPU readings"></a><figcaption>Resource monitor with network traffic, storage by filesystem and CPU readings</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -99,12 +99,13 @@
 </table></div>
 <p>The first network reading needs a second sample. A gap after a counter reset or missing reading does not imply zero traffic. Plan dataset and checkpoint storage around <strong>Available</strong> space.</p>
 <h2 id="radar">Find a free GPU</h2>
+<p>The single-server header counts GPUs with valid readings, including busy ones. A dash indicates unavailable data. Idle GPUs must meet both limits, initially 5% utilization and 1 GiB of used memory. A new sample or threshold change updates the counts for matching devices. Changing the view does not create another sample or repeat an idle event.</p>
 <ol>
 <li>Open <strong>Monitor all → GPU radar</strong> for all online servers, or open the radar inside one server tab.</li>
 <li>Enter a model keyword such as <code>4090</code>, set minimum free memory to <code>16 GiB</code> and select <strong>Idle</strong>.</li>
 <li>Check the host, GPU index and free memory. Double-click a row to open that server.</li>
 </ol>
-<figure><a class="zoom" href="../assets/en-radar.webp"><img src="../assets/en-radar.webp" width="1280" height="860" loading="lazy" alt="Filter GPUs by model, free memory, utilization and state"></a><figcaption>Filter GPUs by model, free memory, utilization and state</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-radar.webp"><img src="../assets/en-radar.webp" width="1260" height="850" loading="lazy" alt="Filter GPUs by model, free memory, utilization and state"></a><figcaption>Filter GPUs by model, free memory, utilization and state</figcaption></figure>
 <h2 id="alerts">Log idle GPUs</h2>
 <p>The default limits are <strong>5%</strong> utilization and <strong>1 GiB</strong> used memory. Set both thresholds and enable <strong>Log idle GPUs</strong>. The model, minimum free memory and idle thresholds apply across all online servers.</p>
 <p>After two consecutive qualifying samples, the client records the event in the server’s <a href="settings.html#logs">session log</a>. It records each idle period once and skips samples with unknown utilization or memory. Keep the app running while monitoring. Check availability again before launching a job, as logging does not reserve a GPU.</p>

@@ -4,6 +4,14 @@ Choose Simplified Chinese or English from **Settings → 界面语言 / Language
 
 Use **Preferences → Remote development** to check [VS Code and PyCharm paths](files.html#editors). In [Git Graph](git-graph.html#diff) you can also resize the history, file list and diff panes independently.
 
+## Fonts and online indicator {#fonts}
+
+Open **Settings → Preferences → Display & language**. Pick a **Chinese font** and an **English font** independently. The menus list compatible fonts installed on the local Windows or Linux computer. Check the mixed-language preview. Choices apply immediately and survive restarts. **Reset fonts** restores both defaults. Restart after installing new fonts. Unavailable faces fall back automatically. Terminal and code diffs keep their fixed-width layout.
+
+![Separate font selectors, mixed-language preview and four corners for the online indicator](shot:appearance)
+
+Click a corner preview to move the red dot. The default is bottom right. The dot requires at least one online server. Pending connections and retries alone leave it off. Windows supports native taskbar overlays at bottom right. Other corners use a composite icon. Pinning and grouping may affect its appearance.
+
 ## Vault and profiles {#vault}
 
 The vault is enabled by default under **Settings → Preferences**. Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials.
@@ -44,6 +52,8 @@ Choose a server under **Settings → Logs**. Each host, user and SSH port combin
 
 The default is **1024 KiB per file**, adjustable from **64 to 4096 KiB**. New entries are appended and the oldest complete entries are trimmed to stay in bounds. `logs/session.log` contains application events and legacy logs. Manage manual snapshots and remote training event files separately.
 
+The app appends logs in the background. At the size limit it removes the oldest complete lines to make room. Pending buffers for inactive sessions are bounded. Resolve write failures promptly to avoid losing entries.
+
 ![Logs shows the selected source, storage usage, size limit and recent entries](shot:logs)
 
 Change **Size limit** and click **Apply**. **Clear logs** at the top right affects the current source. **Clear log cache** at the bottom right affects all local logs.
@@ -58,7 +68,7 @@ Change **Size limit** and click **Apply**. **Clear logs** at the top right affec
 
 ## SSH interruptions and notifications {#notifications}
 
-Click the bell next to **Settings** at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s [session log](#logs) for [process exits](processes.html#watch) and [idle GPU events](resources.html#alerts).
+Click the bell next to **Settings** at the lower left. [Git watches](git-graph.html#watch) add commit and push events to the inbox. SSH notifications cover connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each SSH card shows the server name, user@IP, status and local event time. See the server’s [session log](#logs) for [process exits](processes.html#watch) and [idle GPU events](resources.html#alerts).
 
 ![SSH events in the inbox with a red dot on each unread card](shot:notice)
 

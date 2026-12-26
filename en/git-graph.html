@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Git Graph · RemoteAnything Docs</title>
-<meta name="description" content="Use the current SSH connection to explore remote branches, merges and file changes without a local clone.">
+<meta name="description" content="Explore commits and diffs over SSH, watch commits and pushes, and check GitHub branches on demand.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -63,14 +63,14 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
-<h1>Git Graph</h1><p>Use the current SSH connection to explore remote branches, merges and file changes without a local clone.</p></div>
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
+<h1>Git Graph</h1><p>Explore commits and diffs over SSH, watch commits and pushes, and check GitHub branches on demand.</p></div>
 
 </div>
 <article>
 <h2 id="open">Open a remote repository</h2>
 <ol>
-<li><a href="ssh.html#auth">Connect over SSH</a> and select <strong>Git Graph</strong> in the server tab. Check the username and address in the top right.</li>
+<li><a href="ssh.html#auth">Connect over SSH</a> and select <strong>Git Graph</strong> in the server tab. Check the selected server tab and connection status.</li>
 <li>Enter a project folder such as <code>/home/train/projects/GeoOPSD</code> in <strong>Remote path</strong>, or click <strong>Browse</strong> to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder.</li>
 <li>Check <strong>Selected folder</strong> at the bottom. Click <strong>OK</strong> to fill in the path, then <strong>Open repository</strong> to read the history.</li>
 </ol>
@@ -115,6 +115,46 @@
 <li>Select a merge commit and use <strong>Compare</strong> to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch.</li>
 </ol>
 <p>Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line.</p>
+<h2 id="watch">Watch commits and pushes</h2>
+<p>Open a repository and click <strong>Watch</strong>. Choose a local branch or all local branches, enable <strong>Local commit</strong>, <strong>Push succeeded</strong>, or both, then click <strong>Start watching</strong>. Checks run every 30 seconds by default. The range is 5 to 3600 seconds. The first check establishes a baseline.</p>
+<figure><a class="zoom" href="../assets/en-git-watch.webp"><img src="../assets/en-git-watch.webp" width="470" height="400" loading="lazy" alt="Select a branch, check interval and events or stop an active watch"></a><figcaption>Select a branch, check interval and events or stop an active watch</figcaption></figure>
+<p>Local refers to the checkout on the SSH server. A commit followed by a successful push can generate two messages. Use the bell while the window is open. When minimized to the tray, the app sends a system notification. <strong>Refresh</strong> updates the graph and clears the new event count on the watch button. Inbox read status is independent.</p>
+<figure><a class="zoom" href="../assets/en-git-events.webp"><img src="../assets/en-git-events.webp" width="454" height="344" loading="lazy" alt="Separate notifications for a commit and a push"></a><figcaption>Separate notifications for a commit and a push</figcaption></figure>
+<ul>
+<li>Watches continue across tabs. They pause offline, resume from the last successful check and end when you quit. Use <strong>Settings → Preferences → Git activity</strong> to stop a watch or set defaults for new watches.</li>
+<li>Each check reads up to 256 recent reflog entries. Pushes require an <code>update by push</code> entry for a remote-tracking ref. Branch switches, failed pushes and pushes with no changes produce no success event. Direct URL pushes, missing reflogs and high activity can leave gaps. A push elsewhere on GitHub does not update the server’s reflog automatically.</li>
+</ul>
+<h2 id="network">Check GitHub and allow local access</h2>
+<p>Browsing history and watching a repository work without contacting GitHub. For recognized github.com origins, click <strong>Check GitHub</strong> to read public branch tips over HTTPS from the SSH server. Click the status for details and the time of the last check.</p>
+<figure><a class="zoom" href="../assets/en-git-access.webp"><img src="../assets/en-git-access.webp" width="470" height="369" loading="lazy" alt="Local access requires confirmation for the current repository"></a><figcaption>Local access requires confirmation for the current repository</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server direct</td>
+<td>Check the number of public branches and whether the checked-out branch matches GitHub.</td>
+</tr>
+<tr>
+<td>Server unreachable</td>
+<td>After a network error or timeout, choose <strong>Use local network</strong> or <strong>Cancel</strong>. Existing history stays available. Click the status to reconsider. If minimized, return to the repository to confirm.</td>
+</tr>
+<tr>
+<td>Local network</td>
+<td>Your computer queries public branches for this repository only. SSH credentials remain private. Terminal commands are unaffected. Click to retry direct access or stop local access.</td>
+</tr>
+<tr>
+<td>Check failed</td>
+<td>Check the origin, public read permissions and certificate. Certificate or authorization failures do not trigger local fallback.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Once enabled, <strong>Refresh</strong> repeats the check. The client tries the server first by default. Permission ends when you change repositories, restore direct connectivity or disconnect SSH. Adjust timeouts, attempts, prompts and automatic return or revoke access under <strong>Settings → Preferences → GitHub access</strong>.</p>
+<figure><a class="zoom" href="../assets/en-git-network.webp"><img src="../assets/en-git-network.webp" width="920" height="650" loading="lazy" alt="GitHub connection options and permission controls"></a><figcaption>GitHub connection options and permission controls</figcaption></figure>
 <h2 id="refresh">Refresh and read-only access</h2>
 <p><strong>Refresh</strong> rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs <code>fetch</code>, <code>pull</code> or <code>push</code> or switches the checked-out branch.</p>
 <p>The graph omits uncommitted changes. To see training curves, select an event directory separately in <a href="tensorboard.html#launch">TensorBoard</a>.</p>
@@ -166,7 +206,7 @@ git -C /home/train/projects/GeoOPSD rev-parse --show-toplevel
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a>
+<a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#watch">Watch commits and pushes</a><a href="#network">Check GitHub and allow local access</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

@@ -7,7 +7,7 @@
 <meta name="description" content="Launch a service in a remote Conda environment or forward an existing one over SSH.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
 <h1>TensorBoard</h1><p>Launch a service in a remote Conda environment or forward an existing one over SSH.</p></div>
 
 </div>
@@ -128,8 +128,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Check <strong>Start after saving</strong> and save. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card's <strong>TensorBoard path</strong> shows the Conda environment. The <strong>Log directory</strong> is where training writes events.</p>
-<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1280" height="860" loading="lazy" alt="A running experiment with its port mapping, log folder and process status"></a><figcaption>A running experiment with its port mapping, log folder and process status</figcaption></figure>
+<p>Check <strong>Start after saving</strong> and save. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.</p>
+<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1260" height="850" loading="lazy" alt="A running experiment with its port mapping, log folder and process status"></a><figcaption>A running experiment with its port mapping, log folder and process status</figcaption></figure>
 <h2 id="forward">Forward an existing instance</h2>
 <p>Choose <strong>Forward existing TensorBoard</strong> and enter the remote port if known. The local port can remain automatic. Remote discovery looks for instances owned by the current user. Choose a port if there are multiple instances. If none are found, the app tries <code>6006</code>.</p>
 <p>With <code>6006 (remote) → 16006 (local)</code>, the browser opens <code>http://127.0.0.1:16006/</code>. SSH forwards the traffic to port <code>6006</code> on the remote loopback interface. Use the actual URL on the task card.</p>

@@ -7,7 +7,7 @@
 <meta name="description" content="Track training jobs in the process monitor and inspect ports in task management.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
 <h1>Processes &amp; tasks</h1><p>Track training jobs in the process monitor and inspect ports in task management.</p></div>
 
 </div>
@@ -75,9 +75,9 @@
 <tr>
 <th>PID</th>
 <th>Name</th>
-<th>GPUs</th>
-<th>VRAM</th>
-<th>Memory</th>
+<th>GPU IDs</th>
+<th>VRAM (MiB)</th>
+<th>RSS (MiB)</th>
 </tr>
 </thead>
 <tbody>
@@ -85,8 +85,8 @@
 <td>4491</td>
 <td>python</td>
 <td>1/2</td>
-<td>444 MiB/462 MiB</td>
-<td>3872 MiB</td>
+<td>444 / 462</td>
+<td>3872</td>
 </tr>
 </tbody>
 </table></div>
@@ -97,7 +97,7 @@
 <li>Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point.</li>
 <li>The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing.</li>
 </ol>
-<figure><a class="zoom" href="../assets/en-process.webp"><img src="../assets/en-process.webp" width="1280" height="1160" loading="lazy" alt="Multiple watch rules and the selected process history"></a><figcaption>Multiple watch rules and the selected process history</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-process.webp"><img src="../assets/en-process.webp" width="1260" height="1100" loading="lazy" alt="Multiple watch rules and the selected process history"></a><figcaption>Multiple watch rules and the selected process history</figcaption></figure>
 <p>Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s <a href="settings.html#logs">session log</a> after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected.</p>
 <p>Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running.</p>
 <h2 id="ports">Inspect or free a port</h2>

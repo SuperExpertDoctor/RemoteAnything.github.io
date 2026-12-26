@@ -69,7 +69,7 @@ window.sections = [
     "ssh.html#profiles",
     "SSH & servers",
     "Profiles and autofill",
-    "When prompted, choose whether to save the new connection. Select No for a temporary session. Saved profiles remember credentials only after successful authentication with the vault enabled. Type at least four characters in the name, address, username, port or key path field to see suggestions. You can also click an offline address on the left. Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file. Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default. See credential vault settings and adding or clearing profiles ."
+    "When prompted, choose whether to save the new connection. Select No for a temporary session. Saved profiles remember credentials only after successful authentication with the vault enabled. Type at least four characters in the name, address, username, port or key path field to see suggestions. You can also click an offline address on the left. Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file. Changing the host, user, SSH port or sign-in method clears filled secrets. In Servers , click a name in the connection table to rename it or clear it to restore the default. Right-click the row to edit or remove a server. Workspace tabs show the name only. See credential vault settings and adding or clearing profiles ."
   ],
   [
     "ssh.html#multiple",
@@ -93,7 +93,7 @@ window.sections = [
     "resources.html#radar",
     "Resources & GPU radar",
     "Find a free GPU",
-    "Open Monitor all → GPU radar for all online servers, or open the radar inside one server tab. Enter a model keyword such as 4090 , set minimum free memory to 16 GiB and select Idle . Check the host, GPU index and free memory. Double-click a row to open that server. Filter GPUs by model, free memory, utilization and state"
+    "The single-server header counts GPUs with valid readings, including busy ones. A dash indicates unavailable data. Idle GPUs must meet both limits, initially 5% utilization and 1 GiB of used memory. A new sample or threshold change updates the counts for matching devices. Changing the view does not create another sample or repeat an idle event. Open Monitor all → GPU radar for all online servers, or open the radar inside one server tab. Enter a model keyword such as 4090 , set minimum free memory to 16 GiB and select Idle . Check the host, GPU index and free memory. Double-click a row to open that server. Filter GPUs by model, free memory, utilization and state"
   ],
   [
     "resources.html#alerts",
@@ -111,7 +111,7 @@ window.sections = [
     "tensorboard.html#launch",
     "TensorBoard",
     "Start a new instance",
-    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Check Start after saving and save. Once the task is Running , select Open in browser . The card's TensorBoard path shows the Conda environment. The Log directory is where training writes events. A running experiment with its port mapping, log folder and process status"
+    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Check Start after saving and save. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. A running experiment with its port mapping, log folder and process status"
   ],
   [
     "tensorboard.html#forward",
@@ -135,7 +135,7 @@ window.sections = [
     "processes.html#gpu",
     "Processes & tasks",
     "Read the GPU process table",
-    "Open Process monitor . Each PID appears once per server, even when a process uses several GPUs. PID Name GPUs VRAM Memory 4491 python 1/2 444 MiB/462 MiB 3872 MiB PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under Task manager → Process control ."
+    "Open Process monitor . Each PID appears once per server, even when a process uses several GPUs. PID Name GPU IDs VRAM (MiB) RSS (MiB) 4491 python 1/2 444 / 462 3872 PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under Task manager → Process control ."
   ],
   [
     "processes.html#watch",
@@ -165,7 +165,7 @@ window.sections = [
     "files.html#transfer",
     "Terminal & files",
     "Upload and download",
-    "Open File transfer . Your computer is on the left and the remote server is on the right. Navigate to the source and destination folders. Goal Select Direction Upload a training script Local file on the left → To server Download model weights Remote file on the right ← To computer Confirm the direction and destination, then start the transfer. The progress area shows file count, bytes, speed and estimated time left. Local and remote folders with direction controls between them"
+    "Open File transfer . Your computer is on the left and the remote server is on the right. Navigate to the source and destination folders. Goal Select Direction Upload a training script Local file on the left → To server Download model weights Remote file on the right ← To computer Neither arrow is selected initially. Click an arrow to select it, click it again to clear it, or choose the opposite arrow. File selections remain. Start requires files and a direction. The direction stays locked while transferring or paused. Confirm the direction and destination, then start the transfer. The progress area shows file count, bytes, speed and estimated time left. Local and remote folders with direction controls between them"
   ],
   [
     "files.html#conflict",
@@ -201,7 +201,7 @@ window.sections = [
     "git-graph.html#open",
     "Git Graph",
     "Open a remote repository",
-    "Connect over SSH and select Git Graph in the server tab. Check the username and address in the top right. Enter a project folder such as /home/train/projects/GeoOPSD in Remote path , or click Browse to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder. Check Selected folder at the bottom. Click OK to fill in the path, then Open repository to read the history. Selecting GeoOPSD under projects puts its full path in the Selected folder field In Terminal or File transfer , you can also right-click a remote folder and choose Open in Git Graph . The path dropdown remembers the last 10 repository roots per saved server. Temporary connections keep paths for the current session only."
+    "Connect over SSH and select Git Graph in the server tab. Check the selected server tab and connection status. Enter a project folder such as /home/train/projects/GeoOPSD in Remote path , or click Browse to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder. Check Selected folder at the bottom. Click OK to fill in the path, then Open repository to read the history. Selecting GeoOPSD under projects puts its full path in the Selected folder field In Terminal or File transfer , you can also right-click a remote folder and choose Open in Git Graph . The path dropdown remembers the last 10 repository roots per saved server. Temporary connections keep paths for the current session only."
   ],
   [
     "git-graph.html#graph",
@@ -220,6 +220,18 @@ window.sections = [
     "Git Graph",
     "Compare file changes",
     "Select a commit to open Commit details . Click the copy icon beside the short hash to copy the full hash. Choose train.py on the left. The right pane shows old and new line numbers, red - lines for deletions and green + lines for additions. In the example, the training loop introduces torch.autocast . Select a merge commit and use Compare to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch. Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line."
+  ],
+  [
+    "git-graph.html#watch",
+    "Git Graph",
+    "Watch commits and pushes",
+    "Open a repository and click Watch . Choose a local branch or all local branches, enable Local commit , Push succeeded , or both, then click Start watching . Checks run every 30 seconds by default. The range is 5 to 3600 seconds. The first check establishes a baseline. Select a branch, check interval and events or stop an active watch Local refers to the checkout on the SSH server. A commit followed by a successful push can generate two messages. Use the bell while the window is open. When minimized to the tray, the app sends a system notification. Refresh updates the graph and clears the new event count on the watch button. Inbox read status is independent. Separate notifications for a commit and a push Watches continue across tabs. They pause offline, resume from the last successful check and end when you quit. Use Settings → Preferences → Git activity to stop a watch or set defaults for new watches. Each check reads up to 256 recent reflog entries. Pushes require an update by push entry for a remote-tracking ref. Branch switches, failed pushes and pushes with no changes produce no success event. Direct URL pushes, missing reflogs and high activity can leave gaps. A push elsewhere on GitHub does not update the server’s reflog automatically."
+  ],
+  [
+    "git-graph.html#network",
+    "Git Graph",
+    "Check GitHub and allow local access",
+    "Browsing history and watching a repository work without contacting GitHub. For recognized github.com origins, click Check GitHub to read public branch tips over HTTPS from the SSH server. Click the status for details and the time of the last check. Local access requires confirmation for the current repository Status What you can do Server direct Check the number of public branches and whether the checked-out branch matches GitHub. Server unreachable After a network error or timeout, choose Use local network or Cancel . Existing history stays available. Click the status to reconsider. If minimized, return to the repository to confirm. Local network Your computer queries public branches for this repository only. SSH credentials remain private. Terminal commands are unaffected. Click to retry direct access or stop local access. Check failed Check the origin, public read permissions and certificate. Certificate or authorization failures do not trigger local fallback. Once enabled, Refresh repeats the check. The client tries the server first by default. Permission ends when you change repositories, restore direct connectivity or disconnect SSH. Adjust timeouts, attempts, prompts and automatic return or revoke access under Settings → Preferences → GitHub access . GitHub connection options and permission controls"
   ],
   [
     "git-graph.html#refresh",
@@ -258,6 +270,12 @@ window.sections = [
     "Choose Simplified Chinese or English from Settings → 界面语言 / Language . Use View to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes. Use Preferences → Remote development to check VS Code and PyCharm paths . In Git Graph you can also resize the history, file list and diff panes independently."
   ],
   [
+    "settings.html#fonts",
+    "Settings, tray & logs",
+    "Fonts and online indicator",
+    "Open Settings → Preferences → Display & language . Pick a Chinese font and an English font independently. The menus list compatible fonts installed on the local Windows or Linux computer. Check the mixed-language preview. Choices apply immediately and survive restarts. Reset fonts restores both defaults. Restart after installing new fonts. Unavailable faces fall back automatically. Terminal and code diffs keep their fixed-width layout. Separate font selectors, mixed-language preview and four corners for the online indicator Click a corner preview to move the red dot. The default is bottom right. The dot requires at least one online server. Pending connections and retries alone leave it off. Windows supports native taskbar overlays at bottom right. Other corners use a composite icon. Pinning and grouping may affect its appearance."
+  ],
+  [
     "settings.html#vault",
     "Settings, tray & logs",
     "Vault and profiles",
@@ -279,7 +297,7 @@ window.sections = [
     "settings.html#logs",
     "Settings, tray & logs",
     "Limit log size",
-    "Choose a server under Settings → Logs . Each host, user and SSH port combination has one logs/server-*.log covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text. The default is 1024 KiB per file , adjustable from 64 to 4096 KiB . New entries are appended and the oldest complete entries are trimmed to stay in bounds. logs/session.log contains application events and legacy logs. Manage manual snapshots and remote training event files separately. Logs shows the selected source, storage usage, size limit and recent entries Change Size limit and click Apply . Clear logs at the top right affects the current source. Clear log cache at the bottom right affects all local logs."
+    "Choose a server under Settings → Logs . Each host, user and SSH port combination has one logs/server-*.log covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text. The default is 1024 KiB per file , adjustable from 64 to 4096 KiB . New entries are appended and the oldest complete entries are trimmed to stay in bounds. logs/session.log contains application events and legacy logs. Manage manual snapshots and remote training event files separately. The app appends logs in the background. At the size limit it removes the oldest complete lines to make room. Pending buffers for inactive sessions are bounded. Resolve write failures promptly to avoid losing entries. Logs shows the selected source, storage usage, size limit and recent entries Change Size limit and click Apply . Clear logs at the top right affects the current source. Clear log cache at the bottom right affects all local logs."
   ],
   [
     "settings.html#tray",
@@ -291,7 +309,7 @@ window.sections = [
     "settings.html#notifications",
     "Settings, tray & logs",
     "SSH interruptions and notifications",
-    "Click the bell next to Settings at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s session log for process exits and idle GPU events . SSH events in the inbox with a red dot on each unread card A red dot on the bell indicates unread messages. A red dot on the app icon means at least one server is online. Opening the list preserves unread messages. Click a card to mark it as read, or choose Mark all as read . Click × to close the list. The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit. With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox. Manage alerts and retries under Settings → Preferences → SSH connections . Each server has an independent timer. Manual disconnects are silent. SSH connections lets you set the interruption threshold, recovery notices and maximum retries The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch."
+    "Click the bell next to Settings at the lower left. Git watches add commit and push events to the inbox. SSH notifications cover connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each SSH card shows the server name, user@IP, status and local event time. See the server’s session log for process exits and idle GPU events . SSH events in the inbox with a red dot on each unread card A red dot on the bell indicates unread messages. A red dot on the app icon means at least one server is online. Opening the list preserves unread messages. Click a card to mark it as read, or choose Mark all as read . Click × to close the list. The broom clears all read and unread messages immediately. Session logs are kept. The inbox holds the latest 100 messages until you quit. With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox. Manage alerts and retries under Settings → Preferences → SSH connections . Each server has an independent timer. Manual disconnects are silent. SSH connections lets you set the interruption threshold, recovery notices and maximum retries The default alert threshold is 30 seconds (range 1–3,600). An earlier recovery avoids the interruption alert. The client retries five times by default (range 1–100) with delays capped at 48 seconds. If attempts run out first, it reports the failure immediately. Each interruption generates at most one failure notice. Recovery notices have their own switch."
   ],
   [
     "settings.html#cleanup",

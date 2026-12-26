@@ -1,6 +1,6 @@
 ## Open a remote repository {#open}
 
-1. [Connect over SSH](ssh.html#auth) and select **Git Graph** in the server tab. Check the username and address in the top right.
+1. [Connect over SSH](ssh.html#auth) and select **Git Graph** in the server tab. Check the selected server tab and connection status.
 2. Enter a project folder such as `/home/train/projects/GeoOPSD` in **Remote path**, or click **Browse** to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder.
 3. Check **Selected folder** at the bottom. Click **OK** to fill in the path, then **Open repository** to read the history.
 
@@ -34,6 +34,36 @@ Each page holds up to 200 commits. Use the left and right arrows next to the ran
 3. Select a merge commit and use **Compare** to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch.
 
 Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line.
+
+## Watch commits and pushes {#watch}
+
+Open a repository and click **Watch**. Choose a local branch or all local branches, enable **Local commit**, **Push succeeded**, or both, then click **Start watching**. Checks run every 30 seconds by default. The range is 5 to 3600 seconds. The first check establishes a baseline.
+
+![Select a branch, check interval and events or stop an active watch](shot:git-watch)
+
+Local refers to the checkout on the SSH server. A commit followed by a successful push can generate two messages. Use the bell while the window is open. When minimized to the tray, the app sends a system notification. **Refresh** updates the graph and clears the new event count on the watch button. Inbox read status is independent.
+
+![Separate notifications for a commit and a push](shot:git-events)
+
+- Watches continue across tabs. They pause offline, resume from the last successful check and end when you quit. Use **Settings → Preferences → Git activity** to stop a watch or set defaults for new watches.
+- Each check reads up to 256 recent reflog entries. Pushes require an `update by push` entry for a remote-tracking ref. Branch switches, failed pushes and pushes with no changes produce no success event. Direct URL pushes, missing reflogs and high activity can leave gaps. A push elsewhere on GitHub does not update the server’s reflog automatically.
+
+## Check GitHub and allow local access {#network}
+
+Browsing history and watching a repository work without contacting GitHub. For recognized github.com origins, click **Check GitHub** to read public branch tips over HTTPS from the SSH server. Click the status for details and the time of the last check.
+
+![Local access requires confirmation for the current repository](shot:git-access)
+
+| Status | What you can do |
+|---|---|
+| Server direct | Check the number of public branches and whether the checked-out branch matches GitHub. |
+| Server unreachable | After a network error or timeout, choose **Use local network** or **Cancel**. Existing history stays available. Click the status to reconsider. If minimized, return to the repository to confirm. |
+| Local network | Your computer queries public branches for this repository only. SSH credentials remain private. Terminal commands are unaffected. Click to retry direct access or stop local access. |
+| Check failed | Check the origin, public read permissions and certificate. Certificate or authorization failures do not trigger local fallback. |
+
+Once enabled, **Refresh** repeats the check. The client tries the server first by default. Permission ends when you change repositories, restore direct connectivity or disconnect SSH. Adjust timeouts, attempts, prompts and automatic return or revoke access under **Settings → Preferences → GitHub access**.
+
+![GitHub connection options and permission controls](shot:git-network)
 
 ## Refresh and read-only access {#refresh}
 

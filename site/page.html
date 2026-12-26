@@ -7,7 +7,7 @@
 <meta name="description" content="{{ page.lead }}">
 <link rel="icon" href="{{ assets }}logo.png">
 <link rel="stylesheet" href="{{ assets }}style.css">
-<script defer src="search.js?v={{ version }}"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="{{ assets }}app.js"></script>
 </head>
 <body>
@@ -47,7 +47,7 @@
 </nav>
 <main id="main">
 <div class="intro{% if i==0 %} hero{% endif %}">
-<div><div class="eyebrow">RemoteAnything <span>{{ version }}</span></div>
+<div><div class="eyebrow">RemoteAnything <span>{{ t('main 分支手册','main branch guide') }}</span></div>
 <h1>{{ page.title }}</h1><p>{{ page.lead }}</p></div>
 {% if i==0 %}<img src="{{ assets }}devices.webp" alt="" width="820" height="524">{% endif %}
 </div>

@@ -22,7 +22,7 @@ Click **Add log directory**. This example uses TensorBoard from the `agentopsd` 
 | Remote port | Listening port on the server |
 | Local port | The port the local browser connects to |
 
-Check **Start after saving** and save. Once the task is **Running**, select **Open in browser**. The card's **TensorBoard path** shows the Conda environment. The **Log directory** is where training writes events.
+Check **Start after saving** and save. Once the task is **Running**, select **Open in browser**. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.
 
 ![A running experiment with its port mapping, log folder and process status](shot:board)
 

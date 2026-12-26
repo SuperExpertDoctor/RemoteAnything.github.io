@@ -7,7 +7,7 @@
 <meta name="description" content="Configure the desktop, credentials, data storage and session log limits.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="../assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main branch guide</span></div>
 <h1>Settings, tray &amp; logs</h1><p>Configure the desktop, credentials, data storage and session log limits.</p></div>
 
 </div>
@@ -71,6 +71,10 @@
 <h2 id="language">Language and layout</h2>
 <p>Choose Simplified Chinese or English from <strong>Settings → 界面语言 / Language</strong>. Use <strong>View</strong> to change the theme or restore the default layout. Drag dividers to resize the sidebar, terminal, file transfer and server manager panes.</p>
 <p>Use <strong>Preferences → Remote development</strong> to check <a href="files.html#editors">VS Code and PyCharm paths</a>. In <a href="git-graph.html#diff">Git Graph</a> you can also resize the history, file list and diff panes independently.</p>
+<h2 id="fonts">Fonts and online indicator</h2>
+<p>Open <strong>Settings → Preferences → Display &amp; language</strong>. Pick a <strong>Chinese font</strong> and an <strong>English font</strong> independently. The menus list compatible fonts installed on the local Windows or Linux computer. Check the mixed-language preview. Choices apply immediately and survive restarts. <strong>Reset fonts</strong> restores both defaults. Restart after installing new fonts. Unavailable faces fall back automatically. Terminal and code diffs keep their fixed-width layout.</p>
+<figure><a class="zoom" href="../assets/en-appearance.webp"><img src="../assets/en-appearance.webp" width="920" height="650" loading="lazy" alt="Separate font selectors, mixed-language preview and four corners for the online indicator"></a><figcaption>Separate font selectors, mixed-language preview and four corners for the online indicator</figcaption></figure>
+<p>Click a corner preview to move the red dot. The default is bottom right. The dot requires at least one online server. Pending connections and retries alone leave it off. Windows supports native taskbar overlays at bottom right. Other corners use a composite icon. Pinning and grouping may affect its appearance.</p>
 <h2 id="vault">Vault and profiles</h2>
 <p>The vault is enabled by default under <strong>Settings → Preferences</strong>. Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials.</p>
 <div class="table"><table>
@@ -136,6 +140,7 @@
 <h2 id="logs">Limit log size</h2>
 <p>Choose a server under <strong>Settings → Logs</strong>. Each host, user and SSH port combination has one <code>logs/server-*.log</code> covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text.</p>
 <p>The default is <strong>1024 KiB per file</strong>, adjustable from <strong>64 to 4096 KiB</strong>. New entries are appended and the oldest complete entries are trimmed to stay in bounds. <code>logs/session.log</code> contains application events and legacy logs. Manage manual snapshots and remote training event files separately.</p>
+<p>The app appends logs in the background. At the size limit it removes the oldest complete lines to make room. Pending buffers for inactive sessions are bounded. Resolve write failures promptly to avoid losing entries.</p>
 <figure><a class="zoom" href="../assets/en-logs.webp"><img src="../assets/en-logs.webp" width="960" height="630" loading="lazy" alt="Logs shows the selected source, storage usage, size limit and recent entries"></a><figcaption>Logs shows the selected source, storage usage, size limit and recent entries</figcaption></figure>
 <p>Change <strong>Size limit</strong> and click <strong>Apply</strong>. <strong>Clear logs</strong> at the top right affects the current source. <strong>Clear log cache</strong> at the bottom right affects all local logs.</p>
 <h2 id="tray">Tray and exit</h2>
@@ -146,7 +151,7 @@
 <li>Packaged builds can start in the tray at sign-in. Disable this before moving a portable build and enable it again at the new location. Launching another copy restores the existing window.</li>
 </ul>
 <h2 id="notifications">SSH interruptions and notifications</h2>
-<p>Click the bell next to <strong>Settings</strong> at the lower left. The inbox covers SSH connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each card shows the server name, user@IP, status and local event time. See the server’s <a href="#logs">session log</a> for <a href="processes.html#watch">process exits</a> and <a href="resources.html#alerts">idle GPU events</a>.</p>
+<p>Click the bell next to <strong>Settings</strong> at the lower left. <a href="git-graph.html#watch">Git watches</a> add commit and push events to the inbox. SSH notifications cover connections, failed attempts, unreachable servers after an interruption and successful reconnections. Each SSH card shows the server name, user@IP, status and local event time. See the server’s <a href="#logs">session log</a> for <a href="processes.html#watch">process exits</a> and <a href="resources.html#alerts">idle GPU events</a>.</p>
 <figure><a class="zoom" href="../assets/en-notice.webp"><img src="../assets/en-notice.webp" width="454" height="480" loading="lazy" alt="SSH events in the inbox with a red dot on each unread card"></a><figcaption>SSH events in the inbox with a red dot on each unread card</figcaption></figure>
 <ul>
 <li>A red dot on the <strong>bell</strong> indicates unread messages. A red dot on the <strong>app icon</strong> means at least one server is online.</li>
@@ -197,7 +202,7 @@
 </main>
 <aside>
 <h3>On this page</h3>
-<a href="#language">Language and layout</a><a href="#vault">Vault and profiles</a><a href="#archives">Manage profiles and snapshots</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a><a href="#notifications">SSH interruptions and notifications</a><a href="#cleanup">Clear logs, remove saved data or reset settings</a><a href="#cache">Preview cache</a>
+<a href="#language">Language and layout</a><a href="#fonts">Fonts and online indicator</a><a href="#vault">Vault and profiles</a><a href="#archives">Manage profiles and snapshots</a><a href="#storage">Locate local data</a><a href="#logs">Limit log size</a><a href="#tray">Tray and exit</a><a href="#notifications">SSH interruptions and notifications</a><a href="#cleanup">Clear logs, remove saved data or reset settings</a><a href="#cache">Preview cache</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">Report an issue ↗</a>
 </aside>
 </div>

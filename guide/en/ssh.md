@@ -16,7 +16,7 @@ When prompted, choose whether to save the new connection. Select No for a tempor
 
 - Type at least **four characters** in the name, address, username, port or key path field to see suggestions. You can also click an offline address on the left.
 - Selecting a profile fills in the connection and available credentials. Passwords, private keys and passphrases are masked and excluded from suggestions. File login still needs the original key file.
-- Changing the host, user, SSH port or sign-in method clears filled secrets. Click a server name to rename it or clear the name to restore the default.
+- Changing the host, user, SSH port or sign-in method clears filled secrets. In **Servers**, click a name in the connection table to rename it or clear it to restore the default. Right-click the row to edit or remove a server. Workspace tabs show the name only.
 
 See [credential vault settings](settings.html#vault) and [adding or clearing profiles](settings.html#archives).
 

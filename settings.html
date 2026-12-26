@@ -7,7 +7,7 @@
 <meta name="description" content="调整界面和关闭行为，管理登录凭据、本地存档与日志容量。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css">
-<script defer src="search.js?v=v1.4.0"></script>
+<script defer src="search.js?v=main-git-fonts"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
 </nav>
 <main id="main">
 <div class="intro">
-<div><div class="eyebrow">RemoteAnything <span>v1.4.0</span></div>
+<div><div class="eyebrow">RemoteAnything <span>main 分支手册</span></div>
 <h1>设置、托盘与日志</h1><p>调整界面和关闭行为，管理登录凭据、本地存档与日志容量。</p></div>
 
 </div>
@@ -71,6 +71,10 @@
 <h2 id="language">语言和布局</h2>
 <p>从 <strong>设置 → 界面语言 / Language</strong> 选择简体中文或 English。<strong>视图</strong> 菜单可切换主题和恢复默认布局。拖动分隔线可调整侧栏、终端、文件传输和服务器管理区的大小。</p>
 <p>在 <strong>偏好设置 → 远程开发</strong> 可检查 <a href="files.html#editors">VS Code 和 PyCharm 的路径</a>。在 <a href="git-graph.html#diff">Git Graph</a> 中还可单独调整提交图、文件列表和差异区域的大小。</p>
+<h2 id="fonts">字体与在线红点</h2>
+<p>在 <strong>设置 → 偏好设置 → 外观与语言</strong> 分别选择 <strong>中文字体</strong> 和 <strong>英文字体</strong>。下拉菜单按字形支持列出本机 Windows 或 Linux 已安装的字体。查看混排示例，选择会即时生效并在下次启动时保留。点击 <strong>恢复默认字体</strong> 可一起重置。新安装字体后可重启客户端刷新列表。字体缺失时自动回退。终端和代码差异保留等宽排版。</p>
+<figure><a class="zoom" href="assets/zh-appearance.webp"><img src="assets/zh-appearance.webp" width="920" height="650" loading="lazy" alt="中文和英文字体选择、混排预览以及在线红点四角选项"></a><figcaption>中文和英文字体选择、混排预览以及在线红点四角选项</figcaption></figure>
+<p>点击左上、左下、右上或右下的示例图标调整红点位置，默认右下。只有至少一台服务器成功连接时亮起。全部离线、仅连接中或仅重连时不亮。Windows 原生任务栏角标仅支持右下，其他位置使用合成图标，固定或分组后的实际显示由系统决定。</p>
 <h2 id="vault">密码库和存档</h2>
 <p><strong>设置 → 偏好设置</strong> 中默认允许密码库保存并自动使用凭据。新建连接时选择存档，且登录成功后，才会记住登录凭据。下次选择匹配的记录时，会一起填入已保存的连接参数和凭据。</p>
 <div class="table"><table>
@@ -137,6 +141,7 @@
 <p>在 <strong>设置 → 日志管理</strong> 中选择服务器，设置容量。每组主机、用户、SSH 端口共用一个 <code>logs/server-*.log</code>，记录连接、转发、告警、终端和传输事件。终端输入输出正文不会写入会话日志。</p>
 <p>默认每个文件 <strong>1024 KiB</strong>，可调范围 <strong>64 至 4096 KiB</strong>。新记录追加到文件末尾，超过上限时移除最早的完整记录。<code>logs/session.log</code> 用于应用事件和旧版日志。手动快照和远端训练事件文件需分别管理。</p>
 <figure><a class="zoom" href="assets/zh-logs.webp"><img src="assets/zh-logs.webp" width="960" height="630" loading="lazy" alt="日志管理显示当前日志来源、容量占用、上限和近期记录"></a><figcaption>日志管理显示当前日志来源、容量占用、上限和近期记录</figcaption></figure>
+<p>日志在后台追加，到达上限时按完整行移除较早的内容，预留下一批写入空间。磁盘持续不可写时，离线会话的待写缓存有数量和容量限制，请及时处理写入错误。</p>
 <p>修改 <strong>容量上限</strong> 后点击 <strong>应用</strong>。仅需清理当前来源时使用右上角的 <strong>清空日志</strong>。右下角的 <strong>清空日志缓存</strong> 会影响所有本地日志。</p>
 <h2 id="tray">托盘和退出</h2>
 <figure><a class="zoom" href="assets/zh-close.webp"><img src="assets/zh-close.webp" width="425" height="199" loading="lazy" alt="关闭主窗口时可以记住本次选择"></a><figcaption>关闭主窗口时可以记住本次选择</figcaption></figure>
@@ -146,7 +151,7 @@
 <li>打包版可开启 <strong>开机自动启动并最小化到系统托盘</strong>。移动便携版前请先关闭，在新位置重新启用。再次启动同一客户端会唤回原窗口。</li>
 </ul>
 <h2 id="notifications">SSH 中断与通知中心</h2>
-<p>点击左下角 <strong>设置</strong> 旁的铃铛。通知中心只收录 SSH 连接成功、连接失败、异常断开后无法连接和重连成功。每张卡片显示服务器名称、用户名@IP、连接状态和事件发生时的本机时间。<a href="processes.html#watch">进程退出</a>和 <a href="resources.html#alerts">GPU 空闲事件</a>请在服务器的<a href="#logs">会话日志</a>中查看。</p>
+<p>点击左下角 <strong>设置</strong> 旁的铃铛。开启 <a href="git-graph.html#watch">Git 监视</a> 后，通知中心会同时收录提交与推送事件。SSH 通知包括连接成功、连接失败、异常断开和重连成功。SSH 卡片显示服务器名称、用户名@IP、连接状态和事件发生时的本机时间。<a href="processes.html#watch">进程退出</a>和 <a href="resources.html#alerts">GPU 空闲事件</a>请在服务器的<a href="#logs">会话日志</a>中查看。</p>
 <figure><a class="zoom" href="assets/zh-notice.webp"><img src="assets/zh-notice.webp" width="454" height="480" loading="lazy" alt="通知中心按时间列出 SSH 事件，卡片右上角的红点表示未读"></a><figcaption>通知中心按时间列出 SSH 事件，卡片右上角的红点表示未读</figcaption></figure>
 <ul>
 <li><strong>铃铛红点</strong> 表示有未读消息。<strong>应用图标红点</strong> 表示至少有一台服务器已连接。</li>
@@ -197,7 +202,7 @@
 </main>
 <aside>
 <h3>本页目录</h3>
-<a href="#language">语言和布局</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a>
+<a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a>
 <a class="feedback" href="https://github.com/SuperExpertDoctor/RemoteAnything/issues">反馈问题 ↗</a>
 </aside>
 </div>

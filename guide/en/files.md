@@ -18,6 +18,8 @@ Open **File transfer**. Your computer is on the left and the remote server is on
 | Upload a training script | Local file on the left | → To server |
 | Download model weights | Remote file on the right | ← To computer |
 
+Neither arrow is selected initially. Click an arrow to select it, click it again to clear it, or choose the opposite arrow. File selections remain. Start requires files and a direction. The direction stays locked while transferring or paused.
+
 Confirm the direction and destination, then start the transfer. The progress area shows file count, bytes, speed and estimated time left.
 
 ![Local and remote folders with direction controls between them](shot:files)
