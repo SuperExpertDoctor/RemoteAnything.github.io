@@ -45,7 +45,7 @@ Tap the pencil below a chart to freeze the current view. Mark up the image with 
 
 Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row.
 
-![iPad layout concept with demo data](shot:apple-ipad)
+![Training dashboard in iPad Simulator with demo data](shot:apple-ipad)
 
 ## Open TensorBoard in the browser {#link}
 

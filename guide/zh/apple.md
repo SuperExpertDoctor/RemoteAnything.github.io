@@ -45,7 +45,7 @@ open RemoteAnything.xcodeproj
 
 在 iPhone 上纵向滑动查看各组指标。在 iPad 上，点左上角的侧边栏按钮可以切换功能。空间充足时，同组指标并排显示。组内只有一条指标时，图表会占满一行。
 
-![iPad 训练看板布局设计示意，使用演示数据](shot:apple-ipad)
+![iPad 模拟器中的训练看板，使用演示数据](shot:apple-ipad)
 
 ## 打开原版 TensorBoard {#link}
 
