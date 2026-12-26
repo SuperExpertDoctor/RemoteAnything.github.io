@@ -1,4 +1,4 @@
-![iPhone design preview with sample data. Resources, training charts and a Lock Screen Live Activity](shot:apple-iphone)
+![iPhone Simulator with demo data. Resource monitoring, training charts and dark mode](shot:apple-iphone)
 
 ## Build the client {#build}
 
@@ -26,7 +26,7 @@ You can also launch the app and tap **查看演示数据** on the server list. D
 3. To save credentials, enable **在本机钥匙串中保存凭据**. Unlock them with Face ID, Touch ID or the device passcode when prompted. Saved credentials are tied to the original host, port, account and fingerprint.
 4. Tap **连接服务器** and [verify the SSH fingerprint](mobile.html#fingerprint). Tap **确认并连接** only for an exact match. If the key has changed, check with your server administrator before proceeding.
 
-Keep up to six SSH sessions open. Tap the server name at the top to switch hosts. The **打开服务器** action in Shortcuts returns to an active workspace. If the target is offline, choose it from the server list and sign in manually.
+Keep up to six SSH sessions open. Tap the server name at the top to switch hosts. If the **打开服务器** action appears in Shortcuts, use it to reopen an active workspace. Offline hosts still require manual login. Shortcuts integration has yet to be tested on a physical device. Use the server list if the action is missing.
 
 ## Monitor GPUs and host resources {#resources}
 
@@ -39,11 +39,13 @@ Tap **空闲** to adjust alerts. The default rule requires at most 5% utilizatio
 In **Training (训练看板)**, tap **添加日志目录** and enter a remote path such as `/home/train/project/tf-logs`. Enable **包含子目录** to include nested runs. Tap **开始同步**.
 
 - **Dashboard (内置看板)** reads event files directly. Choose up to five runs. Expand groups by tag prefix, such as `train` or `val`, then drag across a chart to inspect the nearest sample for each run.
-- **Dashboard settings (看板设置)** lets you overlay raw values and adjust exponential smoothing. Tap **原始记录** to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples.
+- **Dashboard settings (看板设置)** lets you overlay raw values and adjust exponential smoothing. Tap **原始记录** to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once.
 
-Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side.
+Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap **导出图片** to open the system share sheet. Markup leaves the original event logs intact.
 
-![iPad landscape design preview with workspace navigation, training loss and learning rate](shot:apple-ipad)
+Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row.
+
+![iPad layout concept with demo data](shot:apple-ipad)
 
 ## Open TensorBoard in the browser {#link}
 
@@ -53,9 +55,11 @@ Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar t
 
 ## Lock Screen and Dynamic Island {#activity}
 
+![Design illustration of the Dynamic Island and the Lock Screen card. Appearance varies by device and OS.](shot:apple-lock)
+
 Allow Live Activities, then tap the pin on a GPU card. For a training metric, tap its pin and select one run. You can follow one reading at a time. The Lock Screen card includes a metric, a trend and the last update time. Devices with Dynamic Island can show a compact reading.
 
-**Check the timestamp first.** The client samples over SSH in the foreground. When the app is in the background, updates can pause and the last reading may remain visible even after connectivity changes. Reopen the app to check the connection and recent samples. Server names and metrics may be visible on the Lock Screen. Choose a non-sensitive name if needed.
+**Check the timestamp first.** The client samples over SSH in the foreground. After 35 seconds without an update the card marks the last reading as stale. When the app is in the background, updates can pause and the last reading may remain visible even after connectivity changes. Reopen the app to check the connection and recent samples. Server names and metrics may be visible on the Lock Screen. Choose a non-sensitive name if needed.
 
 To remove the card, open **More (更多)** and tap **结束锁屏实时活动**.
 
@@ -72,4 +76,4 @@ Opening a document from Files in RemoteAnything prompts you to confirm the serve
 - Open **More (更多)** to inspect your processes, GPU memory, listening ports and Conda environments. Under **Git Graph**, enter a remote repository path and tap **打开** to read the history already on the server.
 - Tap the bell to open **通知中心**. Open a message to mark it read or choose **全部已读**. This list keeps up to 80 messages from the current session. To receive system notifications, enable **允许系统通知** under **更多** and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts.
 
-![iPhone design preview showing an SSH terminal, remote files and the notification center](shot:apple-tools)
+![iPhone Simulator with demo data. SSH terminal, remote files and notifications](shot:apple-tools)

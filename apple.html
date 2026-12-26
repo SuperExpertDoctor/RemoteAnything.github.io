@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=4c5ddf43fb">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=4a4efc1896"></script>
+<script defer src="search.js?v=5399d5c7a1"></script>
 <script defer src="assets/app.js?v=d334137341"></script>
 </head>
 <body>
@@ -65,7 +65,7 @@
 <div class="prose">
 <details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></details>
 <article>
-<figure data-frames="资源监视|训练看板|锁屏"><a class="zoom" href="assets/apple-iphone.webp"><img src="assets/apple-iphone.webp" width="1816" height="1264" loading="lazy" decoding="async" alt="iPhone 设计预览，使用演示数据。资源监视、训练看板与锁屏实时活动"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 设计预览，使用演示数据。资源监视、训练看板与锁屏实时活动</figcaption></figure>
+<figure data-frames="资源监视|训练看板|深色模式"><a class="zoom" href="assets/apple-iphone.webp?v=57f9b7c4ba"><img src="assets/apple-iphone.webp?v=57f9b7c4ba" width="1602" height="1097" loading="lazy" decoding="async" alt="iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据</figcaption></figure>
 <h2 id="build">从源码构建</h2>
 <p><strong>适用于 iOS 17、iPadOS 17 及以上版本。</strong> v1.5.0 未提供 IPA 或 App Store 下载，请在 Mac 上获取 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">main 分支的完整源码</a>后构建。</p>
 <ol>
@@ -89,7 +89,7 @@ open RemoteAnything.xcodeproj
 <li>需要记住密码或密钥时，打开 <strong>在本机钥匙串中保存凭据</strong>。再次使用时按系统提示通过 Face ID、Touch ID 或设备密码解锁。凭据与原主机、端口、账号和指纹关联。</li>
 <li>点 <strong>连接服务器</strong>，按照<a href="mobile.html#fingerprint">主机指纹核对步骤</a>验证 SSH 主机身份。完全一致时点 <strong>确认并连接</strong>。遇到指纹不符时，先联系服务器管理员核对变更。</li>
 </ol>
-<p>最多同时连接 6 台服务器。连接后，点顶部服务器名称可切换主机。使用系统「快捷指令」中的 <strong>打开服务器</strong> 可回到已连接的工作区。目标离线时会显示服务器列表，仍需手动登录。</p>
+<p>最多同时连接 6 台服务器。连接后，点顶部服务器名称可切换主机。如果系统「快捷指令」中显示 <strong>打开服务器</strong>，也可用它回到已连接的工作区。目标离线时仍需手动登录。快捷指令尚未经过真机验证，找不到该操作时可直接在应用内切换。</p>
 <h2 id="resources">监视 GPU 和主机资源</h2>
 <p>进入 <strong>资源</strong> 后，点选 GPU 序号查看该卡的利用率和显存。总数包括正在被使用的卡，空闲数量取决于利用率和显存阈值。CPU 和网速需要至少两次有效采样才能计算。若没有数据，先检查<a href="install.html#server">服务器运行环境</a>。</p>
 <p>点 <strong>空闲</strong> 调整提醒条件。默认条件为 GPU 利用率不超过 5% 且已用显存不超过 1024 MiB。连续两次采样符合条件后发出提醒。在 <strong>更多 → GPU 资源雷达</strong> 中还可按型号、可用显存或空闲状态筛选当前服务器的 GPU。</p>
@@ -97,10 +97,11 @@ open RemoteAnything.xcodeproj
 <p>在 <strong>训练看板</strong> 中点 <strong>添加日志目录</strong>，输入远端路径，例如 <code>/home/train/project/tf-logs</code>。要查找嵌套的实验，勾选 <strong>包含子目录</strong>，点 <strong>开始同步</strong>。</p>
 <ul>
 <li><strong>内置看板</strong> 直接读取事件文件。最多同时选择五个实验。按标签的第一段展开 <code>train</code> 或 <code>val</code>，在曲线上滑动，查看与所选 Step 最近的采样。</li>
-<li><strong>看板设置</strong> 可叠加原始曲线或调整指数平滑。点 <strong>原始记录</strong> 可核对极值。每个连接最多保留 128 条序列和 8 万个点，统计只覆盖当前保留的样本。多个服务器同时同步日志时，最多两路并行读取和解析，其余请求按顺序等待。</li>
+<li><strong>看板设置</strong> 可叠加原始曲线或调整指数平滑。点 <strong>原始记录</strong> 可核对极值。每个连接最多保留 128 条序列和 8 万个点，统计只覆盖当前保留的样本。接到系统内存警告时，每台服务器会缩减至最多 16,000 个最近的点，并保留最多 60 次资源采样。多个服务器同时同步日志时，最多两路并行读取和解析，其余请求按顺序等待。</li>
 </ul>
-<p>iPhone 适合纵向滚动查看指标。iPad 横向有足够宽度时，可在侧边栏切换功能，并排查看多张图。</p>
-<figure><a class="zoom" href="assets/apple-ipad.webp"><img src="assets/apple-ipad.webp" width="1591" height="1209" loading="lazy" decoding="async" alt="iPad 横屏设计预览。左侧切换页面，右侧对比训练损失和学习率"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPad 横屏设计预览。左侧切换页面，右侧对比训练损失和学习率</figcaption></figure>
+<p>点曲线下方的画笔图标，固定当前图表和读数。用手指或 Apple Pencil 标注后点 <strong>导出图片</strong>，选择系统分享目标。标注不会写入原始日志。</p>
+<p>在 iPhone 上纵向滑动查看各组指标。在 iPad 上，点左上角的侧边栏按钮可以切换功能。空间充足时，同组指标并排显示。组内只有一条指标时，图表会占满一行。</p>
+<figure><a class="zoom" href="assets/apple-ipad.webp?v=f683823f29"><img src="assets/apple-ipad.webp?v=f683823f29" width="1591" height="1209" loading="lazy" decoding="async" alt="iPad 训练看板布局设计示意，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPad 训练看板布局设计示意，使用演示数据</figcaption></figure>
 <h2 id="link">打开原版 TensorBoard</h2>
 <ol>
 <li>选择 <strong>TensorBoard 链接</strong>。填写远端 Conda 环境，或留空使用 SSH 环境中的 <code>tensorboard</code>。</li>
@@ -108,8 +109,9 @@ open RemoteAnything.xcodeproj
 <li>请保持应用在前台。其他本地应用也可能访问此端口。用完后点 <strong>停止转发</strong>，再切换日志目录。</li>
 </ol>
 <h2 id="activity">锁屏与灵动岛</h2>
+<figure><a class="zoom" href="assets/apple-lock.webp?v=d7fd915993"><img src="assets/apple-lock.webp?v=d7fd915993" width="1020" height="302" loading="lazy" decoding="async" alt="锁屏设计示意。左侧为灵动岛，右侧为锁屏卡片，实际样式由设备和系统决定"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>锁屏设计示意。左侧为灵动岛，右侧为锁屏卡片，实际样式由设备和系统决定</figcaption></figure>
 <p>允许应用使用实时活动。点 GPU 卡片的图钉，或点训练指标的图钉并选择一个实验。一次固定一项读数。锁屏卡片显示指标、趋势和最近更新时间。支持灵动岛的机型还可以查看精简读数。</p>
-<p><strong>先核对更新时间。</strong> 客户端在前台通过 SSH 采样，进入后台后可能暂停。锁屏卡片可能保留上次读数，不能据此判断服务器仍在线。回到应用检查连接和最新样本。服务器名称和指标可能显示在锁屏上，请根据需要使用不含敏感信息的名称。</p>
+<p><strong>先核对更新时间。</strong> 客户端在前台通过 SSH 采样，进入后台后可能暂停。超过 35 秒没有更新时，锁屏卡片会标明「上次采样」。卡片可能保留上次读数，不能据此判断服务器仍在线。回到应用检查连接和最新样本。服务器名称和指标可能显示在锁屏上，请根据需要使用不含敏感信息的名称。</p>
 <p>如需关闭卡片，在 <strong>更多</strong> 中点 <strong>结束锁屏实时活动</strong>。</p>
 <h2 id="files">终端与文件</h2>
 <p>使用终端查看训练日志或输入命令。点常用命令会立即发送，控制键包括 Esc、Tab、Ctrl+C 和方向键。离开设备前，请确认长时间运行的任务不依赖当前交互式终端。</p>
@@ -119,7 +121,7 @@ open RemoteAnything.xcodeproj
 <li>进入 <strong>更多</strong>，可查看当前用户进程、GPU 显存、监听端口和 Conda 环境。在 <strong>Git Graph</strong> 输入远端仓库路径，点 <strong>打开</strong> 读取服务器已有的提交历史。</li>
 <li>点铃铛打开 <strong>通知中心</strong>，点消息查看详情并标为已读，也可点 <strong>全部已读</strong>。通知中心最多保留本次使用期间的 80 条消息。需要系统提醒时，在 <strong>更多</strong> 打开 <strong>允许系统通知</strong> 并授予权限。后台暂停采样期间不会产生新读数或空闲提醒。</li>
 </ul>
-<figure data-frames="终端|文件|通知"><a class="zoom" href="assets/apple-tools.webp"><img src="assets/apple-tools.webp" width="1816" height="1264" loading="lazy" decoding="async" alt="iPhone 设计预览。SSH 终端、远端文件和通知中心"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 设计预览。SSH 终端、远端文件和通知中心</figcaption></figure>
+<figure data-frames="终端|文件|通知"><a class="zoom" href="assets/apple-tools.webp?v=c9e0e23f1c"><img src="assets/apple-tools.webp?v=c9e0e23f1c" width="1602" height="1097" loading="lazy" decoding="async" alt="iPhone 模拟器中的 SSH 终端、远程文件和通知中心，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 模拟器中的 SSH 终端、远程文件和通知中心，使用演示数据</figcaption></figure>
 </article>
 <footer>
 <a href="mobile.html"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"></path></svg> 上一篇</small>Android 与鸿蒙</a><a class="next" href="settings.html"><small>下一篇 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></small>设置、托盘与日志</a></footer>

@@ -67,7 +67,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
-    "apple-iphone": (("资源监视", "训练看板", "锁屏"), ("Resources", "Training", "Lock Screen")),
+    "apple-iphone": (("资源监视", "训练看板", "深色模式"), ("Resources", "Training", "Dark mode")),
     "apple-tools": (("终端", "文件", "通知"), ("Terminal", "Files", "Notifications")),
     "apple-metrics": (("资源监视", "训练看板"), ("Resources", "Training")),
 }
@@ -107,8 +107,9 @@ def render(lang):
         if name in FRAME_LABELS:
             labels = "|".join(FRAME_LABELS[name][pick])
             gallery = f' data-frames="{labels}"'
-        return (f'<figure{gallery}><a class="zoom" href="{assets}{file}">'
-                f'<img src="{assets}{file}" width="{width}" height="{height}" '
+        url = assets + file + ("?v=" + revision(file) if name.startswith("apple-") else "")
+        return (f'<figure{gallery}><a class="zoom" href="{url}">'
+                f'<img src="{url}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
                 'stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>'
