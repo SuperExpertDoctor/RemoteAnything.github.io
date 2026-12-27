@@ -64,5 +64,5 @@ sha256sum RemoteAnything-amd64.deb
 
 ## 移动端 {#mobile}
 
-- [Android 与鸿蒙](mobile.html) 提供沿用的 v1.5.1 Android 测试包下载、SSH 指纹核对步骤和 HarmonyOS 工程说明。
-- [iPhone 与 iPad](apple.html#build) 提供 iOS 17 与 iPadOS 17 及以上版本的源码构建步骤。v1.6.0 未提供 IPA。
+- [Android 与鸿蒙](mobile.html#install) 提供 Android 调试版 APK、ARM64 未签名 HAP、校验值及安装步骤。
+- [iPhone 与 iPad](apple.html#build) 提供 ARM64 未签名 IPA、模拟器构建和签名步骤。

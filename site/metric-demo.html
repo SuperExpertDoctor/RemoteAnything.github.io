@@ -1,0 +1,45 @@
+<section class="metric-demo" hidden aria-label="{{ t('交互式指标树示例','Interactive metric tree') }}">
+  <div class="demo-bar">
+    <strong>{{ t('试一试指标树','Explore the metric tree') }}</strong>
+    <small>{{ t('示例数据','Sample data') }}</small>
+    <button type="button" data-reset>{{ t('重置','Reset') }}</button>
+  </div>
+  <div class="demo-body">
+    <div class="demo-tree">
+      {% macro branch(name, count) %}
+      <div class="demo-line">
+        <button type="button" data-fold aria-controls="group-{{ name }}" aria-expanded="true" aria-label="{{ t('展开或收起','Toggle') }} {{ name }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button type="button" data-branch="{{ name }}">{{ name }}<span>{{ count }}</span></button>
+      </div>
+      {% endmacro %}
+      {% macro leaf(tag) %}
+      <div class="demo-line">
+        <label><input type="checkbox" value="{{ tag }}" aria-label="{{ t('勾选','Include') }} {{ tag }}"></label>
+        <button type="button" data-tag="{{ tag }}">{{ tag }}</button>
+      </div>
+      {% endmacro %}
+      {{ branch('collect', 3) }}
+      <div id="group-collect" class="demo-level">
+        {{ branch('rollout', 2) }}
+        <div id="group-rollout" class="demo-level">
+          {{ leaf('env_return') }}
+          {{ leaf('total_return') }}
+        </div>
+        {{ leaf('progress') }}
+      </div>
+    </div>
+    <div class="demo-plot" aria-live="polite" aria-atomic="true">
+      {% for key in ['env_return','total_return','progress'] %}
+      <div data-chart="{{ key }}">
+        <div class="demo-caption">{{ key }}<strong></strong></div>
+        <svg viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label="{{ key }}">
+          <path d="M0 12H320M0 34H320M0 56H320" stroke="var(--line)" stroke-dasharray="4 4" fill="none"/>
+          <polyline fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      {% endfor %}
+      <div class="demo-axis"><span>0</span><span>Step</span><span>20,000</span></div>
+    </div>
+  </div>
+  <div class="demo-hint">{{ t('点分支名称看整组，点指标名看单项，勾选框组合不同指标。','Select a branch for the group, a name for one metric or checkboxes for a custom set.') }}</div>
+</section>

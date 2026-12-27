@@ -21,7 +21,7 @@ window.sections = [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
-    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Filter runs and metrics on the Dashboard . To use the full TensorBoard UI, enter the Conda environment and select Start under Instances . When the service is running, select Open . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Choose a Conda environment and launch mode. Click Scan and preview , save the task and select Start under Instances . When the status reads Running , select Open dashboard to explore metric branches or Open TensorBoard for the full plugin interface. If the service is already running, forward the existing instance . If charts are empty, check the event files ."
   ],
   [
     "index.html#research",
@@ -69,7 +69,7 @@ window.sections = [
     "install.html#mobile",
     "Installation",
     "Mobile",
-    "Android & HarmonyOS covers the unchanged v1.5.1 Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.6.0 has no IPA."
+    "Android and HarmonyOS includes the Android debug APK, unsigned ARM64 HAP, checksums and installation steps. iPhone and iPad includes the unsigned ARM64 IPA, simulator build and signing instructions."
   ],
   [
     "ssh.html#auth",
@@ -122,38 +122,44 @@ window.sections = [
   [
     "tensorboard.html#mode",
     "TensorBoard",
-    "Choose a mode",
-    "After SSH connects, open TensorBoard on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines. Situation Mode When stopped Compare scalars Dashboard Reading stops, training continues Logs exist, but the service needs starting Start and forward TensorBoard Stops the managed instance and its tunnel TensorBoard is already running Forward existing TensorBoard Closes the tunnel and leaves the service running"
+    "Choose a launch mode",
+    "On a server tab, open TensorBoard → Add log directory . Choose a launch mode for each directory based on how long you want the service to run. Use case Mode After SSH disconnects Leave the server running overnight Persistent tmux TensorBoard stays on the server. Restore the tunnel before using its local URL Work only while connected, or use a host without tmux Direct SSH The service started by the client ends with the session Access a service that is already running Forward existing TensorBoard Forwarding stops and the existing service keeps running For the first two modes, specify a remote log directory and a Conda environment with TensorBoard installed. Stop a task before changing its mode in the details panel or under … → Edit task ."
   ],
   [
     "tensorboard.html#instances",
     "TensorBoard",
     "Manage multiple instances",
-    "Select Add log directory for each experiment. Save the directory, Conda environment and ports. Automatic allocation helps avoid local port conflicts. Under Instances , check the tasks you want and select Start selected . Use Open or Stop on one row, or Stop selected for a batch. Check the count before confirming. Search and status filters preserve selections in hidden rows. Select an experiment name to reveal the full path, managed session and local URL. Use … to edit the task, copy its path, check ports or read session logs. Use Recent to locate saved tasks by experiment, host, path or port. To view training curves, check directories and select Compare selected . Switching views leaves the services running. Forward-only tasks have no log directory to compare. Port mappings, service states and batch controls for five sample experiments"
+    "Save a separate task for each log directory. Enter the Conda environment, then use Scan and preview to check the event files. Both ports can be automatic. Select Start , or check several tasks and click Start selected . Once the service and tunnel are ready, Open dashboard and Open TensorBoard become available. A forward-only task has no log directory, so it offers only the TensorBoard view. Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use Recent to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action. Direct SSH and persistent tmux running on one server, with both view buttons available for PPO Each server has its own tabs and instance list. Open dashboards appear on the left. Instances stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select Stop under Instances to end the service. Training logs stay intact."
   ],
   [
     "tensorboard.html#recover",
     "TensorBoard",
     "Recover after an interruption",
-    "With tmux on the remote Linux host, each directory runs in its own session. Before launch, the client checks the actual directory for an existing TensorBoard process under the same account. If another program owns it, you can confirm forwarding only. The client leaves that process running. State Next step Running Select Open to launch the local browser. Stop ends this tunnel and the corresponding service managed by this client. Detached After a crash, reconnect over SSH with your original client profile. Check the PID and remote port, then select Restore to reuse the service. Stopped Select Start to use TensorBoard plugins. After reconnecting, you can select Detect again first. Failed Check the details and session log. If TensorBoard is missing, edit the task and choose an environment with the package installed. Disconnecting or quitting normally attempts to stop the active managed services. Minimizing to the tray keeps connections open. Without tmux, a service is tied to the SSH session and may need a restart after a disconnect. Stopping a service leaves training and event files intact."
+    "After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. If a different program owns the service, you can choose to forward it. Status Next step Ready to restore Restore the connection. The client verifies the service again before forwarding Restarting The managed tmux instance ended. The client is starting it again. Wait for both open buttons to become available Stopped Select Start . After reconnecting, you can also refresh the list using the button beside search Failed Open the error details. Check the Conda path, TensorBoard installation, port and directory permissions before retrying If tmux retains a dead pane, the client verifies ownership before replacing it. Sessions with an uncertain identity are left alone. Stopping a task explicitly disables recovery for that run. Minimizing to the tray keeps SSH connected. When Conda cannot find the environment If you see Conda environment not found , run conda env list in the terminal on this server. Under Instances → … → Edit task , check the Conda executable and the environment name or full directory path. Save the changes and start again. If an environment is missing from the list, check your SSH account and the Conda installation selected for the task. Open Error details to inspect the last few lines from the server. If TensorBoard is missing, check that it is installed in the selected environment. Direct SSH removes the tmux dependency and still requires a valid environment."
+  ],
+  [
+    "tensorboard.html#browser",
+    "TensorBoard",
+    "Choose a browser",
+    "Go to Settings → Preferences → Training dashboard → Open TensorBoard in . Keep the system default or choose In-app browser , Google Chrome or Microsoft Edge . If a chosen browser is unavailable the client asks before falling back to the system default. View the browser menu The dashboard and the original TensorBoard open in two tabs on the left. Instances stays on the right. The charts use test data. The in-app browser opens TensorBoard in a dedicated tab and restricts network access to that task’s loopback port. Copy the local URL to a desktop browser if you need file downloads or external links."
   ],
   [
     "tensorboard.html#dashboard",
     "TensorBoard",
     "Dashboard",
-    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Use the top selector to choose which directory to configure and the checkboxes on the left to choose which directories to compare. Training and validation curves from three sample directories Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use Instances → Open for images, histograms or other plugins. Switching views keeps running tunnels open."
+    "Select Open dashboard . Use the top-left selector to switch to another running directory on this server. Check directories and runs on the left to compare them. The dashboard reads scalar data directly from event files. Select Instances → Open TensorBoard for images, histograms and other plugins. Select rollout under collect to plot env_return and total_return together Double-click a run to edit its display name and color. Switch between step and elapsed time. Overlay raw samples, use EMA or a moving average, or apply PCHIP interpolation."
   ],
   [
     "tensorboard.html#filters",
     "TensorBoard",
-    "Filter metrics and collapse the sidebar",
-    "If the run and metric pane is hidden, click Filters . Select the runs to compare and search by name or tag. For example, loss matches both train/loss and val/loss . Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position. Click Filters to hide the pane. Click Collapse sidebar at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart. Four wider charts with the navigation sidebar collapsed and the filters hidden"
+    "Navigate the metric tree",
+    "Suppose a run logs collect/rollout/env_return , collect/rollout/total_return and collect/progress . Each slash adds a level to the metric tree. Action Result Select collect See all three metrics Select rollout See both return charts under that branch Select env_return Focus on one metric for the selected runs Check progress Add a progress chart to the current selection Click the disclosure arrow Expand or collapse a branch while keeping the same charts Search by full tag or leaf name. Selecting a branch during search displays its matching descendants. Clearing the query restores the previous tree layout. Large branches display up to 16 charts per page. Use the page controls to continue. Select Filters to hide the metric panel and Collapse sidebar for icon-only navigation. Both panels can be restored independently. Two charts using the full workspace with the filters and navigation collapsed"
   ],
   [
     "tensorboard.html#compare",
     "TensorBoard",
     "Comparing and exporting",
-    "Select All servers . Under Instances , check up to eight log directories and select Compare selected . Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ. Run comparison with raw statistics and smoothed curves using sample data The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only."
+    "Under Instances on the current server, select two to eight running log directories and click Compare selected . Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ. Run comparison with raw statistics and smoothed curves using sample data The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only."
   ],
   [
     "tensorboard.html#cache",
@@ -171,7 +177,7 @@ window.sections = [
     "tensorboard.html#launch",
     "TensorBoard",
     "Start a new instance",
-    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start under Instances . Once the service is running, select Open to visit the forwarded URL."
+    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start under Instances . Once the service is running, select Open TensorBoard to visit the forwarded URL."
   ],
   [
     "tensorboard.html#forward",
@@ -249,13 +255,13 @@ window.sections = [
     "processes.html#gpu",
     "Processes & tasks",
     "Read the GPU process table",
-    "Open Process monitor . Each PID appears once per server, even when a process uses several GPUs. PID Name GPU IDs VRAM (MiB) RSS (MiB) 4491 python 1/2 444 / 462 3872 PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under Task manager → Process control ."
+    "Filter Process monitor by PID or name. Refreshing the sample preserves the search and any rule being typed. Each PID appears once per server, even when it uses multiple GPUs. PID Name GPU IDs VRAM (MiB) RSS (MiB) 4491 python 1/2 444 / 462 3872 PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under Task manager → Process control ."
   ],
   [
     "processes.html#watch",
     "Processes & tasks",
     "Watch a training job",
-    "Double-click a row to watch its PID. You can also add a rule by process name, script name fragment, PID or working directory. Directory matching includes subdirectories and uses the current working directory of the process. Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing. Multiple watch rules and the selected process history Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s session log after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected. Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running."
+    "Double-click a row or select it and click Watch PID . You can also add a rule by process name, script name, PID or working directory. A directory rule includes subdirectories. Select a rule in the table and choose a time range at the top right. The charts stay empty until you add a rule. The first sample produces a single point. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing. Multiple watch rules and the selected process history Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s session log after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected. Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running."
   ],
   [
     "processes.html#ports",
@@ -273,7 +279,7 @@ window.sections = [
     "files.html#terminal",
     "Terminal & files",
     "Change directories in the terminal",
-    "Open Terminal . The remote directory is on the left and an interactive Bash session is on the right. Try these commands in the shell. cd ~/projects pwd If the directory exists, the left pane should match the output of pwd at the next prompt. A nested shell or a custom prompt can interrupt synchronization. After an SSH reconnect, check your path in the new shell. Commands are never replayed."
+    "Open Terminal . A spinner appears while the shell starts. The remote directory is on the left and an interactive Bash session is on the right. If initialization times out, check that SSH is connected and select Retry . Try these commands in the shell. cd ~/projects pwd If the directory exists, the left pane should match the output of pwd at the next prompt. A nested shell or a custom prompt can interrupt synchronization. After an SSH reconnect, check your path in the new shell. Commands are never replayed."
   ],
   [
     "files.html#transfer",
@@ -381,7 +387,7 @@ window.sections = [
     "mobile.html#install",
     "Android & HarmonyOS",
     "Install and connect",
-    "Download the Android debug APK · SHA-256 The Android test APK requires Android 9 or later. Check the source and SHA-256 checksum before installing. Different test builds may use different debug signing keys. HarmonyOS is available as an ArkTS and C++ project . It requires DevEco Studio, a developer signature and an ARM64 device. Device verification is pending. The mobile interface currently uses Chinese labels. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
+    "Download the Android debug APK · SHA-256 The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading. Download the unsigned HarmonyOS ARM64 HAP · Checksums · Build instructions The package targets HarmonyOS 5.1 API 18. Sign it with a developer certificate and device profile before installation. Physical device verification is pending. The mobile interface uses Chinese labels. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
   ],
   [
     "mobile.html#fingerprint",
@@ -399,7 +405,7 @@ window.sections = [
     "mobile.html#training",
     "Android & HarmonyOS",
     "View training logs",
-    "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. On Android, select runs for the same metric, drag to inspect values or pinch to zoom in on recent steps. Statistics cover the finite samples held in memory. HarmonyOS displays one series at a time. TensorBoard link (TensorBoard 链接) starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as http://127.0.0.1:16006/ . Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap Stop (停止) when finished. Other apps on the phone may also be able to reach the local port. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
+    "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. Open collect and then rollout to see that branch, select a leaf for a single metric, or tap 上一级 to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory. TensorBoard link (TensorBoard 链接) starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as http://127.0.0.1:16006/ . Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap Stop (停止) when finished. Other apps on the phone may also be able to reach the local port. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
   ],
   [
     "mobile.html#tools",
@@ -410,8 +416,14 @@ window.sections = [
   [
     "apple.html#build",
     "iPhone & iPad",
-    "Build the client",
-    "The iOS and iPadOS project is on the main branch. It targets iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA or App Store download. Build from the full repository on a Mac. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
+    "Download and run",
+    "Requires iOS 17 or iPadOS 17 or later . Verify the SHA-256 checksum after downloading. Device Download How to use it iPhone or iPad simulator on a Mac Universal simulator ZIP Works on Apple silicon and Intel Macs. Extract RemoteAnything.app from the ZIP. Physical iPhone or iPad Unsigned ARM64 IPA Sign both the app and the Monitor extension before installing. Try the simulator. Start one simulator in Xcode, then open a terminal in the directory containing the extracted RemoteAnything.app . Run these commands to explore the demo without SSH credentials. xcrun simctl install booted RemoteAnything.app xcrun simctl launch booted io.remoteanything.mobile.ios -demo"
+  ],
+  [
+    "apple.html#source",
+    "iPhone & iPad",
+    "Build from source",
+    "For device testing, download the full project and configure signing in Xcode. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
   ],
   [
     "apple.html#connect",
@@ -429,7 +441,7 @@ window.sections = [
     "apple.html#training",
     "iPhone & iPad",
     "Compare training runs",
-    "In Training (训练看板) , tap 添加日志目录 and enter a remote path such as /home/train/project/tf-logs . Enable 包含子目录 to include nested runs. Tap 开始同步 . Dashboard (内置看板) reads event files directly. Choose up to five runs. Expand groups by tag prefix, such as train or val , then drag across a chart to inspect the nearest sample for each run. Dashboard settings (看板设置) lets you overlay raw values and adjust exponential smoothing. Tap 原始记录 to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once. Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap 导出图片 to open the system share sheet. Markup leaves the original event logs intact. Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row. Training dashboard in iPad Simulator with demo data"
+    "In Training (训练看板) , tap 添加日志目录 and enter a remote path such as /home/train/project/tf-logs . Enable 包含子目录 to include nested runs. Tap 开始同步 . Dashboard (内置看板) reads event files directly. Choose up to five runs. Open collect and then rollout to see the metrics in one branch. Select a leaf to focus on one tag, or tap 上一级 to move up a level. Drag on a chart to inspect the sample nearest to a step. Dashboard settings (看板设置) lets you overlay raw values and adjust exponential smoothing. Tap 原始记录 to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once. Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap 导出图片 to open the system share sheet. Markup leaves the original event logs intact. Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row. Training dashboard in iPad Simulator with demo data"
   ],
   [
     "apple.html#link",
@@ -466,6 +478,12 @@ window.sections = [
     "Settings, tray & logs",
     "Fonts and online indicator",
     "Open Settings → Preferences → Display & language . Pick a Chinese font and an English font independently. The menus list compatible fonts installed on the local Windows or Linux computer. Check the mixed-language preview. Choices apply immediately and survive restarts. Reset fonts restores both defaults. Restart after installing new fonts. Unavailable faces fall back automatically. Terminal and code diffs keep their fixed-width layout. Separate font selectors, mixed-language preview and four corners for the online indicator Click a corner preview to move the red dot. The default is bottom right. The dot requires at least one online server. Pending connections and retries alone leave it off. Windows supports native taskbar overlays at bottom right. Other corners use a composite icon. Pinning and grouping may affect its appearance."
+  ],
+  [
+    "settings.html#training",
+    "Settings, tray & logs",
+    "Training dashboard",
+    "Open Settings → Preferences → Training dashboard → Open TensorBoard in . Choose In-app browser to keep the original TensorBoard page next to the built-in dashboard in the tab bar. This choice applies the next time you open TensorBoard. Choose the system default browser, the in-app browser, Google Chrome or Microsoft Edge You can also adjust the refresh interval, points per curve, charts per row and cache size . Clearing local metrics can require a fresh scan. Your remote training files remain in place."
   ],
   [
     "settings.html#vault",
@@ -537,7 +555,7 @@ window.sections = [
     "help.html#events",
     "Troubleshooting",
     "TensorBoard shows no curves",
-    "If the page does not open , check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, inspect the listener . If the page opens without runs , verify the environment and log directory on the server. Replace the sample values below. conda activate agentopsd python -m tensorboard.main --version find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events."
+    "If the open buttons are disabled , start the instance and wait for the service and the tunnel to become ready. Forward-only tasks have no dashboard. Add a log directory for a dashboard view. If tmux fails to start , inspect the details. Version 1.7.0 addresses the older unknown option -- e error. Use Direct SSH if the server lacks tmux. For an existing service, refresh and restore the connection . If the page does not open , check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, inspect the listener . If the page opens without runs , verify the environment and log directory on the server. Replace the sample values below. conda activate agentopsd python -m tensorboard.main --version find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events."
   ],
   [
     "help.html#git",

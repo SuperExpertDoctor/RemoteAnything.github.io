@@ -1,8 +1,24 @@
 ![iPhone Simulator with demo data. Resource monitoring, training charts and dark mode](shot:apple-iphone)
 
-## Build the client {#build}
+## Download and run {#build}
 
-**The iOS and iPadOS project is on the main branch.** It targets iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA or App Store download. Build from the [full repository](https://github.com/SuperExpertDoctor/RemoteAnything) on a Mac.
+Requires **iOS 17 or iPadOS 17 or later**. [Verify the SHA-256 checksum](release:SHA256SUMS-mobile.txt) after downloading.
+
+| Device | Download | How to use it |
+|---|---|---|
+| iPhone or iPad simulator on a Mac | [Universal simulator ZIP](release:RemoteAnything-iOS-Simulator-universal.zip) | Works on Apple silicon and Intel Macs. Extract `RemoteAnything.app` from the ZIP. |
+| Physical iPhone or iPad | [Unsigned ARM64 IPA](release:RemoteAnything-iOS-arm64-unsigned.ipa) | Sign both the app and the Monitor extension before installing. |
+
+**Try the simulator.** Start one simulator in Xcode, then open a terminal in the directory containing the extracted `RemoteAnything.app`. Run these commands to explore the demo without SSH credentials.
+
+```bash
+xcrun simctl install booted RemoteAnything.app
+xcrun simctl launch booted io.remoteanything.mobile.ios -demo
+```
+
+## Build from source {#source}
+
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.7.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
@@ -40,7 +56,7 @@ Tap **空闲** to adjust alerts. The default rule requires at most 5% utilizatio
 
 In **Training (训练看板)**, tap **添加日志目录** and enter a remote path such as `/home/train/project/tf-logs`. Enable **包含子目录** to include nested runs. Tap **开始同步**.
 
-- **Dashboard (内置看板)** reads event files directly. Choose up to five runs. Expand groups by tag prefix, such as `train` or `val`, then drag across a chart to inspect the nearest sample for each run.
+- **Dashboard (内置看板)** reads event files directly. Choose up to five runs. Open `collect` and then `rollout` to see the metrics in one branch. Select a leaf to focus on one tag, or tap **上一级** to move up a level. Drag on a chart to inspect the sample nearest to a step.
 - **Dashboard settings (看板设置)** lets you overlay raw values and adjust exponential smoothing. Tap **原始记录** to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once.
 
 Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap **导出图片** to open the system share sheet. Markup leaves the original event logs intact.

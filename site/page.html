@@ -10,6 +10,10 @@
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
 <script defer src="search.js?v={{ index_rev }}"></script>
 <script defer src="{{ assets }}app.js?v={{ js_rev }}"></script>
+{% if page.id == 'tensorboard' %}
+<link rel="stylesheet" href="{{ assets }}metric-demo.css?v={{ demo_css }}">
+<script defer src="{{ assets }}metric-demo.js?v={{ demo_js }}"></script>
+{% endif %}
 </head>
 <body>
 {% macro icon(path) -%}
@@ -68,9 +72,14 @@
 <div class="eyebrow">{{ group }} {{ chevron }} <a href="{{ repo }}/tree/main">{{ branch }} main</a></div>
 <h1>{{ page.title }}</h1>
 <p>{{ page.lead }}</p>
-{% if page.id == 'apple' %}
+{% if page.id == 'tensorboard' %}
 <div class="actions">
-<a class="primary" href="#build">{{ icon('M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16') }}{{ t('从源码构建','Build from source') }}</a>
+<a class="primary" href="#filters">{{ icon(icons[4]) }}{{ t('试用指标树','Try the metric tree') }}</a>
+<a href="#browser">{{ t('选择浏览器','Choose a browser') }}</a>
+</div>
+{% elif page.id == 'apple' %}
+<div class="actions">
+<a class="primary" href="#build">{{ icon('M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16') }}{{ t('下载与构建','Download and build') }}</a>
 <a href="{{ repo }}/tree/main/src/mobile/ios">{{ t('iOS 工程','iOS project') }}{{ arrow }}</a>
 </div>
 {% elif not i %}

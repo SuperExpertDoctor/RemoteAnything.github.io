@@ -1,4 +1,4 @@
-[v1.6.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0) 支持[批量管理 TensorBoard 实例](tensorboard.html#instances)。勾选同一台或多台服务器的日志目录即可叠加曲线，连接中断后还可以[恢复原有服务](tensorboard.html#recover)。
+[v1.7.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0) 在每台服务器上分别[管理 TensorBoard 实例](tensorboard.html#instances)。点击[指标树](tensorboard.html#filters)中的分支同时查看一组曲线，或者选择[原版 TensorBoard 的打开方式](tensorboard.html#browser)。
 
 ## 下载便携版 {#download}
 
@@ -31,8 +31,8 @@
 ## 打开训练曲线 {#experiment}
 
 1. 在目标服务器的 **TensorBoard** 面板点 **添加日志目录**，输入远端目录，例如 `/home/train/projects/GeoOPSD/tf-logs`。
-2. 点 **扫描并预览**，确认指标后保存。打开 **内置看板**，[筛选实验和指标](tensorboard.html#filters)即可看曲线。
-3. 需要完整插件时填写 Conda 环境，在 **实例管理** 中点击 **启动**。状态变为 **运行中** 后，点击 **打开**。
+2. 选择 Conda 环境与启动方式，点 **扫描并预览**。保存后在 **实例管理** 点击 **启动**。
+3. 显示 **运行中** 后，点 **打开内置看板**，再[点选指标分支](tensorboard.html#filters)。需要完整插件时点 **打开 TensorBoard**。
 
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
 

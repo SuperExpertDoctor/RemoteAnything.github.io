@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TensorBoard · RemoteAnything 使用手册</title>
-<meta name="description" content="批量管理多个实例，恢复中断的转发，在内置看板上跨目录比较训练曲线。">
+<meta name="description" content="在当前服务器启动多个实例，切换看板标签，按指标树比较训练曲线。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=8a28e45f62">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=39444405b7"></script>
+<script defer src="search.js?v=5eb79319ad"></script>
 <script defer src="assets/app.js?v=d334137341"></script>
+<link rel="stylesheet" href="assets/metric-demo.css?v=9b2a3a0416">
+<script defer src="assets/metric-demo.js?v=b9dfac543e"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +43,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.6.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.7.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,96 +52,198 @@
 <div class="heading">
 <div class="eyebrow">服务器工作区 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>TensorBoard</h1>
-<p>批量管理多个实例，恢复中断的转发，在内置看板上跨目录比较训练曲线。</p>
+<p>在当前服务器启动多个实例，切换看板标签，按指标树比较训练曲线。</p>
+<div class="actions">
+<a class="primary" href="#filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>试用指标树</a>
+<a href="#browser">选择浏览器</a>
+</div>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#mode">选择启动方式</a><a href="#instances">管理多个实例</a><a href="#recover">意外退出后恢复</a><a href="#dashboard">内置看板</a><a href="#filters">筛选指标与折叠侧边栏</a><a href="#compare">跨服务器对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a></div>
+<div class="outline"><a href="#mode">选择启动方式</a><a href="#instances">管理多个实例</a><a href="#recover">断线恢复与重启</a><a href="#browser">在哪里打开 TensorBoard</a><a href="#dashboard">内置看板</a><a href="#filters">点选指标树</a><a href="#compare">多目录对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">选择启动方式</a><a href="#instances">管理多个实例</a><a href="#recover">意外退出后恢复</a><a href="#dashboard">内置看板</a><a href="#filters">筛选指标与折叠侧边栏</a><a href="#compare">跨服务器对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">选择启动方式</a><a href="#instances">管理多个实例</a><a href="#recover">断线恢复与重启</a><a href="#browser">在哪里打开 TensorBoard</a><a href="#dashboard">内置看板</a><a href="#filters">点选指标树</a><a href="#compare">多目录对比与导出</a><a href="#cache">刷新、缓存与传输量</a><a href="#alerts">指标提醒</a><a href="#launch">启动新实例</a><a href="#forward">转发现有实例</a><a href="#ports">修改端口</a><a href="#guide">查看连接教程</a></details>
 <article>
 <h2 id="mode">选择启动方式</h2>
-<p>连接 SSH 成功后，进入对应服务器的 <strong>TensorBoard</strong> 面板。每个任务有独立的日志目录和端口映射，可以同时查看多台服务器上的实验。</p>
+<p>进入目标服务器的 <strong>TensorBoard</strong> 页面，点击 <strong>添加日志目录</strong>。先决定服务在断开 SSH 后是否需要继续运行。每个任务都能单独选择启动方式。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>当前情况</th>
-<th>启动方式</th>
-<th>停止任务时</th>
+<th>使用场景</th>
+<th>选择</th>
+<th>断开 SSH 后</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>直接查看训练曲线</td>
-<td>内置看板</td>
-<td>停止读取，训练继续</td>
+<td>晚上关电脑，第二天再看实验</td>
+<td><strong>tmux 后台常驻</strong></td>
+<td>服务留在远端。本地链接需重新建立隧道</td>
 </tr>
 <tr>
-<td>有日志目录，需要启动服务</td>
-<td>启动并转发 TensorBoard</td>
-<td>结束该任务启动的实例和转发</td>
+<td>只在使用客户端时看曲线，或服务器没有 tmux</td>
+<td><strong>SSH 直连</strong></td>
+<td>客户端启动的服务随会话结束</td>
 </tr>
 <tr>
-<td>TensorBoard 已在远端运行</td>
-<td>仅转发现有 TensorBoard</td>
-<td>关闭转发，原服务继续运行</td>
+<td>已经有 TensorBoard，知道远端端口</td>
+<td><strong>仅转发现有 TensorBoard</strong></td>
+<td>结束转发，保留原有服务</td>
 </tr>
 </tbody>
 </table></div>
+<p>前两种方式需要指定可用的 Conda 环境和远端日志目录。要切换方式，先停止实例，再点击详情中的启动方式，或打开 <strong>… → 编辑任务</strong>。</p>
 <h2 id="instances">管理多个实例</h2>
 <ol>
-<li>点击 <strong>添加日志目录</strong>，为每个实验分别保存目录、Conda 环境和端口。选择自动分配可以避免多个本地转发争用相同端口。</li>
-<li>在 <strong>实例管理</strong> 勾选需要的任务，点击 <strong>批量启动</strong>。可以逐行 <strong>打开</strong> 或 <strong>停止</strong>，也可以勾选多个任务后 <strong>批量停止</strong>。确认前先核对已选数量，搜索和状态筛选会保留隐藏行的选择。</li>
-<li>点击实验名称展开完整路径、托管会话和本地链接。通过行末 <strong>…</strong> 编辑任务、复制路径、检测端口或查看会话日志。<strong>最近使用</strong> 支持按实验、服务器、路径和端口定位已保存的任务。</li>
-<li>只看训练曲线时，勾选目录并点击 <strong>对比选中实验</strong>。切换视图不会停止正在运行的服务。仅转发任务没有日志源，无法加入内置看板。</li>
+<li>每个日志目录保存为一个任务。填写 Conda 环境，用 <strong>扫描并预览</strong> 检查事件文件。两个端口可以都保留自动选择。</li>
+<li>点击 <strong>启动</strong>，也可勾选多个任务后点 <strong>批量启动</strong>。服务启动和端口转发都就绪后，状态变成 <strong>运行中</strong>，<strong>打开内置看板</strong> 与 <strong>打开 TensorBoard</strong> 变为可用。仅转发任务没有日志路径，只提供后一个入口。</li>
+<li>点击实验名称，在下方查看路径、本地链接、启动方式和 PID。按名称、目录或端口搜索，或用 <strong>最近使用</strong> 找回之前打开过的任务。搜索和筛选会保留隐藏行的勾选，批量操作前请核对数量。</li>
 </ol>
-<figure><a class="zoom" href="assets/zh-board.webp?v=4a2b36a3e8"><img src="assets/zh-board.webp?v=4a2b36a3e8" width="1440" height="912" loading="lazy" decoding="async" alt="五个实验的端口映射、服务状态和批量操作，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>五个实验的端口映射、服务状态和批量操作，使用演示数据</figcaption></figure>
-<h2 id="recover">意外退出后恢复</h2>
-<p>远端 Linux 有可用的 <code>tmux</code> 时，每个目录使用独立会话。首次启动前检查同一用户、同一实际目录下的进程。遇到其他程序启动的服务时，需要确认是否仅转发。程序不会关闭这类外部进程。</p>
+<figure><a class="zoom" href="assets/zh-board.webp?v=e7e0204c0f"><img src="assets/zh-board.webp?v=e7e0204c0f" width="1440" height="920" loading="lazy" decoding="async" alt="两条实例分别使用 SSH 直连与 tmux，选中的 PPO 实验在下方显示两个打开入口"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>两条实例分别使用 SSH 直连与 tmux，选中的 PPO 实验在下方显示两个打开入口</figcaption></figure>
+<p>每台服务器都有单独的标签和实例列表。打开的内置看板排在左侧，<strong>实例管理</strong> 始终在最右侧。同一目录再打开时回到已有标签。关闭标签保留服务和隧道，需要结束时回到 <strong>实例管理</strong> 点 <strong>停止</strong>。停止操作不会删除训练日志。</p>
+<h2 id="recover">断线恢复与重启</h2>
+<p>重新连接时，客户端检查同一账号下对应日志目录的服务，核对 tmux 会话、进程身份和实际监听端口。服务仍在时复用原进程。遇到外部程序启动的服务时，客户端会询问是否仅转发。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>看到的状态</th>
-<th>下一步</th>
+<th>状态</th>
+<th>可以做什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>运行中</td>
-<td>点击 <strong>打开</strong> 进入本机浏览器。点击 <strong>停止</strong> 只结束此任务的转发和本客户端托管的对应服务。</td>
+<td><strong>待恢复</strong></td>
+<td>选择 <strong>恢复连接</strong>。会重新核对服务，避免用旧的 PID 或端口进行转发</td>
 </tr>
 <tr>
-<td>待恢复</td>
-<td>意外退出后，用原有客户端配置重新连接 SSH。确认 PID 和远端端口后点 <strong>恢复连接</strong>，无需再次启动服务。</td>
+<td><strong>重启中</strong></td>
+<td>已确认当前托管的 tmux 实例消失。客户端正在重新启动，期间打开按钮暂时不可用</td>
 </tr>
 <tr>
-<td>已停止</td>
-<td>需要浏览器插件时点 <strong>启动</strong>。如果刚重连，可先点 <strong>重新检测</strong>。</td>
+<td><strong>已停止</strong></td>
+<td>点 <strong>启动</strong>。刚重连时也可点搜索框旁的刷新图标重新检测</td>
 </tr>
 <tr>
-<td>失败</td>
-<td>检查错误详情和会话日志。若当前环境缺少 TensorBoard，编辑任务切换到已安装该包的环境。</td>
+<td><strong>失败</strong></td>
+<td>打开错误详情，核对 Conda 路径、TensorBoard 安装情况、端口和目录权限。服务反复退出时，排查后点 <strong>重试</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>正常断开或退出时，客户端会尝试停止当前连接中托管的服务。最小化到托盘会保留连接。服务器未安装 tmux 时使用 SSH 会话模式，断线后可能需要重新启动。停止服务不会结束训练或删除事件文件。</p>
+<p>若只剩下已退出的 tmux 窗格，程序核对身份后清理并重新建立。无法确认身份时保留原会话。主动停止不触发自动重启。关闭窗口并最小化到托盘会保留 SSH 连接。</p>
+<h3>找不到 Conda 环境时</h3>
+<p>如果失败栏显示 <strong>找不到指定的 Conda 环境</strong>，在当前服务器的终端运行 <code>conda env list</code>。在 <strong>实例管理 → … → 编辑任务</strong> 中核对 Conda 可执行文件路径、环境名或环境完整路径。保存后再启动。若列表没有预期环境，先检查登录账号和该任务选用的 Conda 安装位置。</p>
+<p>点 <strong>错误详情</strong> 可以看到最近几行远端原始输出。若提示 <strong>该 Conda 环境缺少 TensorBoard</strong>，请先确认选中的环境已安装 TensorBoard。切换到 SSH 直连可以绕开 tmux 依赖，仍然需要正确的 Conda 环境。</p>
+<h2 id="browser">在哪里打开 TensorBoard</h2>
+<p>在 <strong>设置 → 偏好设置 → 训练可视化</strong> 中找到 <strong>TensorBoard 打开方式</strong>。默认使用系统浏览器，也可以选择 <strong>软件内浏览器</strong>、<strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong>。指定的浏览器不可用时，程序会询问是否改用系统默认浏览器。</p>
+<p><a href="settings.html#training">查看浏览器选项截图</a></p>
+<figure><a class="zoom" href="assets/zh-embedded.webp?v=020e0c088e"><img src="assets/zh-embedded.webp?v=020e0c088e" width="1536" height="952" loading="lazy" decoding="async" alt="同一实验的内置看板和原版 TensorBoard 在左侧并排打开，右侧固定实例管理。画面使用测试日志"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>同一实验的内置看板和原版 TensorBoard 在左侧并排打开，右侧固定实例管理。画面使用测试日志</figcaption></figure>
+<p>选择软件内浏览器后，原版 TensorBoard 以独立标签打开，只访问当前任务的本地转发端口。需要下载插件文件或访问外部链接时，可以复制本地地址交给电脑上的浏览器。</p>
 <h2 id="dashboard">内置看板</h2>
-<p>已有事件目录时，可以从 SSH 直接读取标量，无需安装或启动 TensorBoard。新建任务时选择“启动并转发 TensorBoard”以填写目录，保留底部启动选项未勾选。点 <strong>扫描并预览</strong> 检查首批记录，保存后选 <strong>内置看板</strong>。多目录对比时，顶部下拉框用于选择要配置的目录，左侧勾选框决定参与对比的目录。</p>
-<figure><a class="zoom" href="assets/zh-studio.webp?v=9daea978d7"><img src="assets/zh-studio.webp?v=9daea978d7" width="1440" height="912" loading="lazy" decoding="async" alt="三个日志目录的训练和验证曲线，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>三个日志目录的训练和验证曲线，使用演示数据</figcaption></figure>
-<p>双击实验可以改显示名与颜色。横轴有 Step 和相对时间两种。曲线可以保留原始值、采用 EMA 或滑动平均，也可用 PCHIP 插值。学习率保留原始变化。要看图像、直方图等插件，请在 <strong>实例管理</strong> 中点击运行实例的 <strong>打开</strong>。切换视图不会停止已建立的转发。</p>
-<h2 id="filters">筛选指标与折叠侧边栏</h2>
-<ol>
-<li>如果实验和指标栏已收起，点 <strong>筛选</strong> 展开。勾选要对比的实验，按名称或 Tag 搜索指标。例如，输入 <code>loss</code> 可找到 <code>train/loss</code> 和 <code>val/loss</code>。</li>
-<li>指标按 Tag 的第一段分组。收起暂时不用的组，再勾选或取消勾选指标。看板会保留当前搜索、分组展开状态和列表位置。</li>
-<li>再点 <strong>筛选</strong> 收起指标栏。点左上角 <strong>收起侧边栏</strong>，主导航只保留图标，图表自动加宽。两处可分别展开，重启后也会保留折叠设置。</li>
-</ol>
-<figure><a class="zoom" href="assets/zh-collapsed.webp?v=24d3a9cf8f"><img src="assets/zh-collapsed.webp?v=24d3a9cf8f" width="1440" height="912" loading="lazy" decoding="async" alt="同时收起主侧边栏和指标栏，为四张训练曲线留出更多宽度"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>同时收起主侧边栏和指标栏，为四张训练曲线留出更多宽度</figcaption></figure>
-<h2 id="compare">跨服务器对比与导出</h2>
-<p>点击 <strong>全部服务器</strong>，在 <strong>实例管理</strong> 勾选最多 8 个日志目录，再点 <strong>对比选中实验</strong>。同名指标叠加，单个目录独有的指标也可查看。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
-<figure><a class="zoom" href="assets/zh-compare.webp?v=535c5537ab"><img src="assets/zh-compare.webp?v=535c5537ab" width="1440" height="912" loading="lazy" decoding="async" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
+<p>点击 <strong>打开内置看板</strong>。左上角下拉框可以切换当前服务器上运行中的其他日志目录。左侧复选框决定哪些目录和实验参与对比。内置看板直接解析事件文件里的标量。需要图像、直方图等插件时，返回 <strong>实例管理</strong> 选择 <strong>打开 TensorBoard</strong>。</p>
+<figure><a class="zoom" href="assets/zh-studio.webp?v=93e619e27f"><img src="assets/zh-studio.webp?v=93e619e27f" width="1440" height="928" loading="lazy" decoding="async" alt="点击 collect 下的 rollout，一次查看 env_return 和 total_return 两张曲线图"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>点击 collect 下的 rollout，一次查看 env_return 和 total_return 两张曲线图</figcaption></figure>
+<p>双击实验可以修改显示名与颜色。横轴可选 Step 或相对时间，曲线可叠加原始值、使用 EMA 或滑动平均，也可用 PCHIP 插值。</p>
+<h2 id="filters">点选指标树</h2>
+<p>假设一个训练过程写出了 <code>collect/rollout/env_return</code>、<code>collect/rollout/total_return</code> 和 <code>collect/progress</code>。看板会按每个斜杠拆分层级。</p>
+<section class="metric-demo" hidden aria-label="交互式指标树示例">
+  <div class="demo-bar">
+    <strong>试一试指标树</strong>
+    <small>示例数据</small>
+    <button type="button" data-reset>重置</button>
+  </div>
+  <div class="demo-body">
+    <div class="demo-tree">
+                        <div class="demo-line">
+        <button type="button" data-fold aria-controls="group-collect" aria-expanded="true" aria-label="展开或收起 collect"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button type="button" data-branch="collect">collect<span>3</span></button>
+      </div>
+      <div id="group-collect" class="demo-level">
+              <div class="demo-line">
+        <button type="button" data-fold aria-controls="group-rollout" aria-expanded="true" aria-label="展开或收起 rollout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button type="button" data-branch="rollout">rollout<span>2</span></button>
+      </div>
+        <div id="group-rollout" class="demo-level">
+                <div class="demo-line">
+        <label><input type="checkbox" value="env_return" aria-label="勾选 env_return"></label>
+        <button type="button" data-tag="env_return">env_return</button>
+      </div>
+                <div class="demo-line">
+        <label><input type="checkbox" value="total_return" aria-label="勾选 total_return"></label>
+        <button type="button" data-tag="total_return">total_return</button>
+      </div>
+        </div>
+              <div class="demo-line">
+        <label><input type="checkbox" value="progress" aria-label="勾选 progress"></label>
+        <button type="button" data-tag="progress">progress</button>
+      </div>
+      </div>
+    </div>
+    <div class="demo-plot" aria-live="polite" aria-atomic="true">
+            <div data-chart="env_return">
+        <div class="demo-caption">env_return<strong></strong></div>
+        <svg viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label="env_return">
+          <path d="M0 12H320M0 34H320M0 56H320" stroke="var(--line)" stroke-dasharray="4 4" fill="none"/>
+          <polyline fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+            <div data-chart="total_return">
+        <div class="demo-caption">total_return<strong></strong></div>
+        <svg viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label="total_return">
+          <path d="M0 12H320M0 34H320M0 56H320" stroke="var(--line)" stroke-dasharray="4 4" fill="none"/>
+          <polyline fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+            <div data-chart="progress">
+        <div class="demo-caption">progress<strong></strong></div>
+        <svg viewBox="0 0 320 68" preserveAspectRatio="none" role="img" aria-label="progress">
+          <path d="M0 12H320M0 34H320M0 56H320" stroke="var(--line)" stroke-dasharray="4 4" fill="none"/>
+          <polyline fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+            <div class="demo-axis"><span>0</span><span>Step</span><span>20,000</span></div>
+    </div>
+  </div>
+  <div class="demo-hint">点分支名称看整组，点指标名看单项，勾选框组合不同指标。</div>
+</section>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>图表变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点击 <strong>collect</strong></td>
+<td>显示三个指标</td>
+</tr>
+<tr>
+<td>点击 <strong>rollout</strong></td>
+<td>只显示当前路径下的两张回报曲线</td>
+</tr>
+<tr>
+<td>点击 <strong>env_return</strong></td>
+<td>聚焦这一条指标，保留选中的实验</td>
+</tr>
+<tr>
+<td>勾选 <strong>progress</strong></td>
+<td>在现有选图上增加进度曲线</td>
+</tr>
+<tr>
+<td>点击分支左侧的箭头</td>
+<td>只展开或折叠目录，图表保持不变</td>
+</tr>
+</tbody>
+</table></div>
+<p>搜索完整路径或末级名称都可以。搜索时点分支会显示其中匹配的指标，清空搜索恢复原来的展开状态。大分支每页最多显示 16 张图，用图表区的上一页、下一页继续查看。</p>
+<p>点 <strong>筛选</strong> 收起指标栏，点左上角 <strong>收起侧边栏</strong> 把主导航切换为图标。两处都可以单独恢复。</p>
+<figure><a class="zoom" href="assets/zh-collapsed.webp?v=fe9555b3f9"><img src="assets/zh-collapsed.webp?v=fe9555b3f9" width="1310" height="808" loading="lazy" decoding="async" alt="收起两处侧边栏后，图表填满窗口可用宽度"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>收起两处侧边栏后，图表填满窗口可用宽度</figcaption></figure>
+<h2 id="compare">多目录对比与导出</h2>
+<p>在当前服务器的 <strong>实例管理</strong> 勾选 2 到 8 个已启动的日志目录，再点 <strong>对比选中实验</strong>。同名指标叠加，单个目录独有的指标也可查看。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
+<figure><a class="zoom" href="assets/zh-compare.webp?v=e270915d92"><img src="assets/zh-compare.webp?v=e270915d92" width="1440" height="928" loading="lazy" decoding="async" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
 <p>统计表给出最新值、最佳值与步数，均值和标准差仅使用最近 100 个有效点。启用目标阈值后会显示达标 Step 和耗时。图表菜单可以设置单位、倍率、优化方向、纵轴范围、线宽和导出字体。导出 CSV 或 XLSX 可取得本地保留的原始点，PNG、SVG 和 PDF 输出当前图形，LaTeX 输出统计表。曲线的平滑与降采样只影响显示。</p>
 <h2 id="cache">刷新、缓存与传输量</h2>
 <ul>
@@ -152,7 +256,7 @@
 <p>如需检查 CUDA OOM 和训练结束标志，指定程序实际写入的文本输出文件，填写结束标志。它与事件文件是两种数据源。提醒进入<a href="settings.html#events">通知中心</a>，也可以在<a href="research.html#experiments">科研工具</a>保存实验信息。</p>
 <h2 id="launch">启动新实例</h2>
 <p>点击 <strong>添加日志目录</strong>。下面的示例会启动环境 <code>agentopsd</code> 中的 TensorBoard，读取 GeoOPSD 项目的训练日志。</p>
-<figure><a class="zoom" href="assets/zh-editor.webp"><img src="assets/zh-editor.webp" width="620" height="546" loading="lazy" decoding="async" alt="添加日志目录时，两个端口可以分别开启自动选择"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>添加日志目录时，两个端口可以分别开启自动选择</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-editor.webp?v=d9f4f10f42"><img src="assets/zh-editor.webp?v=d9f4f10f42" width="710" height="546" loading="lazy" decoding="async" alt="添加日志目录时，两个端口可以分别开启自动选择"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>添加日志目录时，两个端口可以分别开启自动选择</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -187,7 +291,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>如需立即运行服务，勾选 <strong>保存后启动 TensorBoard 并建立端口映射</strong>。已有任务可直接在 <strong>实例管理</strong> 中点击 <strong>启动</strong>。显示 <strong>运行中</strong> 后点 <strong>打开</strong>，浏览器会访问当前映射的本地端口。</p>
+<p>如需立即运行服务，勾选 <strong>保存后启动 TensorBoard 并建立端口映射</strong>。已有任务可直接在 <strong>实例管理</strong> 中点击 <strong>启动</strong>。显示 <strong>运行中</strong> 后点 <strong>打开 TensorBoard</strong>，浏览器会访问当前映射的本地端口。</p>
 <h2 id="forward">转发现有实例</h2>
 <p>选择 <strong>仅转发现有 TensorBoard</strong>，如果已知服务端口，直接填入远端端口。本地端口可以自动选择。远端自动模式会尝试识别当前用户的现有实例，发现多个时需要选择，未找到时尝试 <code>6006</code>。</p>
 <p>映射 <code>6006（远端）→ 16006（本地）</code> 表示浏览器在本机打开 <code>http://127.0.0.1:16006/</code>，流量通过 SSH 到达远端回环地址的 <code>6006</code>。实际网址以任务卡为准。</p>

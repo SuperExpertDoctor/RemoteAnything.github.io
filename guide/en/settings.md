@@ -14,6 +14,14 @@ Open **Settings → Preferences → Display & language**. Pick a **Chinese font*
 
 Click a corner preview to move the red dot. The default is bottom right. The dot requires at least one online server. Pending connections and retries alone leave it off. Windows supports native taskbar overlays at bottom right. Other corners use a composite icon. Pinning and grouping may affect its appearance.
 
+## Training dashboard {#training}
+
+Open **Settings → Preferences → Training dashboard → Open TensorBoard in**. Choose **In-app browser** to keep the original TensorBoard page next to the [built-in dashboard](tensorboard.html#dashboard) in the tab bar. This choice applies the next time you open TensorBoard.
+
+![Choose the system default browser, the in-app browser, Google Chrome or Microsoft Edge](shot:browser)
+
+You can also adjust the refresh interval, points per curve, charts per row and [cache size](tensorboard.html#cache). Clearing local metrics can require a fresh scan. Your remote training files remain in place.
+
 ## Vault and profiles {#vault}
 
 The vault is enabled by default under **Settings → Preferences**. Credentials are remembered after a successful login with a saved profile. Selecting a matching entry fills both the connection settings and available credentials.

@@ -4,7 +4,11 @@ Using an Apple device? See [iPhone and iPad](apple.html) for source builds and L
 
 [Download the Android debug APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 
-The Android test APK requires Android 9 or later. Check the source and SHA-256 checksum before installing. Different test builds may use different debug signing keys. HarmonyOS is available as an [ArkTS and C++ project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main/src/mobile). It requires DevEco Studio, a developer signature and an ARM64 device. Device verification is pending. The mobile interface currently uses Chinese labels.
+The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading.
+
+[Download the unsigned HarmonyOS ARM64 HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [Checksums](release:SHA256SUMS-mobile.txt) · [Build instructions](https://github.com/SuperExpertDoctor/RemoteAnything/blob/main/src/mobile/README.md#构建-harmonyos)
+
+The package targets HarmonyOS 5.1 API 18. Sign it with a developer certificate and device profile before installation. Physical device verification is pending. The mobile interface uses Chinese labels.
 
 1. On **Servers (服务器)**, tap **＋**. Enter the host, SSH port and username separately.
 2. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu.
@@ -42,7 +46,7 @@ The default idle rule requires at most 5% GPU utilization and 1024 MiB of used G
 
 Open **Training (训练)** and enter the absolute path on the server, such as `/home/train/project/tf-logs`.
 
-- **Built-in charts (内置看板)** read new scalar events about every ten seconds. On Android, select runs for the same metric, drag to inspect values or pinch to zoom in on recent steps. Statistics cover the finite samples held in memory. HarmonyOS displays one series at a time.
+- **Built-in charts (内置看板)** read new scalar events about every ten seconds. Open `collect` and then `rollout` to see that branch, select a leaf for a single metric, or tap **上一级** to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory.
 - **TensorBoard link (TensorBoard 链接)** starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as `http://127.0.0.1:16006/`. Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap **Stop (停止)** when finished. Other apps on the phone may also be able to reach the local port.
 
 If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find `tensorboard` or `conda` and whether the remote port is available.

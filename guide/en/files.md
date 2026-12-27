@@ -1,6 +1,6 @@
 ## Change directories in the terminal {#terminal}
 
-Open **Terminal**. The remote directory is on the left and an interactive Bash session is on the right. Try these commands in the shell.
+Open **Terminal**. A spinner appears while the shell starts. The remote directory is on the left and an interactive Bash session is on the right. If initialization times out, check that SSH is connected and select **Retry**. Try these commands in the shell.
 
 ```bash
 cd ~/projects

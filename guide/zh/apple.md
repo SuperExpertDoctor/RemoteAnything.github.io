@@ -1,8 +1,24 @@
 ![iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据](shot:apple-iphone)
 
-## 从源码构建 {#build}
+## 下载与运行 {#build}
 
-**适用于 iOS 17、iPadOS 17 及以上版本。** v1.5.1 未提供 IPA 或 App Store 下载，请在 Mac 上获取 [main 分支的完整源码](https://github.com/SuperExpertDoctor/RemoteAnything)后构建。
+适用于 **iOS 17 与 iPadOS 17 及以上版本**。下载后请先[核对 SHA-256](release:SHA256SUMS-mobile.txt)。
+
+| 设备 | 下载 | 使用方式 |
+|---|---|---|
+| Mac 上的 iPhone 或 iPad 模拟器 | [通用模拟器 ZIP](release:RemoteAnything-iOS-Simulator-universal.zip) | 支持 Apple 芯片和 Intel 处理器，解压后使用 `RemoteAnything.app` |
+| iPhone 或 iPad 真机 | [ARM64 未签名 IPA](release:RemoteAnything-iOS-arm64-unsigned.ipa) | 主应用与 Monitor 扩展均需签名，未签名的 IPA 无法直接安装 |
+
+**在模拟器试用**　先在 Xcode 中启动一台模拟器。在解压得到的 `RemoteAnything.app` 所在目录打开终端，依次运行以下命令。演示数据无需输入 SSH 凭据。
+
+```bash
+xcrun simctl install booted RemoteAnything.app
+xcrun simctl launch booted io.remoteanything.mobile.ios -demo
+```
+
+## 从源码构建 {#source}
+
+在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.7.0)，用自己的开发团队配置签名。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。
@@ -40,7 +56,7 @@ open RemoteAnything.xcodeproj
 
 在 **训练看板** 中点 **添加日志目录**，输入远端路径，例如 `/home/train/project/tf-logs`。要查找嵌套的实验，勾选 **包含子目录**，点 **开始同步**。
 
-- **内置看板** 直接读取事件文件。最多同时选择五个实验。按标签的第一段展开 `train` 或 `val`，在曲线上滑动，查看与所选 Step 最近的采样。
+- **内置看板** 直接读取事件文件。最多同时选择五个实验。按路径逐级打开 `collect`、`rollout`，查看同一分支的指标，或点末级名称只看一项。点 **上一级** 返回。在曲线上滑动可读取最接近所选 Step 的样本。
 - **看板设置** 可叠加原始曲线或调整指数平滑。点 **原始记录** 可核对极值。每个连接最多保留 128 条序列和 8 万个点，统计只覆盖当前保留的样本。接到系统内存警告时，每台服务器会缩减至最多 16,000 个最近的点，并保留最多 60 次资源采样。多个服务器同时同步日志时，最多两路并行读取和解析，其余请求按顺序等待。
 
 点曲线下方的画笔图标，固定当前图表和读数。用手指或 Apple Pencil 标注后点 **导出图片**，选择系统分享目标。标注不会写入原始日志。

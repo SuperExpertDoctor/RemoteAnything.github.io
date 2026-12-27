@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=8a28e45f62">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=39444405b7"></script>
+<script defer src="search.js?v=5eb79319ad"></script>
 <script defer src="assets/app.js?v=d334137341"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.6.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.7.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -63,8 +63,10 @@
 <article>
 <p>使用苹果设备？<a href="apple.html">前往 iPhone 与 iPad 指南</a>，了解如何从源码构建客户端和使用实时活动。</p>
 <h2 id="install">安装与连接</h2>
-<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.6.0/RemoteAnything-Android-debug.apk">下载 Android 调试 APK</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.6.0/RemoteAnything-Android-debug.apk.sha256">SHA-256</a></p>
-<p>Android 测试版支持 Android 9 及以上版本。使用项目提供的调试 APK，安装前请核对来源和 SHA-256 校验值。不同构建可能使用不同的调试签名。鸿蒙端目前提供 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main/src/mobile">ArkTS 和 C++ 工程</a>，需要 DevEco Studio、开发者签名和 ARM64 设备，尚未通过真机验证。</p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.7.0/RemoteAnything-Android-debug.apk">下载 Android 调试 APK</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.7.0/RemoteAnything-Android-debug.apk.sha256">SHA-256</a></p>
+<p>Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-256。不同构建的调试签名可能不同，更新前请备份连接资料。</p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.7.0/RemoteAnything-HarmonyOS-arm64-unsigned.hap">下载鸿蒙 ARM64 未签名 HAP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.7.0/SHA256SUMS-mobile.txt">校验值</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/main/src/mobile/README.md#构建-harmonyos">构建说明</a></p>
+<p>HAP 以 HarmonyOS 5.1 API 18 为目标，安装前需用自己的开发者证书和设备配置签名。真机兼容性仍需验证。</p>
 <ol>
 <li>在 <strong>服务器</strong> 页点 <strong>＋</strong>，分别填写主机地址、端口和用户名。</li>
 <li>选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。</li>
@@ -111,7 +113,7 @@ done
 <h2 id="training">查看训练日志</h2>
 <p>进入 <strong>训练</strong>，填写服务器上的绝对路径，例如 <code>/home/train/project/tf-logs</code>。</p>
 <ul>
-<li><strong>内置看板</strong> 约每 10 秒增量读取事件文件，直接显示标量。Android 可勾选同一指标的多组实验，滑动查看采样值，双指缩放最近步数。原始统计只覆盖手机内存保留的有限记录。鸿蒙端逐条切换指标。</li>
+<li><strong>内置看板</strong> 每约 10 秒读取一次新增标量。按 <code>collect → rollout</code> 逐级查看指标，点叶子只看一项，点 <strong>上一级</strong> 返回。Android 支持多实验叠加、滑动读数和双指缩放。鸿蒙端可在分支内切换指标。统计仅覆盖内存保留的记录。</li>
 <li><strong>TensorBoard 链接</strong> 启动服务器上的原版服务，可指定 Conda 环境名。应用通过 SSH 生成手机本地的 <code>http://127.0.0.1:端口/</code> 链接。等待服务启动后在浏览器打开。Android 可选端口，鸿蒙端使用远程 6006。保持 SSH 连接，用完点 <strong>停止</strong>。本机其他应用也可能访问这个端口。</li>
 </ul>
 <p>没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 <code>tensorboard</code> 或 <code>conda</code>，再核对端口是否冲突。</p>

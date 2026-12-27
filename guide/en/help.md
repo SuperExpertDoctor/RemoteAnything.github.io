@@ -19,6 +19,10 @@ nvidia-smi
 
 ## TensorBoard shows no curves {#events}
 
+**If the open buttons are disabled**, start the instance and wait for the service and the tunnel to become ready. Forward-only tasks have no dashboard. Add a log directory for a dashboard view.
+
+**If tmux fails to start**, inspect the details. Version 1.7.0 addresses the older `unknown option -- e` error. Use [Direct SSH](tensorboard.html#mode) if the server lacks tmux. For an existing service, refresh and [restore the connection](tensorboard.html#recover).
+
 **If the page does not open**, check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, [inspect the listener](processes.html#ports).
 
 **If the page opens without runs**, verify the environment and log directory on the server. Replace the sample values below.

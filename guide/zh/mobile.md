@@ -4,7 +4,11 @@
 
 [下载 Android 调试 APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 
-Android 测试版支持 Android 9 及以上版本。使用项目提供的调试 APK，安装前请核对来源和 SHA-256 校验值。不同构建可能使用不同的调试签名。鸿蒙端目前提供 [ArkTS 和 C++ 工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main/src/mobile)，需要 DevEco Studio、开发者签名和 ARM64 设备，尚未通过真机验证。
+Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-256。不同构建的调试签名可能不同，更新前请备份连接资料。
+
+[下载鸿蒙 ARM64 未签名 HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [校验值](release:SHA256SUMS-mobile.txt) · [构建说明](https://github.com/SuperExpertDoctor/RemoteAnything/blob/main/src/mobile/README.md#构建-harmonyos)
+
+HAP 以 HarmonyOS 5.1 API 18 为目标，安装前需用自己的开发者证书和设备配置签名。真机兼容性仍需验证。
 
 1. 在 **服务器** 页点 **＋**，分别填写主机地址、端口和用户名。
 2. 选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。
@@ -42,7 +46,7 @@ done
 
 进入 **训练**，填写服务器上的绝对路径，例如 `/home/train/project/tf-logs`。
 
-- **内置看板** 约每 10 秒增量读取事件文件，直接显示标量。Android 可勾选同一指标的多组实验，滑动查看采样值，双指缩放最近步数。原始统计只覆盖手机内存保留的有限记录。鸿蒙端逐条切换指标。
+- **内置看板** 每约 10 秒读取一次新增标量。按 `collect → rollout` 逐级查看指标，点叶子只看一项，点 **上一级** 返回。Android 支持多实验叠加、滑动读数和双指缩放。鸿蒙端可在分支内切换指标。统计仅覆盖内存保留的记录。
 - **TensorBoard 链接** 启动服务器上的原版服务，可指定 Conda 环境名。应用通过 SSH 生成手机本地的 `http://127.0.0.1:端口/` 链接。等待服务启动后在浏览器打开。Android 可选端口，鸿蒙端使用远程 6006。保持 SSH 连接，用完点 **停止**。本机其他应用也可能访问这个端口。
 
 没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 `tensorboard` 或 `conda`，再核对端口是否冲突。

@@ -1,6 +1,6 @@
 ## Read the GPU process table {#gpu}
 
-Open **Process monitor**. Each PID appears once per server, even when a process uses several GPUs.
+Filter **Process monitor** by PID or name. Refreshing the sample preserves the search and any rule being typed. Each PID appears once per server, even when it uses multiple GPUs.
 
 | PID | Name | GPU IDs | VRAM (MiB) | RSS (MiB) |
 |---|---|---|---|---|
@@ -10,8 +10,8 @@ PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resid
 
 ## Watch a training job {#watch}
 
-1. Double-click a row to watch its PID. You can also add a rule by process name, script name fragment, PID or working directory. Directory matching includes subdirectories and uses the current working directory of the process.
-2. Select the rule, processes and time range below the list. Both charts start empty. The first sample gives you a single point.
+1. Double-click a row or select it and click **Watch PID**. You can also add a rule by process name, script name, PID or working directory. A directory rule includes subdirectories.
+2. Select a rule in the table and choose a time range at the top right. The charts stay empty until you add a rule. The first sample produces a single point.
 3. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing.
 
 ![Multiple watch rules and the selected process history](shot:process)

@@ -1,54 +1,85 @@
-## Choose a mode {#mode}
+## Choose a launch mode {#mode}
 
-After SSH connects, open **TensorBoard** on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines.
+On a server tab, open **TensorBoard → Add log directory**. Choose a launch mode for each directory based on how long you want the service to run.
 
-| Situation | Mode | When stopped |
+| Use case | Mode | After SSH disconnects |
 |---|---|---|
-| Compare scalars | Dashboard | Reading stops, training continues |
-| Logs exist, but the service needs starting | Start and forward TensorBoard | Stops the managed instance and its tunnel |
-| TensorBoard is already running | Forward existing TensorBoard | Closes the tunnel and leaves the service running |
+| Leave the server running overnight | **Persistent tmux** | TensorBoard stays on the server. Restore the tunnel before using its local URL |
+| Work only while connected, or use a host without tmux | **Direct SSH** | The service started by the client ends with the session |
+| Access a service that is already running | **Forward existing TensorBoard** | Forwarding stops and the existing service keeps running |
+
+For the first two modes, specify a remote log directory and a Conda environment with TensorBoard installed. Stop a task before changing its mode in the details panel or under **… → Edit task**.
 
 ## Manage multiple instances {#instances}
 
-1. Select **Add log directory** for each experiment. Save the directory, Conda environment and ports. Automatic allocation helps avoid local port conflicts.
-2. Under **Instances**, check the tasks you want and select **Start selected**. Use **Open** or **Stop** on one row, or **Stop selected** for a batch. Check the count before confirming. Search and status filters preserve selections in hidden rows.
-3. Select an experiment name to reveal the full path, managed session and local URL. Use **…** to edit the task, copy its path, check ports or read session logs. Use **Recent** to locate saved tasks by experiment, host, path or port.
-4. To view training curves, check directories and select **Compare selected**. Switching views leaves the services running. Forward-only tasks have no log directory to compare.
+1. Save a separate task for each log directory. Enter the Conda environment, then use **Scan and preview** to check the event files. Both ports can be automatic.
+2. Select **Start**, or check several tasks and click **Start selected**. Once the service and tunnel are ready, **Open dashboard** and **Open TensorBoard** become available. A forward-only task has no log directory, so it offers only the TensorBoard view.
+3. Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use **Recent** to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action.
 
-![Port mappings, service states and batch controls for five sample experiments](shot:board)
+![Direct SSH and persistent tmux running on one server, with both view buttons available for PPO](shot:board)
+
+Each server has its own tabs and instance list. Open dashboards appear on the left. **Instances** stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select **Stop** under **Instances** to end the service. Training logs stay intact.
 
 ## Recover after an interruption {#recover}
 
-With `tmux` on the remote Linux host, each directory runs in its own session. Before launch, the client checks the actual directory for an existing TensorBoard process under the same account. If another program owns it, you can confirm forwarding only. The client leaves that process running.
+After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. If a different program owns the service, you can choose to forward it.
 
-| State | Next step |
+| Status | Next step |
 |---|---|
-| Running | Select **Open** to launch the local browser. **Stop** ends this tunnel and the corresponding service managed by this client. |
-| Detached | After a crash, reconnect over SSH with your original client profile. Check the PID and remote port, then select **Restore** to reuse the service. |
-| Stopped | Select **Start** to use TensorBoard plugins. After reconnecting, you can select **Detect again** first. |
-| Failed | Check the details and session log. If TensorBoard is missing, edit the task and choose an environment with the package installed. |
+| Ready to restore | Restore the connection. The client verifies the service again before forwarding |
+| Restarting | The managed tmux instance ended. The client is starting it again. Wait for both open buttons to become available |
+| Stopped | Select **Start**. After reconnecting, you can also refresh the list using the button beside search |
+| Failed | Open the error details. Check the Conda path, TensorBoard installation, port and directory permissions before retrying |
 
-Disconnecting or quitting normally attempts to stop the active managed services. Minimizing to the tray keeps connections open. Without tmux, a service is tied to the SSH session and may need a restart after a disconnect. Stopping a service leaves training and event files intact.
+If tmux retains a dead pane, the client verifies ownership before replacing it. Sessions with an uncertain identity are left alone. Stopping a task explicitly disables recovery for that run. Minimizing to the tray keeps SSH connected.
+
+### When Conda cannot find the environment
+
+If you see **Conda environment not found**, run `conda env list` in the terminal on this server. Under **Instances → … → Edit task**, check the Conda executable and the environment name or full directory path. Save the changes and start again. If an environment is missing from the list, check your SSH account and the Conda installation selected for the task.
+
+Open **Error details** to inspect the last few lines from the server. If TensorBoard is missing, check that it is installed in the selected environment. Direct SSH removes the tmux dependency and still requires a valid environment.
+
+## Choose a browser {#browser}
+
+Go to **Settings → Preferences → Training dashboard → Open TensorBoard in**. Keep the system default or choose **In-app browser**, **Google Chrome** or **Microsoft Edge**. If a chosen browser is unavailable the client asks before falling back to the system default.
+
+[View the browser menu](settings.html#training)
+
+![The dashboard and the original TensorBoard open in two tabs on the left. Instances stays on the right. The charts use test data.](shot:embedded)
+
+The in-app browser opens TensorBoard in a dedicated tab and restricts network access to that task’s loopback port. Copy the local URL to a desktop browser if you need file downloads or external links.
 
 ## Dashboard {#dashboard}
 
-Read scalars over SSH without installing or starting TensorBoard. In a new task, choose **Start and forward TensorBoard** to enter a remote log folder. Leave the start checkbox clear. Use **Scan and preview** to inspect the first batch, then save and select **Dashboard**. Use the top selector to choose which directory to configure and the checkboxes on the left to choose which directories to compare.
+Select **Open dashboard**. Use the top-left selector to switch to another running directory on this server. Check directories and runs on the left to compare them. The dashboard reads scalar data directly from event files. Select **Instances → Open TensorBoard** for images, histograms and other plugins.
 
-![Training and validation curves from three sample directories](shot:studio)
+![Select rollout under collect to plot env_return and total_return together](shot:studio)
 
-Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **Instances → Open** for images, histograms or other plugins. Switching views keeps running tunnels open.
+Double-click a run to edit its display name and color. Switch between step and elapsed time. Overlay raw samples, use EMA or a moving average, or apply PCHIP interpolation.
 
-## Filter metrics and collapse the sidebar {#filters}
+## Navigate the metric tree {#filters}
 
-1. If the run and metric pane is hidden, click **Filters**. Select the runs to compare and search by name or tag. For example, `loss` matches both `train/loss` and `val/loss`.
-2. Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position.
-3. Click **Filters** to hide the pane. Click **Collapse sidebar** at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart.
+Suppose a run logs `collect/rollout/env_return`, `collect/rollout/total_return` and `collect/progress`. Each slash adds a level to the metric tree.
 
-![Four wider charts with the navigation sidebar collapsed and the filters hidden](shot:collapsed)
+<div id="tree-example"></div>
+
+| Action | Result |
+|---|---|
+| Select **collect** | See all three metrics |
+| Select **rollout** | See both return charts under that branch |
+| Select **env_return** | Focus on one metric for the selected runs |
+| Check **progress** | Add a progress chart to the current selection |
+| Click the disclosure arrow | Expand or collapse a branch while keeping the same charts |
+
+Search by full tag or leaf name. Selecting a branch during search displays its matching descendants. Clearing the query restores the previous tree layout. Large branches display up to 16 charts per page. Use the page controls to continue.
+
+Select **Filters** to hide the metric panel and **Collapse sidebar** for icon-only navigation. Both panels can be restored independently.
+
+![Two charts using the full workspace with the filters and navigation collapsed](shot:collapsed)
 
 ## Comparing and exporting {#compare}
 
-Select **All servers**. Under **Instances**, check up to eight log directories and select **Compare selected**. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
+Under **Instances** on the current server, select two to eight running log directories and click **Compare selected**. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
 
 ![Run comparison with raw statistics and smoothed curves using sample data](shot:compare)
 
@@ -81,7 +112,7 @@ Click **Add log directory**. This example uses TensorBoard from the `agentopsd` 
 | Remote port | Listening port on the server |
 | Local port | The port the local browser connects to |
 
-Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** under **Instances**. Once the service is running, select **Open** to visit the forwarded URL.
+Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** under **Instances**. Once the service is running, select **Open TensorBoard** to visit the forwarded URL.
 
 ## Forward an existing instance {#forward}
 

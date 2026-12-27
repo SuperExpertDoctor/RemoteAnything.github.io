@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.6.0"
+VERSION = "v1.7.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -34,8 +34,8 @@ PAGES = [
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
-     "批量管理多个实例，恢复中断的转发，在内置看板上跨目录比较训练曲线。",
-     "Manage multiple services, restore SSH tunnels and compare training curves across log directories."),
+     "在当前服务器启动多个实例，切换看板标签，按指标树比较训练曲线。",
+     "Start services on a server, switch dashboard tabs and compare curves by metric branch."),
     ("research", "科研工具", "Research tools",
      "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
      "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
@@ -72,8 +72,10 @@ FRAME_LABELS = {
     "apple-tools": (("终端", "文件", "通知"), ("Terminal", "Files", "Notifications")),
     "apple-metrics": (("资源监视", "训练看板"), ("Resources", "Training")),
 }
-TEMPLATE = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True,
-                       undefined=StrictUndefined, trim_blocks=True).get_template("page.html")
+ENV = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True,
+                  undefined=StrictUndefined, trim_blocks=True)
+TEMPLATE = ENV.get_template("page.html")
+DEMO = ENV.get_template("metric-demo.html")
 
 
 def plain(html):
@@ -108,7 +110,7 @@ def render(lang):
         if name in FRAME_LABELS:
             labels = "|".join(FRAME_LABELS[name][pick])
             gallery = f' data-frames="{labels}"'
-        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name in {"resource", "board", "studio", "compare", "collapsed"} else "")
+        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name in {"resource", "board", "studio", "compare", "collapsed", "browser", "embedded", "editor", "process"} else "")
         return (f'<figure{gallery}><a class="zoom" href="{url}">'
                 f'<img src="{url}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'
@@ -145,7 +147,13 @@ def render(lang):
     write(out / "search.js", index)
     index_rev = sha256(index.encode("utf-8")).hexdigest()[:10]
     for i, (page, toc, body) in enumerate(outputs):
+        if page["id"] == "tensorboard":
+            assert '<div id="tree-example"></div>' in body
+            demo = DEMO.render(t=lambda a, b: a if zh else b)
+            demo = "\n".join(x.rstrip() for x in demo.splitlines() if x.strip())
+            body = body.replace('<div id="tree-example"></div>', demo)
         write(out / page["url"], TEMPLATE.render(
+            demo_css=revision("metric-demo.css"), demo_js=revision("metric-demo.js"),
             zh=zh, t=lambda a, b: a if zh else b, page=page, pages=pages, i=i,
             group=groups[max(n for n in groups if n <= i)], groups=groups,
             toc=toc, assets=assets, body=body, repo=REPO, version=VERSION,
