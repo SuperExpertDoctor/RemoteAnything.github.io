@@ -1,4 +1,4 @@
-In [v1.5.1](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1), open **Resources** to check [SSH status](resources.html#connection) next to the upload rate and distinguish zero traffic from missing samples.
+[v1.6.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0) adds [TensorBoard instance management](tensorboard.html#instances). Compare logs across servers and [restore a tunnel](tensorboard.html#recover) after a disconnect.
 
 ## Choose a download {#download}
 
@@ -32,7 +32,7 @@ Select a commit and a file to see the line-by-line diff. Git Graph reads existin
 
 1. On the server tab open **TensorBoard → Add log directory**. Enter a remote log path such as `/home/train/projects/GeoOPSD/tf-logs`.
 2. Click **Scan and preview**, check the metrics and save. [Filter runs and metrics](tensorboard.html#filters) on the **Dashboard**.
-3. For the full TensorBoard UI, enter the Conda environment, switch to **TensorBoard link** and start the service. Once ready, click **Open in browser**.
+3. To use the full TensorBoard UI, enter the Conda environment and select **Start** under **Instances**. When the service is running, select **Open**.
 
 If the service is already running, [forward the existing instance](tensorboard.html#forward). If charts are empty, [check the event files](help.html#events).
 

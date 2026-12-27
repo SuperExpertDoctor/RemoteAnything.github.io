@@ -64,5 +64,5 @@ Finish transfers and quit from the tray. Reopening the installer checks your acc
 
 ## Mobile {#mobile}
 
-- [Android & HarmonyOS](mobile.html) covers the Android test APK, host fingerprint verification and the HarmonyOS project.
-- [iPhone & iPad](apple.html#build) covers source builds for iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA.
+- [Android & HarmonyOS](mobile.html) covers the unchanged v1.5.1 Android test APK, host fingerprint verification and the HarmonyOS project.
+- [iPhone & iPad](apple.html#build) covers source builds for iOS 17 and iPadOS 17 or later. Release v1.6.0 has no IPA.

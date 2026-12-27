@@ -1,4 +1,4 @@
-在 [v1.5.1](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1) 中，打开 **资源监视** 就能在上传速度旁查看 [SSH 连接状态](resources.html#connection)，了解网速为零或暂时没有数据的原因。
+[v1.6.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0) 支持[批量管理 TensorBoard 实例](tensorboard.html#instances)。勾选同一台或多台服务器的日志目录即可叠加曲线，连接中断后还可以[恢复原有服务](tensorboard.html#recover)。
 
 ## 下载便携版 {#download}
 
@@ -32,7 +32,7 @@
 
 1. 在目标服务器的 **TensorBoard** 面板点 **添加日志目录**，输入远端目录，例如 `/home/train/projects/GeoOPSD/tf-logs`。
 2. 点 **扫描并预览**，确认指标后保存。打开 **内置看板**，[筛选实验和指标](tensorboard.html#filters)即可看曲线。
-3. 需要完整插件时填写 Conda 环境，切换到 **TensorBoard 链接** 并启动。就绪后点击 **在本地浏览器打开**。
+3. 需要完整插件时填写 Conda 环境，在 **实例管理** 中点击 **启动**。状态变为 **运行中** 后，点击 **打开**。
 
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=8a28e45f62">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=1559d22d4b"></script>
+<script defer src="search.js?v=39444405b7"></script>
 <script defer src="assets/app.js?v=d334137341"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.1 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.6.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -67,10 +67,10 @@
 <div class="prose">
 <details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#git">查看远端代码历史</a><a href="#experiment">打开训练曲线</a><a href="#research">记录实验与安排训练</a><a href="#finish">结束本次操作</a></details>
 <article>
-<p>在 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1">v1.5.1</a> 中，打开 <strong>资源监视</strong> 就能在上传速度旁查看 <a href="resources.html#connection">SSH 连接状态</a>，了解网速为零或暂时没有数据的原因。</p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0">v1.6.0</a> 支持<a href="tensorboard.html#instances">批量管理 TensorBoard 实例</a>。勾选同一台或多台服务器的日志目录即可叠加曲线，连接中断后还可以<a href="tensorboard.html#recover">恢复原有服务</a>。</p>
 <h2 id="download">下载便携版</h2>
 <p>第一次使用，建议下载便携压缩包。解压到可写目录，保留 <code>_runtime</code> 文件夹。Windows 双击 <code>RemoteAnything.exe</code>，Linux 在解压目录运行 <code>./RemoteAnything</code>。</p>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.1/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.5.1/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.6.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.6.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>需要安装程序、DEB 或 AppImage？查看<a href="install.html">各版本区别和安装方法</a>。</p>
 <p>使用手机或平板？查看 <a href="mobile.html">Android 与鸿蒙</a> 或 <a href="apple.html#build">iPhone 与 iPad 的源码构建步骤</a>。</p>
 <h2 id="connect">连接第一台服务器</h2>
@@ -91,7 +91,7 @@
 <ol>
 <li>在目标服务器的 <strong>TensorBoard</strong> 面板点 <strong>添加日志目录</strong>，输入远端目录，例如 <code>/home/train/projects/GeoOPSD/tf-logs</code>。</li>
 <li>点 <strong>扫描并预览</strong>，确认指标后保存。打开 <strong>内置看板</strong>，<a href="tensorboard.html#filters">筛选实验和指标</a>即可看曲线。</li>
-<li>需要完整插件时填写 Conda 环境，切换到 <strong>TensorBoard 链接</strong> 并启动。就绪后点击 <strong>在本地浏览器打开</strong>。</li>
+<li>需要完整插件时填写 Conda 环境，在 <strong>实例管理</strong> 中点击 <strong>启动</strong>。状态变为 <strong>运行中</strong> 后，点击 <strong>打开</strong>。</li>
 </ol>
 <p>如果服务已在服务器上运行，可直接<a href="tensorboard.html#forward">转发现有实例</a>。看不到曲线时，先检查<a href="help.html#events">日志目录和事件文件</a>。</p>
 <h2 id="research">记录实验与安排训练</h2>

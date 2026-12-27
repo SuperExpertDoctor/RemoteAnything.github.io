@@ -8,13 +8,35 @@ After SSH connects, open **TensorBoard** on the server tab. Each task has its ow
 | Logs exist, but the service needs starting | Start and forward TensorBoard | Stops the managed instance and its tunnel |
 | TensorBoard is already running | Forward existing TensorBoard | Closes the tunnel and leaves the service running |
 
+## Manage multiple instances {#instances}
+
+1. Select **Add log directory** for each experiment. Save the directory, Conda environment and ports. Automatic allocation helps avoid local port conflicts.
+2. Under **Instances**, check the tasks you want and select **Start selected**. Use **Open** or **Stop** on one row, or **Stop selected** for a batch. Check the count before confirming. Search and status filters preserve selections in hidden rows.
+3. Select an experiment name to reveal the full path, managed session and local URL. Use **…** to edit the task, copy its path, check ports or read session logs. Use **Recent** to locate saved tasks by experiment, host, path or port.
+4. To view training curves, check directories and select **Compare selected**. Switching views leaves the services running. Forward-only tasks have no log directory to compare.
+
+![Port mappings, service states and batch controls for five sample experiments](shot:board)
+
+## Recover after an interruption {#recover}
+
+With `tmux` on the remote Linux host, each directory runs in its own session. Before launch, the client checks the actual directory for an existing TensorBoard process under the same account. If another program owns it, you can confirm forwarding only. The client leaves that process running.
+
+| State | Next step |
+|---|---|
+| Running | Select **Open** to launch the local browser. **Stop** ends this tunnel and the corresponding service managed by this client. |
+| Detached | After a crash, reconnect over SSH with your original client profile. Check the PID and remote port, then select **Restore** to reuse the service. |
+| Stopped | Select **Start** to use TensorBoard plugins. After reconnecting, you can select **Detect again** first. |
+| Failed | Check the details and session log. If TensorBoard is missing, edit the task and choose an environment with the package installed. |
+
+Disconnecting or quitting normally attempts to stop the active managed services. Minimizing to the tray keeps connections open. Without tmux, a service is tied to the SSH session and may need a restart after a disconnect. Stopping a service leaves training and event files intact.
+
 ## Dashboard {#dashboard}
 
-Read scalars over SSH without installing or starting TensorBoard. In a new task, choose **Start and forward TensorBoard** to enter a remote log folder. Leave the start checkbox clear. Use **Scan and preview** to inspect the first batch, then save and select **Dashboard**. Switch folders with the top selector and copy the full path from the line underneath.
+Read scalars over SSH without installing or starting TensorBoard. In a new task, choose **Start and forward TensorBoard** to enter a remote log folder. Leave the start checkbox clear. Use **Scan and preview** to inspect the first batch, then save and select **Dashboard**. Use the top selector to choose which directory to configure and the checkboxes on the left to choose which directories to compare.
 
-![Training loss, validation accuracy, learning rate and validation loss for two sample runs](shot:studio)
+![Training and validation curves from three sample directories](shot:studio)
 
-Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **TensorBoard link** for images, histograms or other plugins. Switching views keeps running tunnels open.
+Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use **Instances → Open** for images, histograms or other plugins. Switching views keeps running tunnels open.
 
 ## Filter metrics and collapse the sidebar {#filters}
 
@@ -26,7 +48,7 @@ Double-click a run to change its name or color. Use Step or elapsed time for the
 
 ## Comparing and exporting {#compare}
 
-Use **Compare servers** to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
+Select **All servers**. Under **Instances**, check up to eight log directories and select **Compare selected**. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
 
 ![Run comparison with raw statistics and smoothed curves using sample data](shot:compare)
 
@@ -59,9 +81,7 @@ Click **Add log directory**. This example uses TensorBoard from the `agentopsd` 
 | Remote port | Listening port on the server |
 | Local port | The port the local browser connects to |
 
-Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** on the **TensorBoard link** tab. Once the task is **Running**, select **Open in browser**. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.
-
-![Browser URL, Conda environment, port mapping and log directory](shot:board)
+Select **Start TensorBoard and forward the port after saving**, or save the task and click **Start** under **Instances**. Once the service is running, select **Open** to visit the forwarded URL.
 
 ## Forward an existing instance {#forward}
 
@@ -79,4 +99,4 @@ Under **… → Edit task**, set each port independently. Clear **Automatic** to
 
 ## Use the connection guide {#guide}
 
-Select **Connection guide** for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port.
+Select **… → Connection guide** for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port.

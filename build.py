@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.5.1"
+VERSION = "v1.6.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -34,8 +34,8 @@ PAGES = [
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
-     "在内置看板比较训练曲线，也可通过 SSH 转发到本机浏览器访问完整 TensorBoard。",
-     "Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser."),
+     "批量管理多个实例，恢复中断的转发，在内置看板上跨目录比较训练曲线。",
+     "Manage multiple services, restore SSH tunnels and compare training curves across log directories."),
     ("research", "科研工具", "Research tools",
      "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
      "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
@@ -108,7 +108,7 @@ def render(lang):
         if name in FRAME_LABELS:
             labels = "|".join(FRAME_LABELS[name][pick])
             gallery = f' data-frames="{labels}"'
-        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name == "resource" else "")
+        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name in {"resource", "board", "studio", "compare", "collapsed"} else "")
         return (f'<figure{gallery}><a class="zoom" href="{url}">'
                 f'<img src="{url}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'

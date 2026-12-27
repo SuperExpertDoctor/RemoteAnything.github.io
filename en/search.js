@@ -21,7 +21,7 @@ window.sections = [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
-    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Filter runs and metrics on the Dashboard . For the full TensorBoard UI, enter the Conda environment, switch to TensorBoard link and start the service. Once ready, click Open in browser . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Click Scan and preview , check the metrics and save. Filter runs and metrics on the Dashboard . To use the full TensorBoard UI, enter the Conda environment and select Start under Instances . When the service is running, select Open . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
   ],
   [
     "index.html#research",
@@ -69,7 +69,7 @@ window.sections = [
     "install.html#mobile",
     "Installation",
     "Mobile",
-    "Android & HarmonyOS covers the Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA."
+    "Android & HarmonyOS covers the unchanged v1.5.1 Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.6.0 has no IPA."
   ],
   [
     "ssh.html#auth",
@@ -126,10 +126,22 @@ window.sections = [
     "After SSH connects, open TensorBoard on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines. Situation Mode When stopped Compare scalars Dashboard Reading stops, training continues Logs exist, but the service needs starting Start and forward TensorBoard Stops the managed instance and its tunnel TensorBoard is already running Forward existing TensorBoard Closes the tunnel and leaves the service running"
   ],
   [
+    "tensorboard.html#instances",
+    "TensorBoard",
+    "Manage multiple instances",
+    "Select Add log directory for each experiment. Save the directory, Conda environment and ports. Automatic allocation helps avoid local port conflicts. Under Instances , check the tasks you want and select Start selected . Use Open or Stop on one row, or Stop selected for a batch. Check the count before confirming. Search and status filters preserve selections in hidden rows. Select an experiment name to reveal the full path, managed session and local URL. Use … to edit the task, copy its path, check ports or read session logs. Use Recent to locate saved tasks by experiment, host, path or port. To view training curves, check directories and select Compare selected . Switching views leaves the services running. Forward-only tasks have no log directory to compare. Port mappings, service states and batch controls for five sample experiments"
+  ],
+  [
+    "tensorboard.html#recover",
+    "TensorBoard",
+    "Recover after an interruption",
+    "With tmux on the remote Linux host, each directory runs in its own session. Before launch, the client checks the actual directory for an existing TensorBoard process under the same account. If another program owns it, you can confirm forwarding only. The client leaves that process running. State Next step Running Select Open to launch the local browser. Stop ends this tunnel and the corresponding service managed by this client. Detached After a crash, reconnect over SSH with your original client profile. Check the PID and remote port, then select Restore to reuse the service. Stopped Select Start to use TensorBoard plugins. After reconnecting, you can select Detect again first. Failed Check the details and session log. If TensorBoard is missing, edit the task and choose an environment with the package installed. Disconnecting or quitting normally attempts to stop the active managed services. Minimizing to the tray keeps connections open. Without tmux, a service is tied to the SSH session and may need a restart after a disconnect. Stopping a service leaves training and event files intact."
+  ],
+  [
     "tensorboard.html#dashboard",
     "TensorBoard",
     "Dashboard",
-    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Switch folders with the top selector and copy the full path from the line underneath. Training loss, validation accuracy, learning rate and validation loss for two sample runs Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use TensorBoard link for images, histograms or other plugins. Switching views keeps running tunnels open."
+    "Read scalars over SSH without installing or starting TensorBoard. In a new task, choose Start and forward TensorBoard to enter a remote log folder. Leave the start checkbox clear. Use Scan and preview to inspect the first batch, then save and select Dashboard . Use the top selector to choose which directory to configure and the checkboxes on the left to choose which directories to compare. Training and validation curves from three sample directories Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use Instances → Open for images, histograms or other plugins. Switching views keeps running tunnels open."
   ],
   [
     "tensorboard.html#filters",
@@ -141,7 +153,7 @@ window.sections = [
     "tensorboard.html#compare",
     "TensorBoard",
     "Comparing and exporting",
-    "Use Compare servers to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ. Run comparison with raw statistics and smoothed curves using sample data The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only."
+    "Select All servers . Under Instances , check up to eight log directories and select Compare selected . Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ. Run comparison with raw statistics and smoothed curves using sample data The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only."
   ],
   [
     "tensorboard.html#cache",
@@ -159,7 +171,7 @@ window.sections = [
     "tensorboard.html#launch",
     "TensorBoard",
     "Start a new instance",
-    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start on the TensorBoard link tab. Once the task is Running , select Open in browser . The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label. Browser URL, Conda environment, port mapping and log directory"
+    "Click Add log directory . This example uses TensorBoard from the agentopsd environment to read logs for GeoOPSD. Adding a directory with independent automatic port options Field Example and meaning Task name Blank uses the parent directory name, GeoOPSD here Conda path Blank for discovery or specify the remote ~/miniconda3/bin/conda executable Conda environment agentopsd or an absolute environment path Remote log folder /home/train/projects/GeoOPSD/tf-logs , containing event files or per-run subdirectories Remote port Listening port on the server Local port The port the local browser connects to Select Start TensorBoard and forward the port after saving , or save the task and click Start under Instances . Once the service is running, select Open to visit the forwarded URL."
   ],
   [
     "tensorboard.html#forward",
@@ -177,7 +189,7 @@ window.sections = [
     "tensorboard.html#guide",
     "TensorBoard",
     "Use the connection guide",
-    "Select Connection guide for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port."
+    "Select … → Connection guide for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port."
   ],
   [
     "research.html#workspace",

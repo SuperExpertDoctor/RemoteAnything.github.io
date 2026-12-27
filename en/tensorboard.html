@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TensorBoard · RemoteAnything Docs</title>
-<meta name="description" content="Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser.">
+<meta name="description" content="Manage multiple services, restore SSH tunnels and compare training curves across log directories.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=8a28e45f62">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=369b0a0abb"></script>
+<script defer src="search.js?v=919a1e247d"></script>
 <script defer src="../assets/app.js?v=d334137341"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.1 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.6.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.6.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,16 +50,16 @@
 <div class="heading">
 <div class="eyebrow">Workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>TensorBoard</h1>
-<p>Compare training metrics in the dashboard or use an SSH tunnel to open TensorBoard in your browser.</p>
+<p>Manage multiple services, restore SSH tunnels and compare training curves across log directories.</p>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#mode">Choose a mode</a><a href="#dashboard">Dashboard</a><a href="#filters">Filter metrics and collapse the sidebar</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
+<div class="outline"><a href="#mode">Choose a mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#dashboard">Dashboard</a><a href="#filters">Filter metrics and collapse the sidebar</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a mode</a><a href="#dashboard">Dashboard</a><a href="#filters">Filter metrics and collapse the sidebar</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#dashboard">Dashboard</a><a href="#filters">Filter metrics and collapse the sidebar</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
 <article>
 <h2 id="mode">Choose a mode</h2>
 <p>After SSH connects, open <strong>TensorBoard</strong> on the server tab. Each task has its own log directory and port mapping. You can monitor multiple experiments on several machines.</p>
@@ -89,20 +89,57 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="instances">Manage multiple instances</h2>
+<ol>
+<li>Select <strong>Add log directory</strong> for each experiment. Save the directory, Conda environment and ports. Automatic allocation helps avoid local port conflicts.</li>
+<li>Under <strong>Instances</strong>, check the tasks you want and select <strong>Start selected</strong>. Use <strong>Open</strong> or <strong>Stop</strong> on one row, or <strong>Stop selected</strong> for a batch. Check the count before confirming. Search and status filters preserve selections in hidden rows.</li>
+<li>Select an experiment name to reveal the full path, managed session and local URL. Use <strong>…</strong> to edit the task, copy its path, check ports or read session logs. Use <strong>Recent</strong> to locate saved tasks by experiment, host, path or port.</li>
+<li>To view training curves, check directories and select <strong>Compare selected</strong>. Switching views leaves the services running. Forward-only tasks have no log directory to compare.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-board.webp?v=a31e7bd2b6"><img src="../assets/en-board.webp?v=a31e7bd2b6" width="1440" height="912" loading="lazy" decoding="async" alt="Port mappings, service states and batch controls for five sample experiments"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Port mappings, service states and batch controls for five sample experiments</figcaption></figure>
+<h2 id="recover">Recover after an interruption</h2>
+<p>With <code>tmux</code> on the remote Linux host, each directory runs in its own session. Before launch, the client checks the actual directory for an existing TensorBoard process under the same account. If another program owns it, you can confirm forwarding only. The client leaves that process running.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running</td>
+<td>Select <strong>Open</strong> to launch the local browser. <strong>Stop</strong> ends this tunnel and the corresponding service managed by this client.</td>
+</tr>
+<tr>
+<td>Detached</td>
+<td>After a crash, reconnect over SSH with your original client profile. Check the PID and remote port, then select <strong>Restore</strong> to reuse the service.</td>
+</tr>
+<tr>
+<td>Stopped</td>
+<td>Select <strong>Start</strong> to use TensorBoard plugins. After reconnecting, you can select <strong>Detect again</strong> first.</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>Check the details and session log. If TensorBoard is missing, edit the task and choose an environment with the package installed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Disconnecting or quitting normally attempts to stop the active managed services. Minimizing to the tray keeps connections open. Without tmux, a service is tied to the SSH session and may need a restart after a disconnect. Stopping a service leaves training and event files intact.</p>
 <h2 id="dashboard">Dashboard</h2>
-<p>Read scalars over SSH without installing or starting TensorBoard. In a new task, choose <strong>Start and forward TensorBoard</strong> to enter a remote log folder. Leave the start checkbox clear. Use <strong>Scan and preview</strong> to inspect the first batch, then save and select <strong>Dashboard</strong>. Switch folders with the top selector and copy the full path from the line underneath.</p>
-<figure><a class="zoom" href="../assets/en-studio.webp"><img src="../assets/en-studio.webp" width="1440" height="940" loading="lazy" decoding="async" alt="Training loss, validation accuracy, learning rate and validation loss for two sample runs"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Training loss, validation accuracy, learning rate and validation loss for two sample runs</figcaption></figure>
-<p>Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use <strong>TensorBoard link</strong> for images, histograms or other plugins. Switching views keeps running tunnels open.</p>
+<p>Read scalars over SSH without installing or starting TensorBoard. In a new task, choose <strong>Start and forward TensorBoard</strong> to enter a remote log folder. Leave the start checkbox clear. Use <strong>Scan and preview</strong> to inspect the first batch, then save and select <strong>Dashboard</strong>. Use the top selector to choose which directory to configure and the checkboxes on the left to choose which directories to compare.</p>
+<figure><a class="zoom" href="../assets/en-studio.webp?v=3f2e339f92"><img src="../assets/en-studio.webp?v=3f2e339f92" width="1440" height="912" loading="lazy" decoding="async" alt="Training and validation curves from three sample directories"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Training and validation curves from three sample directories</figcaption></figure>
+<p>Double-click a run to change its name or color. Use Step or elapsed time for the X axis. Overlay raw points, smooth with EMA or moving average, or interpolate with PCHIP. Learning rates keep their raw values. Use <strong>Instances → Open</strong> for images, histograms or other plugins. Switching views keeps running tunnels open.</p>
 <h2 id="filters">Filter metrics and collapse the sidebar</h2>
 <ol>
 <li>If the run and metric pane is hidden, click <strong>Filters</strong>. Select the runs to compare and search by name or tag. For example, <code>loss</code> matches both <code>train/loss</code> and <code>val/loss</code>.</li>
 <li>Metrics are grouped by the first part of each tag. Collapse groups you are not using. Checking or unchecking metrics keeps the current search, group state and list position.</li>
 <li>Click <strong>Filters</strong> to hide the pane. Click <strong>Collapse sidebar</strong> at the top left to keep just the navigation icons and give the charts more room. You can expand each pane independently. Both settings survive a restart.</li>
 </ol>
-<figure><a class="zoom" href="../assets/en-collapsed.webp"><img src="../assets/en-collapsed.webp" width="1440" height="940" loading="lazy" decoding="async" alt="Four wider charts with the navigation sidebar collapsed and the filters hidden"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Four wider charts with the navigation sidebar collapsed and the filters hidden</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-collapsed.webp?v=b7d46f60e5"><img src="../assets/en-collapsed.webp?v=b7d46f60e5" width="1440" height="912" loading="lazy" decoding="async" alt="Four wider charts with the navigation sidebar collapsed and the filters hidden"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Four wider charts with the navigation sidebar collapsed and the filters hidden</figcaption></figure>
 <h2 id="compare">Comparing and exporting</h2>
-<p>Use <strong>Compare servers</strong> to pick connected sources. Matching tags share a chart. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.</p>
-<figure><a class="zoom" href="../assets/en-compare.webp"><img src="../assets/en-compare.webp" width="1440" height="940" loading="lazy" decoding="async" alt="Run comparison with raw statistics and smoothed curves using sample data"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Run comparison with raw statistics and smoothed curves using sample data</figcaption></figure>
+<p>Select <strong>All servers</strong>. Under <strong>Instances</strong>, check up to eight log directories and select <strong>Compare selected</strong>. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.</p>
+<figure><a class="zoom" href="../assets/en-compare.webp?v=73d9c19b64"><img src="../assets/en-compare.webp?v=73d9c19b64" width="1440" height="912" loading="lazy" decoding="async" alt="Run comparison with raw statistics and smoothed curves using sample data"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Run comparison with raw statistics and smoothed curves using sample data</figcaption></figure>
 <p>The table shows the latest value, best value and best step. Mean and standard deviation use the most recent 100 valid points. Target step and time appear for target rules. The chart menu includes units, scaling, optimization direction, axis limits, line width and export fonts. CSV and XLSX export retained raw samples. PNG, SVG and PDF export the current plot. LaTeX exports a summary. Smoothing and downsampling affect the plot only.</p>
 <h2 id="cache">Refresh, cache and traffic</h2>
 <ul>
@@ -150,8 +187,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Select <strong>Start TensorBoard and forward the port after saving</strong>, or save the task and click <strong>Start</strong> on the <strong>TensorBoard link</strong> tab. Once the task is <strong>Running</strong>, select <strong>Open in browser</strong>. The card separates the Conda environment from the port mapping. Use the copy buttons for the full log directory or local URL. Forwarding an existing instance has its own label.</p>
-<figure><a class="zoom" href="../assets/en-board.webp"><img src="../assets/en-board.webp" width="1440" height="940" loading="lazy" decoding="async" alt="Browser URL, Conda environment, port mapping and log directory"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Browser URL, Conda environment, port mapping and log directory</figcaption></figure>
+<p>Select <strong>Start TensorBoard and forward the port after saving</strong>, or save the task and click <strong>Start</strong> under <strong>Instances</strong>. Once the service is running, select <strong>Open</strong> to visit the forwarded URL.</p>
 <h2 id="forward">Forward an existing instance</h2>
 <p>Choose <strong>Forward existing TensorBoard</strong> and enter the remote port if known. The local port can remain automatic. Remote discovery looks for instances owned by the current user. Choose a port if there are multiple instances. If none are found, the app tries <code>6006</code>.</p>
 <p>With <code>6006 (remote) → 16006 (local)</code>, the browser opens <code>http://127.0.0.1:16006/</code>. SSH forwards the traffic to port <code>6006</code> on the remote loopback interface. Use the actual URL on the task card.</p>
@@ -163,7 +199,7 @@
 <li>Use <strong>Check ports</strong> to identify the owner. Prefer a free port. See <a href="processes.html#ports">port and process controls</a> if you need to release one.</li>
 </ul>
 <h2 id="guide">Use the connection guide</h2>
-<p>Select <strong>Connection guide</strong> for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port.</p>
+<p>Select <strong>… → Connection guide</strong> for the actual host, ports, URL and manual startup and forwarding commands. While the app's tunnel is active, just open the browser. Stop the task before running a manual tunnel on the same port.</p>
 </article>
 <footer>
 <a href="resources.html"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"></path></svg> Previous</small>Resources &amp; GPU radar</a><a class="next" href="research.html"><small>Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></small>Research tools</a></footer>
