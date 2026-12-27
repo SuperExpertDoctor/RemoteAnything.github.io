@@ -1,33 +1,66 @@
-## Read the GPU process table {#gpu}
+**Process management** brings monitoring, processes, launch history and ports together for the current server. Select **Run script** to start a training job. Open **Monitor** or **Processes** for an existing job. Use the question mark or F1 for the active tab.
 
-Filter **Process monitor** by PID or name. Refreshing the sample preserves the search and any rule being typed. Each PID appears once per server, even when it uses multiple GPUs.
+## Run Python or Bash scripts {#launch}
 
-| PID | Name | GPU IDs | VRAM (MiB) | RSS (MiB) |
+1. Select a remote `.py` or `.sh` file, or enter its absolute path. Leave the working directory empty to use the script folder. Set the project root if the script expects dataset paths relative to it.
+2. Wait for remote detection. Only available launchers can be selected. Refresh after changing directories. If neither is available, check PATH in the [remote terminal](files.html#terminal).
+3. For Python, select a detected interpreter or enter its absolute path. The probe checks for Conda, Mamba, Micromamba, uv, Poetry, pip and common virtual environment locations. Finding a package manager does not imply the project environment exists. The selected Python executable runs the script. Shell scripts run with Bash.
+4. Enter arguments such as `--epochs 80 --run-name "test 01"`. Pipes, redirects and command substitutions are not expanded here. Put more complex launch logic in your own Bash script.
+5. Choose whether to watch the new PID automatically. Run the script and check **Launch history** for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically.
+
+![Starting train.py with a detected Conda environment, tmux and automatic monitoring](shot:launcher)
+
+| Launcher | After disconnecting SSH | Output |
+|---|---|---|
+| tmux | The remote session stays alive | Copy the attach command from details into the terminal. Press Ctrl+B, release, then D to detach |
+| nohup | The script can continue in the background | Standard output and error are discarded. Configure file logging in the script if needed |
+
+Launch history keeps up to 64 entries for this session. A successful start does not predict whether training will finish. For early exits, check the arguments, interpreter, working directory and training logs. After a timeout refresh the process list before retrying.
+
+## Read the GPU table {#gpu}
+
+**Monitor** groups GPUs by PID. Here the process uses 444 MiB on GPU 1 and 462 MiB on GPU 2. Host resident memory (RSS) appears once.
+
+| PID | Name | GPUs | GPU memory (MiB) | RSS (MiB) |
 |---|---|---|---|---|
 | 4491 | python | 1/2 | 444 / 462 | 3872 |
 
-PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under **Task manager → Process control**.
+A dash means that no value was available. This table only includes processes reported by the NVIDIA driver. For CPU-only jobs use [Processes](#list).
 
-## Watch a training job {#watch}
+## Watch a training process {#watch}
 
-1. Double-click a row or select it and click **Watch PID**. You can also add a rule by process name, script name, PID or working directory. A directory rule includes subdirectories.
-2. Select a rule in the table and choose a time range at the top right. The charts stay empty until you add a rule. The first sample produces a single point.
-3. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing.
+1. Double-click a GPU process or select a row and watch its PID. You can also add rules by name, script, PID or remote working directory. Folder matching includes subdirectories.
+2. Pick a rule and time window. Charts remain empty until the first sample, which appears as a single point.
+3. The left chart sums GPU memory across cards per process. The right chart shows host RSS. If memory stays flat, check the last sample time, CPU and I/O to assess activity.
 
-![Multiple watch rules and the selected process history](shot:process)
+![Two watches and the selected process’s GPU memory and host RSS history](shot:process)
 
-Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s [session log](settings.html#logs) after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected.
+Watches track processes owned by the current SSH user. After the first match, PID and start time identify the process. An exit is recorded after two complete samples confirm it. Low activity, a temporary disconnect or a directory change alone cannot trigger an exit. Exits during a disconnect may be missed.
 
-Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running.
+Each server supports 16 rules and up to 64 historical series. Narrow rules that match over 256 processes. Removing a rule leaves the process running.
 
-## Inspect or free a port {#ports}
+## Find a process and inspect details {#list}
 
-Open **Task manager → Ports**. Enter remote and local TCP ports in the table. Only port numbers are editable. Click **Check ports** at the bottom right to populate PID, name and working directory. Permissions can limit visibility. Double-click a valid directory to open it in file transfer.
+In **Processes**, filter by PID, name or working directory. Start with your own processes. Selecting all users still respects server permissions. Double-click for copyable details. Long values wrap in their column, and longer lists scroll.
 
-![Port checks show remote and local listeners separately](shot:ports)
+![Filter a process list and select a row to watch or stop it](shot:proc-list)
 
-> **Freeing a port can terminate a process.** Check the machine, PID and directory first. For a TensorBoard conflict, try [changing the mapping](tensorboard.html#ports). Stop a managed instance from its own task card.
+![Process details keep the directory visible and can be copied](shot:proc-details)
 
-## Manage remote processes {#end}
+## Stop a process and authorize access {#end}
 
-Refresh the process list under **Task manager → Process control**. Filter your remote account’s processes by PID, name or directory. Select a row to add a watch. If you need to stop a job, save a checkpoint, request termination and review the confirmation. Force termination only if normal shutdown fails and you can accept data loss.
+Save a checkpoint first. In **Processes** or **Launch history**, verify the server, user, PID and start time. Select **End process** and confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results. Stopping a verified, detached job group created by the client may stop its children as well.
+
+The client rechecks the target. It skips protected processes, reused PIDs and changed port owners. The panel reports success or failure. Failures also appear in the [notification center](settings.html#events). Refresh to confirm that the process has exited.
+
+Supported operations requiring extra privileges display the server and scope before proceeding. Cancel, or enter the remote user’s sudo password. A passwordless policy can accept an empty field. Authorization is limited to one request. The SSH login password is never reused automatically. Script launches and Git actions run as the current SSH user.
+
+## Inspect and release ports {#ports}
+
+In **Ports**, enter the remote and local TCP port numbers. You can leave one blank. Check to see the process name, PID and working directory. Double-click a readable folder to open it in [File transfer](files.html#transfer). On mobile, the port check applies to the server.
+
+![Local and remote listener information with example data](shot:ports)
+
+> **Releasing a port attempts to stop its listener. Unsaved data may be lost.** For a TensorBoard conflict, [choose a different port](tensorboard.html#ports) first. Stop a managed TensorBoard from its instance row.
+
+Verify the owner, request a release and confirm. The client skips shared listeners and ambiguous or changed process identities. Run the check again to verify that the port is free.

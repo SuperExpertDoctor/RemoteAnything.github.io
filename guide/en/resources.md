@@ -6,7 +6,7 @@ Open **Resources** on a server tab. Select the last 1, 5, 15 or 60 minutes and h
 
 | Metric | What it measures |
 |---|---|
-| CPU and system memory | Host totals. For one program, use [Process monitor](processes.html) |
+| CPU and system memory | Host totals. For one program, use [Process management](processes.html#watch) |
 | GPU utilization and VRAM | Per GPU. High memory use can coexist with low compute utilization |
 | Receive and send | Combined rates across non-loopback interfaces, including other processes and virtual interfaces |
 | Storage | One bar per filesystem, split into used, available and reserved space |
@@ -25,6 +25,12 @@ The **Send** chart on the right measures uploads from the server. The badge abov
 </dl>
 
 If **No rate data** appears, check access to interface counters on the host. For a confirmed disconnect, see [automatic reconnect](ssh.html#retry).
+
+## Keep one metric in view {#mini}
+
+Press **Ctrl + Shift + M** in a server workspace to open a small always-on-top window. Pick GPU utilization, GPU memory, CPU, system memory or a synchronized training scalar. The window reuses the connection and samples. Check the current value and trend, then choose **Main window** for the full chart.
+
+![Server status, metric picker and recent trend in the small window](shot:mini)
 
 ## Find a free GPU {#radar}
 

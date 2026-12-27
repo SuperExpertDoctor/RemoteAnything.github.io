@@ -230,3 +230,53 @@ document.querySelectorAll('pre code').forEach(code => {
   };
   code.before(button);
 });
+
+// Figures stay readable in document order if scripting is unavailable.
+document.querySelectorAll('.metric-views').forEach(group => {
+  const figures = Array.from(group.querySelectorAll('figure'));
+  if (figures.length !== 6) return;
+  const controls = document.createElement('div');
+  controls.className = 'viewer-controls';
+  const caption = document.createElement('span');
+  caption.className = 'viewer-live';
+  caption.setAttribute('role', 'status');
+  const selected = [0, 0];
+  const entries = [
+    [zh ? '查看内容' : 'Metric', zh ? ['综合指标', '同步回放', '超参数'] : ['Overview', 'Replay', 'HParams']],
+    [zh ? '显示方式' : 'Viewer', zh ? ['内置看板', 'TensorBoard'] : ['Dashboard', 'TensorBoard']]
+  ];
+  function show() {
+    const target = selected[0] * 2 + selected[1];
+    figures.forEach((fig, i) => { fig.hidden = i !== target; });
+    caption.textContent = figures[target].querySelector('figcaption').textContent;
+    Array.from(controls.children).forEach((row, i) => {
+      Array.from(row.children).forEach((button, j) => {
+        button.setAttribute('aria-pressed', String(j === selected[i]));
+      });
+    });
+  }
+  entries.forEach(([title, names], i) => {
+    const row = document.createElement('div');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', title);
+    names.forEach((name, j) => {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.type = 'button';
+      button.onclick = () => { selected[i] = j; show(); };
+      button.onkeydown = e => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? names.length - 1 :
+          (j + (e.key === 'ArrowLeft' ? -1 : 1) + names.length) % names.length;
+        row.children[next].focus();
+        row.children[next].click();
+      };
+      row.append(button);
+    });
+    controls.append(row);
+  });
+  group.prepend(controls);
+  group.append(caption);
+  show();
+});

@@ -1,4 +1,4 @@
-[v1.7.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0) keeps [TensorBoard instances](tensorboard.html#instances) separate for each server. Select a [metric branch](tensorboard.html#filters) to see its charts together or [choose a browser](tensorboard.html#browser) for the original TensorBoard interface.
+[v1.8.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0) brings [curves, images, audio and hyperparameters](tensorboard.html#gallery) into one dashboard. Launch scripts in [Process management](processes.html#launch) and review or commit changes in [Git Graph](git-graph.html#write). On desktop press **F1** for help with the current page.
 
 ## Choose a download {#download}
 
@@ -26,13 +26,13 @@ Have your Linux server's SSH details ready. Replace the example account and addr
 
 Once connected, select **[Git Graph](git-graph.html)** in the sidebar. Click **Browse**, select a project folder and click **OK**, then **Open repository**. You can also type a remote path such as `/home/train/projects/GeoOPSD`.
 
-Select a commit and a file to see the line-by-line diff. Git Graph reads existing commits on the server and leaves the training code in place.
+Choose a commit and file to inspect a line diff. Git Graph starts in read-only mode. To change the working copy, verify the host and directory before you [allow changes](git-graph.html#write).
 
 ## Open training charts {#experiment}
 
 1. On the server tab open **TensorBoard → Add log directory**. Enter a remote log path such as `/home/train/projects/GeoOPSD/tf-logs`.
-2. Choose a Conda environment and launch mode. Click **Scan and preview**, save the task and select **Start** under **Instances**.
-3. When the status reads **Running**, select **Open dashboard** to [explore metric branches](tensorboard.html#filters) or **Open TensorBoard** for the full plugin interface.
+2. Choose a Conda environment and [SSH direct or persistent tmux](tensorboard.html#mode). Click **Scan and preview**, save the task and select **Start** under **Instances**.
+3. When the status reads **Running**, open the dashboard and [select a branch of the metric tree](tensorboard.html#filters). Choose **Open TensorBoard** for the full set of plugins. To try it without your own logs, [run the example](tensorboard.html#logging).
 
 If the service is already running, [forward the existing instance](tensorboard.html#forward). If charts are empty, [check the event files](help.html#events).
 

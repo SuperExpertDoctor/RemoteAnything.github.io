@@ -15,13 +15,13 @@ window.sections = [
     "index.html#git",
     "Quick start",
     "Explore remote code history",
-    "Once connected, select Git Graph in the sidebar. Click Browse , select a project folder and click OK , then Open repository . You can also type a remote path such as /home/train/projects/GeoOPSD . Select a commit and a file to see the line-by-line diff. Git Graph reads existing commits on the server and leaves the training code in place."
+    "Once connected, select Git Graph in the sidebar. Click Browse , select a project folder and click OK , then Open repository . You can also type a remote path such as /home/train/projects/GeoOPSD . Choose a commit and file to inspect a line diff. Git Graph starts in read-only mode. To change the working copy, verify the host and directory before you allow changes ."
   ],
   [
     "index.html#experiment",
     "Quick start",
     "Open training charts",
-    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Choose a Conda environment and launch mode. Click Scan and preview , save the task and select Start under Instances . When the status reads Running , select Open dashboard to explore metric branches or Open TensorBoard for the full plugin interface. If the service is already running, forward the existing instance . If charts are empty, check the event files ."
+    "On the server tab open TensorBoard → Add log directory . Enter a remote log path such as /home/train/projects/GeoOPSD/tf-logs . Choose a Conda environment and SSH direct or persistent tmux . Click Scan and preview , save the task and select Start under Instances . When the status reads Running , open the dashboard and select a branch of the metric tree . Choose Open TensorBoard for the full set of plugins. To try it without your own logs, run the example . If the service is already running, forward the existing instance . If charts are empty, check the event files ."
   ],
   [
     "index.html#research",
@@ -69,7 +69,7 @@ window.sections = [
     "install.html#mobile",
     "Installation",
     "Mobile",
-    "Android and HarmonyOS includes the Android debug APK, unsigned ARM64 HAP, checksums and installation steps. iPhone and iPad includes the unsigned ARM64 IPA, simulator build and signing instructions."
+    "Android and HarmonyOS includes the Android debug APK, unsigned ARM64 HAP and APP, the DevEco project, checksums and installation steps. iPhone and iPad includes the unsigned ARM64 IPA, simulator build and signing instructions."
   ],
   [
     "ssh.html#auth",
@@ -99,13 +99,19 @@ window.sections = [
     "resources.html#charts",
     "Resources & GPU radar",
     "Read the charts",
-    "Open Resources on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates. SSH status and probe time above the upload chart, with storage and CPU readings below Metric What it measures CPU and system memory Host totals. For one program, use Process monitor GPU utilization and VRAM Per GPU. High memory use can coexist with low compute utilization Receive and send Combined rates across non-loopback interfaces, including other processes and virtual interfaces Storage One bar per filesystem, split into used, available and reserved space Plan dataset and checkpoint storage around Available space."
+    "Open Resources on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates. SSH status and probe time above the upload chart, with storage and CPU readings below Metric What it measures CPU and system memory Host totals. For one program, use Process management GPU utilization and VRAM Per GPU. High memory use can coexist with low compute utilization Receive and send Combined rates across non-loopback interfaces, including other processes and virtual interfaces Storage One bar per filesystem, split into used, available and reserved space Plan dataset and checkpoint storage around Available space."
   ],
   [
     "resources.html#connection",
     "Resources & GPU radar",
     "Check upload speed and SSH status",
     "The Send chart on the right measures uploads from the server. The badge above it shows the current SSH session and the time taken by the last SSH probe. RemoteAnything uses the existing session. It does not contact an external website or test internet access. SSH connected Recent samples are available. An upload rate of 0 B/s means no bytes were sent during that interval. Sampling The first rate after login or a counter reset requires two valid readings. Stale sample If no sample arrives for 15 seconds or three sampling intervals, whichever is longer, the current rate changes to — . Historical points remain visible. Probe timed out RemoteAnything retries the probe. One timeout is insufficient to declare the session disconnected. If No rate data appears, check access to interface counters on the host. For a confirmed disconnect, see automatic reconnect ."
+  ],
+  [
+    "resources.html#mini",
+    "Resources & GPU radar",
+    "Keep one metric in view",
+    "Press Ctrl + Shift + M in a server workspace to open a small always-on-top window. Pick GPU utilization, GPU memory, CPU, system memory or a synchronized training scalar. The window reuses the connection and samples. Check the current value and trend, then choose Main window for the full chart. Server status, metric picker and recent trend in the small window"
   ],
   [
     "resources.html#radar",
@@ -123,13 +129,13 @@ window.sections = [
     "tensorboard.html#mode",
     "TensorBoard",
     "Choose a launch mode",
-    "On a server tab, open TensorBoard → Add log directory . Choose a launch mode for each directory based on how long you want the service to run. Use case Mode After SSH disconnects Leave the server running overnight Persistent tmux TensorBoard stays on the server. Restore the tunnel before using its local URL Work only while connected, or use a host without tmux Direct SSH The service started by the client ends with the session Access a service that is already running Forward existing TensorBoard Forwarding stops and the existing service keeps running For the first two modes, specify a remote log directory and a Conda environment with TensorBoard installed. Stop a task before changing its mode in the details panel or under … → Edit task ."
+    "On a server tab, open TensorBoard → Add log directory . Choose a launch mode for each directory based on how long you want the service to run. Use case Mode After SSH disconnects Leave the server running overnight Persistent tmux TensorBoard stays on the server. Restore the tunnel before using its local URL Work only while connected, or use a host without tmux Direct SSH The service started by the client ends with the session Access a service that is already running Forward existing TensorBoard Forwarding stops and the existing service keeps running Switch modes in the list. Use the Launch mode selector under Instances . In a narrow window select the experiment name and pick Persistent tmux or Direct SSH in its details. A stopped task saves the selection immediately. For a managed service that is already running, review the restart prompt. RemoteAnything applies the new mode only after it verifies that the old service stopped. Cancelling or a failed stop keeps the original configuration. A restart interrupts this instance’s local link briefly. Training, event files and the other instances are unaffected. External services only support forwarding. The first two modes require a usable Conda environment and a log directory. On mobile , stop the service before switching."
   ],
   [
     "tensorboard.html#instances",
     "TensorBoard",
     "Manage multiple instances",
-    "Save a separate task for each log directory. Enter the Conda environment, then use Scan and preview to check the event files. Both ports can be automatic. Select Start , or check several tasks and click Start selected . Once the service and tunnel are ready, Open dashboard and Open TensorBoard become available. A forward-only task has no log directory, so it offers only the TensorBoard view. Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use Recent to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action. Direct SSH and persistent tmux running on one server, with both view buttons available for PPO Each server has its own tabs and instance list. Open dashboards appear on the left. Instances stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select Stop under Instances to end the service. Training logs stay intact."
+    "Save a separate task for each log directory. Enter the Conda environment, then use Scan and preview to check the event files. Both ports can be automatic. Select Start , or check several tasks and click Start selected . Once the service and tunnel are ready, Open dashboard and Open TensorBoard become available. A forward-only task has no log directory, so it offers only the TensorBoard view. Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use Recent to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action. Three independent launch modes on one server. The selected row shows its real ports, directory and PID below Each server has its own tabs and instance list. Open dashboards appear on the left. Instances stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select Stop under Instances to end the service. Training logs stay intact."
   ],
   [
     "tensorboard.html#recover",
@@ -147,13 +153,31 @@ window.sections = [
     "tensorboard.html#dashboard",
     "TensorBoard",
     "Dashboard",
-    "Select Open dashboard . Use the top-left selector to switch to another running directory on this server. Check directories and runs on the left to compare them. The dashboard reads scalar data directly from event files. Select Instances → Open TensorBoard for images, histograms and other plugins. Select rollout under collect to plot env_return and total_return together Double-click a run to edit its display name and color. Switch between step and elapsed time. Overlay raw samples, use EMA or a moving average, or apply PCHIP interpolation."
+    "Choose Open dashboard . Switch between running log directories on this server using the top-left selector. Choose experiments and tags on the left. Logs with mixed data open in a combined view. Use the type bar to isolate scalars, histograms, distributions, images, video, text, hyperparameters or audio. Drag the bottom Step slider to align the cards. Each card uses its latest observation at or before the cursor. At 14,850 a curve may show step 14,800 and the nearest earlier replay may be from 12,000. Cards display their actual sample positions. If a series has no earlier observation the card stays empty. Run metadata remains available throughout. Select Latest to resume following new events."
+  ],
+  [
+    "tensorboard.html#gallery",
+    "TensorBoard",
+    "Compare the two viewers",
+    "These screenshots use the same example log . The dashboard compares two selected runs. TensorBoard shows all three. Choose a view or select any screenshot to enlarge it. The dashboard aligns episode return, replay, gradient distribution and a heatmap by step TensorBoard groups the two return curves by prefix under Scalars Synchronized playback compares two trajectories above the selected scalar series TensorBoard Images shows an animated GIF per run with its own step slider The built-in parameter table and parallel coordinates. Selecting a row highlights a run and shows its notes TensorBoard HParams lists all three runs and their final scores, with tabs for parallel coordinates and a scatterplot matrix Synchronized playback. Open the comparison from a video card, choose two runs, and play or scrub the clip. The main Step slider chooses a sample. The playback control moves within the selected clip. Hyperparameters. Open the comparison from a hyperparameter card, switch the score column to a return or loss, inspect individual runs and export CSV. A final score logged at the end appears only when the cursor reaches that step. Other plugins. Select Open TensorBoard in the instance details to inspect plugins beyond the built-in dashboard. Both viewers use the same directory."
+  ],
+  [
+    "tensorboard.html#logging",
+    "TensorBoard",
+    "Log events from training code",
+    "Reproduce the screenshots. Download training_log.py and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required. python training_log.py ./demo/tf-logs Paste the printed absolute path into Add log directory . If you generated the logs locally, upload the directory before opening it on the server. Use the parent folder to see all three runs. A slash in a tag like collect/rollout/env_return defines a tree level. Instrument a training loop. Run this PyTorch example as written, then replace the generated arrays with your returns, gradients, images and audio. Share one increasing step counter across metrics, even when logging them at different intervals. from pathlib import Path import numpy as np from torch.utils.tensorboard import SummaryWriter run = Path(\"my-runs\") / \"ppo-seed-7\" rng = np.random.default_rng(7) with SummaryWriter(str(run)) as writer: for step in range(0, 1001, 100): score = float(1 - np.exp(-step / 300)) writer.add_scalar(\"collect/rollout/env_return\", score, step) writer.add_histogram(\"train/actor/gradients\", rng.normal(0, 1 - score / 2, 2048), step) if step % 500 == 0: rgb = rng.random((3, 64, 96), dtype=np.float32) writer.add_image(\"eval/map\", rgb, step, dataformats=\"CHW\") writer.add_text(\"eval/notes\", f\"score = {score:.3f}\", step) writer.flush() t = np.arange(16000) / 16000 writer.add_audio(\"eval/wave\", 0.2 * np.sin(2 * np.pi * 220 * t), step, sample_rate=16000) writer.add_hparams({\"lr\": 0.0003, \"seed\": 7}, {\"eval/final_return\": score}, run_name=\".\", global_step=step) Add a replay. Define the following function and call write_replay(writer, \"rollout.gif\", step) before the writer closes. The GIF must contain multiple frames. The complete example generates the frames as well. A file path or a separate MP4 does not embed the clip in an event. from pathlib import Path from tensorboard.compat.proto.summary_pb2 import Summary def write_replay(writer, gif_path, step): from PIL import Image with Image.open(gif_path) as clip: width, height = clip.size frame = Summary.Image(width=width, height=height, colorspace=3, encoded_image_string=Path(gif_path).read_bytes()) item = Summary.Value(tag=\"collect/rollout/episode_replay\", image=frame) writer.file_writer.add_summary(Summary(value=[item]), step) Event Dashboard TensorBoard add_scalar Compare curves, smooth and export values Scalars or Time Series add_histogram Current bins and distributions over time Histograms and Distributions add_image Compare images by step. The example uses CHW floats in the range 0–1 Images Animated GIF summary Replay and synchronized comparison Images add_audio WAV preview, here at 16 kHz mono Audio add_text Plain text and notes Text add_hparams Parameter table, metric, parallel coordinates and CSV HParams run_name=\".\" writes parameters into the same run folder as the metrics. Flush the writer regularly and close it when training finishes. Images and clips typically have a lower logging frequency than scalars."
+  ],
+  [
+    "tensorboard.html#mobile",
+    "TensorBoard",
+    "On phones and tablets",
+    "Open Training → 综合看板 , select runs and navigate through 指标树 . On small screens swipe the type selector horizontally. Use the replay and parameter cards to open larger views. For the original service, open the TensorBoard link tab. Stop any active service before choosing direct SSH or tmux. See Android and HarmonyOS or iPhone and iPad . Touchscreen dashboard, replay and parameter comparison using example logs and simulated touch input"
   ],
   [
     "tensorboard.html#filters",
     "TensorBoard",
     "Navigate the metric tree",
-    "Suppose a run logs collect/rollout/env_return , collect/rollout/total_return and collect/progress . Each slash adds a level to the metric tree. Action Result Select collect See all three metrics Select rollout See both return charts under that branch Select env_return Focus on one metric for the selected runs Check progress Add a progress chart to the current selection Click the disclosure arrow Expand or collapse a branch while keeping the same charts Search by full tag or leaf name. Selecting a branch during search displays its matching descendants. Clearing the query restores the previous tree layout. Large branches display up to 16 charts per page. Use the page controls to continue. Select Filters to hide the metric panel and Collapse sidebar for icon-only navigation. Both panels can be restored independently. Two charts using the full workspace with the filters and navigation collapsed"
+    "Suppose a run logs collect/rollout/env_return , collect/rollout/total_return and collect/progress . Each slash adds a level to the metric tree. Action Result Select collect See all three metrics Select rollout See both return charts under that branch Select env_return Focus on one metric for the selected runs Check progress Add a progress chart to the current selection Click the disclosure arrow Expand or collapse a branch while keeping the same charts Search by full tag or leaf name. Selecting a branch during search displays its matching descendants. Clearing the query restores the previous tree layout. Large branches display up to 16 charts per page. Use the page controls to continue. Select Filters to hide the metric panel and Collapse sidebar for icon-only navigation. Both panels can be restored independently. In the scalar view, double-click a run to edit its label and color. Choose step or elapsed time, overlay raw values and select EMA, moving average or PCHIP interpolation. Two charts using the full workspace with the filters and navigation collapsed"
   ],
   [
     "tensorboard.html#compare",
@@ -165,7 +189,7 @@ window.sections = [
     "tensorboard.html#cache",
     "TensorBoard",
     "Refresh, cache and traffic",
-    "Use Log settings for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth. Under Settings → Preferences → Training dashboard , the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling. A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept."
+    "Use Log settings for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth. Under Settings → Preferences → Training dashboard , the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling. A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept. Media is loaded on demand. The reader accepts media up to 5 MiB and individual mixed records up to 6 MiB. Desktop loads up to two previews concurrently, with a 52 MiB preview cache. Rapid seeks discard outdated requests. Leaving the dashboard pauses loading and releases idle previews. Long clips may be shortened. For missing media, check its size and encoding and compare with the original TensorBoard page."
   ],
   [
     "tensorboard.html#alerts",
@@ -225,7 +249,7 @@ window.sections = [
     "research.html#distributed",
     "Research tools",
     "Inspect distributed workers",
-    "Open Distributed and click Inspect ranks . Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields. For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check Process monitoring to confirm the job is running, then check which training fields the launcher sets. Check local workers by rank and visible GPU"
+    "Open Distributed and click Inspect ranks . Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields. For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check Process management to confirm the job is running, then check which training fields the launcher sets. Check local workers by rank and visible GPU"
   ],
   [
     "research.html#checkpoints",
@@ -252,28 +276,40 @@ window.sections = [
     "Enter remote image paths for the same scene in A and B, then click Preview . Leave B empty to view a single image. PNG, JPG, BMP and WebP images can each be up to 24 MiB and 16 megapixels, with a maximum side length of 16,384 pixels. In Side by side , both images zoom and pan together. Scroll over a detail to zoom around the pointer, then drag to pan. The footer shows pixel coordinates and colour at the pointer. Choose Swipe and move the slider to shift the divider. The viewer aligns image centres. Check dimensions and alignment before interpreting pixel differences. Click Fit to reset the view. Export PNG saves the visible comparison with the current zoom and divider position. Download the original files separately for full-resolution copies. Drag the divider to compare two point cloud images of the same scene"
   ],
   [
+    "processes.html#launch",
+    "Process management",
+    "Run Python or Bash scripts",
+    "Select a remote .py or .sh file, or enter its absolute path. Leave the working directory empty to use the script folder. Set the project root if the script expects dataset paths relative to it. Wait for remote detection. Only available launchers can be selected. Refresh after changing directories. If neither is available, check PATH in the remote terminal . For Python, select a detected interpreter or enter its absolute path. The probe checks for Conda, Mamba, Micromamba, uv, Poetry, pip and common virtual environment locations. Finding a package manager does not imply the project environment exists. The selected Python executable runs the script. Shell scripts run with Bash. Enter arguments such as --epochs 80 --run-name \"test 01\" . Pipes, redirects and command substitutions are not expanded here. Put more complex launch logic in your own Bash script. Choose whether to watch the new PID automatically. Run the script and check Launch history for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically. Starting train.py with a detected Conda environment, tmux and automatic monitoring Launcher After disconnecting SSH Output tmux The remote session stays alive Copy the attach command from details into the terminal. Press Ctrl+B, release, then D to detach nohup The script can continue in the background Standard output and error are discarded. Configure file logging in the script if needed Launch history keeps up to 64 entries for this session. A successful start does not predict whether training will finish. For early exits, check the arguments, interpreter, working directory and training logs. After a timeout refresh the process list before retrying."
+  ],
+  [
     "processes.html#gpu",
-    "Processes & tasks",
-    "Read the GPU process table",
-    "Filter Process monitor by PID or name. Refreshing the sample preserves the search and any rule being typed. Each PID appears once per server, even when it uses multiple GPUs. PID Name GPU IDs VRAM (MiB) RSS (MiB) 4491 python 1/2 444 / 462 3872 PID 4491 uses 444 MiB on GPU 1 and 462 MiB on GPU 2. The last column shows resident system memory (RSS). A dash indicates unavailable data. The table lists processes reported by the NVIDIA driver. Find CPU-only processes under Task manager → Process control ."
+    "Process management",
+    "Read the GPU table",
+    "Monitor groups GPUs by PID. Here the process uses 444 MiB on GPU 1 and 462 MiB on GPU 2. Host resident memory (RSS) appears once. PID Name GPUs GPU memory (MiB) RSS (MiB) 4491 python 1/2 444 / 462 3872 A dash means that no value was available. This table only includes processes reported by the NVIDIA driver. For CPU-only jobs use Processes ."
   ],
   [
     "processes.html#watch",
-    "Processes & tasks",
-    "Watch a training job",
-    "Double-click a row or select it and click Watch PID . You can also add a rule by process name, script name, PID or working directory. A directory rule includes subdirectories. Select a rule in the table and choose a time range at the top right. The charts stay empty until you add a rule. The first sample produces a single point. The left chart sums VRAM across GPUs for each process. The right chart tracks RSS. A flat line can mean stable allocations. Check the latest sample time, CPU and I/O activity to see whether work is progressing. Multiple watch rules and the selected process history Rules track processes owned by the SSH user. After the first match, PID and start time identify the original process. The client writes an exit to the server’s session log after two complete samples confirm it. Low activity, changing directory or a lost connection alone cannot establish an exit. Exits during a disconnect may go undetected. Each server supports 16 rules and up to 64 history series. Narrow a rule that matches over 256 processes. Removing a rule leaves the training job running."
+    "Process management",
+    "Watch a training process",
+    "Double-click a GPU process or select a row and watch its PID. You can also add rules by name, script, PID or remote working directory. Folder matching includes subdirectories. Pick a rule and time window. Charts remain empty until the first sample, which appears as a single point. The left chart sums GPU memory across cards per process. The right chart shows host RSS. If memory stays flat, check the last sample time, CPU and I/O to assess activity. Two watches and the selected process’s GPU memory and host RSS history Watches track processes owned by the current SSH user. After the first match, PID and start time identify the process. An exit is recorded after two complete samples confirm it. Low activity, a temporary disconnect or a directory change alone cannot trigger an exit. Exits during a disconnect may be missed. Each server supports 16 rules and up to 64 historical series. Narrow rules that match over 256 processes. Removing a rule leaves the process running."
   ],
   [
-    "processes.html#ports",
-    "Processes & tasks",
-    "Inspect or free a port",
-    "Open Task manager → Ports . Enter remote and local TCP ports in the table. Only port numbers are editable. Click Check ports at the bottom right to populate PID, name and working directory. Permissions can limit visibility. Double-click a valid directory to open it in file transfer. Port checks show remote and local listeners separately Freeing a port can terminate a process. Check the machine, PID and directory first. For a TensorBoard conflict, try changing the mapping . Stop a managed instance from its own task card."
+    "processes.html#list",
+    "Process management",
+    "Find a process and inspect details",
+    "In Processes , filter by PID, name or working directory. Start with your own processes. Selecting all users still respects server permissions. Double-click for copyable details. Long values wrap in their column, and longer lists scroll. Filter a process list and select a row to watch or stop it Process details keep the directory visible and can be copied"
   ],
   [
     "processes.html#end",
-    "Processes & tasks",
-    "Manage remote processes",
-    "Refresh the process list under Task manager → Process control . Filter your remote account’s processes by PID, name or directory. Select a row to add a watch. If you need to stop a job, save a checkpoint, request termination and review the confirmation. Force termination only if normal shutdown fails and you can accept data loss."
+    "Process management",
+    "Stop a process and authorize access",
+    "Save a checkpoint first. In Processes or Launch history , verify the server, user, PID and start time. Select End process and confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results. Stopping a verified, detached job group created by the client may stop its children as well. The client rechecks the target. It skips protected processes, reused PIDs and changed port owners. The panel reports success or failure. Failures also appear in the notification center . Refresh to confirm that the process has exited. Supported operations requiring extra privileges display the server and scope before proceeding. Cancel, or enter the remote user’s sudo password. A passwordless policy can accept an empty field. Authorization is limited to one request. The SSH login password is never reused automatically. Script launches and Git actions run as the current SSH user."
+  ],
+  [
+    "processes.html#ports",
+    "Process management",
+    "Inspect and release ports",
+    "In Ports , enter the remote and local TCP port numbers. You can leave one blank. Check to see the process name, PID and working directory. Double-click a readable folder to open it in File transfer . On mobile, the port check applies to the server. Local and remote listener information with example data Releasing a port attempts to stop its listener. Unsaved data may be lost. For a TensorBoard conflict, choose a different port first. Stop a managed TensorBoard from its instance row. Verify the owner, request a release and confirm. The client skips shared listeners and ambiguous or changed process identities. Run the check again to verify that the port is free."
   ],
   [
     "files.html#terminal",
@@ -327,7 +363,7 @@ window.sections = [
     "git-graph.html#graph",
     "Git Graph",
     "Read branches and merges",
-    "Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches. Selecting a commit on feat/amp shows changes to train.py below the sample graph Label Meaning HEAD → main The server working tree has main checked out origin/main A remote-tracking branch recorded on this server. It may lag behind the hosting service feat/amp The branch that introduced mixed precision in this example v0.4.0 A tag on the baseline commit"
+    "Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches. The graph marks main, feature and the v1 tag. The bottom pane shows the selected commit Label Meaning HEAD → main The server working tree has main checked out origin/main A remote-tracking branch recorded on this server. It may lag behind the hosting service feature A local branch for work in progress v1 A tag that identifies an earlier revision"
   ],
   [
     "git-graph.html#commits",
@@ -339,7 +375,25 @@ window.sections = [
     "git-graph.html#diff",
     "Git Graph",
     "Compare file changes",
-    "Select a commit to open Commit details . Click the copy icon beside the short hash to copy the full hash. Choose train.py on the left. The right pane shows old and new line numbers, red - lines for deletions and green + lines for additions. In the example, the training loop introduces torch.autocast . Select a merge commit and use Compare to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch. Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line."
+    "Select a commit to open Commit details . Click the copy icon beside the short hash to copy the full hash. Select a file on the left. The diff shows both sets of line numbers. Red - lines were removed and green + lines were added. Select a merge commit and use Compare to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch. Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line."
+  ],
+  [
+    "git-graph.html#write",
+    "Git Graph",
+    "Commit changes in the working tree",
+    "Every repository opens in Read-only mode. You can inspect commits, diffs, local changes and references. To edit the working copy on the SSH server, check the host and full directory, turn off Read-only , then allow changes. Only do this for repositories you trust. Git may run their hooks. Open Working tree in the bottom panel. Select a file to see the staged or unstaged diff. Stage adds changes to the next commit. Unstage takes them out. Both keep your edits on disk. Type a commit message and click Commit . Check the branch and staged files in the confirmation. A commit updates the repository on the server. Use Push separately to publish it. Check the result. If another user changed the same working copy, refresh and read the new diff before retrying. Restoring changes can discard unstaged edits. Choose a staged or unstaged file to review its diff before committing"
+  ],
+  [
+    "git-graph.html#refs",
+    "Git Graph",
+    "Branches, tags and synchronization",
+    "Select a target in Branches / tags . Switching branches changes files that a running experiment may use. Commit or stash edits before switching. Goal Actions Manage branches Create, switch, rename, merge into the current branch or delete a merged branch Mark a revision Create or delete a local tag. Cherry-pick and revert apply changes to the current branch Set work aside Stash changes. Apply keeps the stash and a successful pop removes it Synchronize Choose a remote. Fetch updates refs, pull requires a fast-forward and push targets the same branch name. There is no force push button The lower panel lists local branches and tags. Sync actions are disabled because this example has no remote For merge, cherry-pick or revert conflicts, check git status in the terminal before resolving or aborting the operation. Git uses the server's credentials for network commands. Local network access only checks public branches."
+  ],
+  [
+    "git-graph.html#terminal",
+    "Git Graph",
+    "Use a terminal in the repository",
+    "After allowing changes, open Terminal in the bottom panel. On desktop a dedicated SSH terminal starts at the repository root. Type git sta and press Tab to complete a command. After git add src/ , use Tab to complete paths. Use the panel size control for a larger terminal, or switch back to commit details. Finish foreground work before turning read-only back on. Doing so closes this terminal. Read-only applies to Git Graph. It does not control the separate Terminal page, other SSH sessions or completed changes. On mobile, check the existing terminal for active tasks before sending the prefilled command to change directory."
   ],
   [
     "git-graph.html#watch",
@@ -357,7 +411,7 @@ window.sections = [
     "git-graph.html#refresh",
     "Git Graph",
     "Refresh and read-only access",
-    "Refresh rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs fetch , pull or push or switches the checked-out branch. The graph omits uncommitted changes. To see training curves, select an event directory separately in TensorBoard ."
+    "Refresh reads the history already present on the server. Filtering branches only changes the view. Fetch, pull, push and checkout require explicit actions after you disable read-only. Check the permission again if you switch repositories or reconnect. The graph omits uncommitted changes. To see training curves, select an event directory separately in TensorBoard ."
   ],
   [
     "git-graph.html#errors",
@@ -387,7 +441,7 @@ window.sections = [
     "mobile.html#install",
     "Android & HarmonyOS",
     "Install and connect",
-    "Download the Android debug APK · SHA-256 The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading. Download the unsigned HarmonyOS ARM64 HAP · Checksums · Build instructions The package targets HarmonyOS 5.1 API 18. Sign it with a developer certificate and device profile before installation. Physical device verification is pending. The mobile interface uses Chinese labels. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
+    "Download the Android debug APK · SHA-256 The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading. HarmonyOS ARM64 Unsigned HAP · Unsigned APP (ZIP) · DevEco project and both packages · Checksums Targeted at HarmonyOS 5.1 API 18. Extract the archive and open DevEcoProject in DevEco Studio. Configure your own application identity and signing credentials, then use debug signing for device tests. Build a release-signed APP and follow the Huawei upload guide before distribution. Neither unsigned package is ready for store submission. On Servers (服务器) , tap ＋ . Enter the host, SSH port and username separately. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text."
   ],
   [
     "mobile.html#fingerprint",
@@ -405,13 +459,13 @@ window.sections = [
     "mobile.html#training",
     "Android & HarmonyOS",
     "View training logs",
-    "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. Open collect and then rollout to see that branch, select a leaf for a single metric, or tap 上一级 to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory. TensorBoard link (TensorBoard 链接) starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as http://127.0.0.1:16006/ . Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap Stop (停止) when finished. Other apps on the phone may also be able to reach the local port. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
+    "Open Training (训练) and enter the absolute path on the server, such as /home/train/project/tf-logs . Built-in charts (内置看板) read new scalar events about every ten seconds. Open collect and then rollout to see that branch, select a leaf for a single metric, or tap 上一级 to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory. 综合看板 links curves, images, text, distributions and audio by run, metric and step. Open the replay or hyperparameter card for details. Compare views and sample code . TensorBoard 链接 starts TensorBoard on the server. Enter the Conda environment, choose SSH direct or persistent tmux and leave ports empty for automatic allocation. Once ready, open the phone's loopback URL in a browser. Other apps on the device may be able to reach that port. Direct mode ends with the session. For tmux, reconnect to the same server, log directory and mode to recover the service. To change modes on mobile, stop the service first and then start it in the new mode. If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find tensorboard or conda and whether the remote port is available."
   ],
   [
     "mobile.html#tools",
     "Android & HarmonyOS",
     "Terminal and files",
-    "The terminal supports line input, arrow keys and Ctrl+C. Full-screen terminal programs may render incorrectly. Android also offers process, port, Conda environment and read-only Git history views under More (更多) . File transfers require SFTP on the server. On Android, browse a remote folder, tap a file to download it or tap Upload (上传) to select a local file. Long-press an entry to use its path for training logs. On HarmonyOS, enter the full remote filename before choosing a direction. Choose a new name if the destination exists. Check for partial files after an interrupted transfer."
+    "Use the terminal for line input, arrow keys and Ctrl+C. Full-screen programs may render incompletely. Under 更多 → 进程管理 , detect background tools and Python environments, choose a script and decide whether to monitor it. Before releasing a port, verify the PID, account and directory. If an action needs elevated rights, enter a one-time credential in the native prompt or cancel. Under 更多 → Git Graph , enter the working directory. Verify the repository before leaving read-only mode. When switching to the terminal, check its foreground task and the prefilled command before sending it. Compact windows prioritize readings and frequent actions. Enlarge the window or rotate the device to read detailed tables or side-by-side charts. System suspension can pause sampling, tunnels and alerts. Launching a script, inspecting a port and reviewing Git history in simulated touch layouts File transfers require SFTP on the server. On Android, browse a remote folder, tap a file to download it or tap Upload (上传) to select a local file. Long-press an entry to use its path for training logs. On HarmonyOS, enter the full remote filename before choosing a direction. Choose a new name if the destination exists. Check for partial files after an interrupted transfer."
   ],
   [
     "apple.html#build",
@@ -423,7 +477,7 @@ window.sections = [
     "apple.html#source",
     "iPhone & iPad",
     "Build from source",
-    "For device testing, download the full project and configure signing in Xcode. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
+    "For device testing, download the full project and configure signing in Xcode. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files. In the demo you can use 标量曲线 (scalar charts). The rich dashboard, process management and Git workspace need a live SSH session, so the demo hides those entries. Return to the server list and connect to try them."
   ],
   [
     "apple.html#connect",
@@ -441,13 +495,13 @@ window.sections = [
     "apple.html#training",
     "iPhone & iPad",
     "Compare training runs",
-    "In Training (训练看板) , tap 添加日志目录 and enter a remote path such as /home/train/project/tf-logs . Enable 包含子目录 to include nested runs. Tap 开始同步 . Dashboard (内置看板) reads event files directly. Choose up to five runs. Open collect and then rollout to see the metrics in one branch. Select a leaf to focus on one tag, or tap 上一级 to move up a level. Drag on a chart to inspect the sample nearest to a step. Dashboard settings (看板设置) lets you overlay raw values and adjust exponential smoothing. Tap 原始记录 to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once. Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap 导出图片 to open the system share sheet. Markup leaves the original event logs intact. Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row. Training dashboard in iPad Simulator with demo data"
+    "After connecting over SSH, tap 综合看板 above the scalar charts to link metric types by step and explore replay or hyperparameters. Swipe the type bar on a narrow screen or expand the window on iPad. Compare the views and try sample code . In Training (训练看板) , tap 添加日志目录 and enter a remote path such as /home/train/project/tf-logs . Enable 包含子目录 to include nested runs. Tap 开始同步 . Scalar charts (标量曲线) read event files directly. Choose up to five runs. Open collect and then rollout to see the metrics in one branch. Select a leaf to focus on one tag, or tap 上一级 to move up a level. Drag on a chart to inspect the sample nearest to a step. Dashboard settings (看板设置) lets you overlay raw values and adjust exponential smoothing. Tap 原始记录 to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once. Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap 导出图片 to open the system share sheet. Markup leaves the original event logs intact. Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar to switch tools and compare charts side by side. A group with a single metric uses the full row. Training dashboard in iPad Simulator with demo data"
   ],
   [
     "apple.html#link",
     "iPhone & iPad",
     "Open TensorBoard in the browser",
-    "Select TensorBoard 链接 . Enter a remote Conda environment, or leave it blank to use tensorboard from the SSH environment. Specify the remote and local ports, or leave them blank for automatic selection. Tap 启动并转发 , wait for the loopback URL and tap 在浏览器中打开 . Keep the app in the foreground. Other apps on the device may be able to access the local port. Tap 停止转发 before switching log directories."
+    "Select TensorBoard 链接 and choose SSH direct or persistent tmux. Specify the Conda environment or leave it empty to use tensorboard from the SSH session. Specify the remote and local ports, or leave them blank for automatic selection. Tap 启动并转发 , wait for the loopback URL and tap 在浏览器中打开 . Keep the app active while browsing. Direct mode ends with the session. Reconnect to the same directory to recover a tmux service after a disconnect. Other apps may reach the local port. Tap 停止转发 before changing modes or to stop the service."
   ],
   [
     "apple.html#activity",
@@ -465,7 +519,7 @@ window.sections = [
     "apple.html#tools",
     "iPhone & iPad",
     "More tools and notifications",
-    "Open More (更多) to inspect your processes, GPU memory, listening ports and Conda environments. Under Git Graph , enter a remote repository path and tap 打开 to read the history already on the server. Tap the bell to open 通知中心 . Open a message to mark it read or choose 全部已读 . This list keeps up to 80 messages from the current session. To receive system notifications, enable 允许系统通知 under 更多 and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts. iPhone Simulator with demo data. SSH terminal, remote files and notifications"
+    "In 更多 → 进程管理 , launch or watch scripts, check a PID, stop a process and inspect ports. Git Graph opens read-only. Allow changes to edit the working tree. See the mobile layout . Tap the bell to open 通知中心 . Open a message to mark it read or choose 全部已读 . This list keeps up to 80 messages from the current session. To receive system notifications, enable 允许系统通知 under 更多 and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts. iPhone Simulator with demo data. SSH terminal, remote files and notifications"
   ],
   [
     "settings.html#language",
@@ -537,7 +591,7 @@ window.sections = [
     "settings.html#events",
     "Settings, tray & logs",
     "Notification categories and quiet hours",
-    "In Settings → Preferences → Notifications , choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running. Resource alerts uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure metric alerts by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut."
+    "After a remote operation, check its success or failure on the current panel. Failed process, port and Git actions also appear in the notification center. Open the bell to review the cause. Canceling a confirmation leaves the action unexecuted. In Settings → Preferences → Notifications , choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running. Resource alerts uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure metric alerts by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut."
   ],
   [
     "help.html#ssh",

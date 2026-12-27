@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## Build from source {#source}
 
-For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.7.0) and configure signing in Xcode.
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.8.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
@@ -33,7 +33,7 @@ open RemoteAnything.xcodeproj
 3. Select the **RemoteAnything** scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add `-demo` under **Edit Scheme → Run → Arguments** and run the app. Disable this argument and relaunch before connecting to your server.
 4. To run on a physical device, assign **RemoteAnything** and **Monitor** to the same development team and set a unique `APP_ID` in the project. The app uses that identifier and the extension adds `.monitor`. Run `xcodegen generate` again after editing `project.yml`.
 
-You can also launch the app and tap **查看演示数据** on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files.
+You can also launch the app and tap **查看演示数据** on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files. In the demo you can use **标量曲线** (scalar charts). The rich dashboard, process management and Git workspace need a live SSH session, so the demo hides those entries. Return to the server list and connect to try them.
 
 ## Add an SSH server {#connect}
 
@@ -54,9 +54,11 @@ Tap **空闲** to adjust alerts. The default rule requires at most 5% utilizatio
 
 ## Compare training runs {#training}
 
+After connecting over SSH, tap **综合看板** above the scalar charts to link metric types by step and explore replay or hyperparameters. Swipe the type bar on a narrow screen or expand the window on iPad. [Compare the views and try sample code](tensorboard.html#gallery).
+
 In **Training (训练看板)**, tap **添加日志目录** and enter a remote path such as `/home/train/project/tf-logs`. Enable **包含子目录** to include nested runs. Tap **开始同步**.
 
-- **Dashboard (内置看板)** reads event files directly. Choose up to five runs. Open `collect` and then `rollout` to see the metrics in one branch. Select a leaf to focus on one tag, or tap **上一级** to move up a level. Drag on a chart to inspect the sample nearest to a step.
+- **Scalar charts (标量曲线)** read event files directly. Choose up to five runs. Open `collect` and then `rollout` to see the metrics in one branch. Select a leaf to focus on one tag, or tap **上一级** to move up a level. Drag on a chart to inspect the sample nearest to a step.
 - **Dashboard settings (看板设置)** lets you overlay raw values and adjust exponential smoothing. Tap **原始记录** to check extrema. Each connection keeps up to 128 series and 80,000 points. Statistics cover only the retained samples. After a memory warning each session trims its history to at most 16,000 training points and 60 resource snapshots. A maximum of two sessions can read and decode training logs at once.
 
 Tap the pencil below a chart to freeze the current view. Mark up the image with a finger or Apple Pencil, then tap **导出图片** to open the system share sheet. Markup leaves the original event logs intact.
@@ -67,9 +69,9 @@ Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar t
 
 ## Open TensorBoard in the browser {#link}
 
-1. Select **TensorBoard 链接**. Enter a remote Conda environment, or leave it blank to use `tensorboard` from the SSH environment.
+1. Select **TensorBoard 链接** and choose SSH direct or persistent tmux. Specify the Conda environment or leave it empty to use `tensorboard` from the SSH session.
 2. Specify the remote and local ports, or leave them blank for automatic selection. Tap **启动并转发**, wait for the loopback URL and tap **在浏览器中打开**.
-3. Keep the app in the foreground. Other apps on the device may be able to access the local port. Tap **停止转发** before switching log directories.
+3. Keep the app active while browsing. Direct mode ends with the session. Reconnect to the same directory to recover a tmux service after a disconnect. Other apps may reach the local port. Tap **停止转发** before changing modes or to stop the service.
 
 ## Lock Screen and Dynamic Island {#activity}
 
@@ -91,7 +93,7 @@ Opening a document from Files in RemoteAnything prompts you to confirm the serve
 
 ## More tools and notifications {#tools}
 
-- Open **More (更多)** to inspect your processes, GPU memory, listening ports and Conda environments. Under **Git Graph**, enter a remote repository path and tap **打开** to read the history already on the server.
+- In **更多 → 进程管理**, launch or watch scripts, check a PID, stop a process and inspect ports. **Git Graph** opens read-only. Allow changes to edit the working tree. See the [mobile layout](mobile.html#tools).
 - Tap the bell to open **通知中心**. Open a message to mark it read or choose **全部已读**. This list keeps up to 80 messages from the current session. To receive system notifications, enable **允许系统通知** under **更多** and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts.
 
 ![iPhone Simulator with demo data. SSH terminal, remote files and notifications](shot:apple-tools)

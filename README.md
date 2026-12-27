@@ -1,8 +1,8 @@
 # RemoteAnything 文档
 
-[中文手册](https://superexpertdoctor.github.io/RemoteAnything.github.io/) · [English documentation](https://superexpertdoctor.github.io/RemoteAnything.github.io/en/) · [应用源码](https://github.com/SuperExpertDoctor/RemoteAnything) · [下载 v1.7.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0)
+[中文手册](https://superexpertdoctor.github.io/RemoteAnything.github.io/) · [English documentation](https://superexpertdoctor.github.io/RemoteAnything.github.io/en/) · [应用源码](https://github.com/SuperExpertDoctor/RemoteAnything) · [下载 v1.8.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0)
 
-本手册对应 RemoteAnything v1.7.0。查看 [TensorBoard 多实例与指标树](https://superexpertdoctor.github.io/RemoteAnything.github.io/tensorboard.html)、[进程监视](https://superexpertdoctor.github.io/RemoteAnything.github.io/processes.html)、[Android 与鸿蒙](https://superexpertdoctor.github.io/RemoteAnything.github.io/mobile.html) 和 [iPhone 与 iPad](https://superexpertdoctor.github.io/RemoteAnything.github.io/apple.html)。桌面截图使用演示数据。移动端发行文件供测试使用，IPA 和 HAP 需要自行签名。
+本手册对应 RemoteAnything v1.8.0。查看 [两种 TensorBoard 视图](https://superexpertdoctor.github.io/RemoteAnything.github.io/tensorboard.html#gallery)、[指标示例代码](https://superexpertdoctor.github.io/RemoteAnything.github.io/tensorboard.html#logging)、[Git 工作区](https://superexpertdoctor.github.io/RemoteAnything.github.io/git-graph.html#write)、[进程管理](https://superexpertdoctor.github.io/RemoteAnything.github.io/processes.html)、[Android 与鸿蒙](https://superexpertdoctor.github.io/RemoteAnything.github.io/mobile.html) 和 [iPhone 与 iPad](https://superexpertdoctor.github.io/RemoteAnything.github.io/apple.html)。手册使用示例训练日志，提供内置看板与原版 TensorBoard 对照，手机端综合看板在模拟触屏环境中截取。移动端发行文件供测试使用。鸿蒙提供 DevEco 工程，APP、HAP 和 iOS IPA 均需自行签名。
 
 ## 维护文档
 

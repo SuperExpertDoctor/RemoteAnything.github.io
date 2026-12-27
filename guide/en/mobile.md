@@ -6,9 +6,9 @@ Using an Apple device? See [iPhone and iPad](apple.html) for source builds and L
 
 The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading.
 
-[Download the unsigned HarmonyOS ARM64 HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [Checksums](release:SHA256SUMS-mobile.txt) · [Build instructions](https://github.com/SuperExpertDoctor/RemoteAnything/blob/main/src/mobile/README.md#构建-harmonyos)
+**HarmonyOS ARM64**　[Unsigned HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [Unsigned APP (ZIP)](release:RemoteAnything-HarmonyOS-arm64-unsigned-APP.zip) · [DevEco project and both packages](release:Harmony-RemoteAything.zip) · [Checksums](release:SHA256SUMS-mobile.txt)
 
-The package targets HarmonyOS 5.1 API 18. Sign it with a developer certificate and device profile before installation. Physical device verification is pending. The mobile interface uses Chinese labels.
+Targeted at HarmonyOS 5.1 API 18. Extract the archive and open `DevEcoProject` in DevEco Studio. Configure your own application identity and signing credentials, then use debug signing for device tests. Build a release-signed APP and follow the [Huawei upload guide](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/agc-help-release-app-upload-pkg-0000002277983368) before distribution. Neither unsigned package is ready for store submission.
 
 1. On **Servers (服务器)**, tap **＋**. Enter the host, SSH port and username separately.
 2. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu.
@@ -47,12 +47,20 @@ The default idle rule requires at most 5% GPU utilization and 1024 MiB of used G
 Open **Training (训练)** and enter the absolute path on the server, such as `/home/train/project/tf-logs`.
 
 - **Built-in charts (内置看板)** read new scalar events about every ten seconds. Open `collect` and then `rollout` to see that branch, select a leaf for a single metric, or tap **上一级** to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory.
-- **TensorBoard link (TensorBoard 链接)** starts TensorBoard on the server, optionally in a named Conda environment. SSH forwards it to a phone-local URL such as `http://127.0.0.1:16006/`. Wait for startup, then open it in the browser. Android offers custom ports. HarmonyOS uses remote port 6006. Keep SSH connected and tap **Stop (停止)** when finished. Other apps on the phone may also be able to reach the local port.
+- **综合看板** links curves, images, text, distributions and audio by run, metric and step. Open the replay or hyperparameter card for details. [Compare views and sample code](tensorboard.html#gallery).
+- **TensorBoard 链接** starts TensorBoard on the server. Enter the Conda environment, choose SSH direct or persistent tmux and leave ports empty for automatic allocation. Once ready, open the phone's loopback URL in a browser. Other apps on the device may be able to reach that port.
+- Direct mode ends with the session. For tmux, reconnect to the same server, log directory and mode to recover the service. To change modes on mobile, stop the service first and then start it in the new mode.
 
 If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find `tensorboard` or `conda` and whether the remote port is available.
 
 ## Terminal and files {#tools}
 
-The terminal supports line input, arrow keys and Ctrl+C. Full-screen terminal programs may render incorrectly. Android also offers process, port, Conda environment and read-only Git history views under **More (更多)**.
+Use the terminal for line input, arrow keys and Ctrl+C. Full-screen programs may render incompletely.
+
+- Under **更多 → 进程管理**, detect background tools and Python environments, choose a script and decide whether to monitor it. Before releasing a port, verify the PID, account and directory. If an action needs elevated rights, enter a one-time credential in the native prompt or cancel.
+- Under **更多 → Git Graph**, enter the working directory. Verify the repository before leaving read-only mode. When switching to the terminal, check its foreground task and the prefilled command before sending it.
+- Compact windows prioritize readings and frequent actions. Enlarge the window or rotate the device to read detailed tables or side-by-side charts. System suspension can pause sampling, tunnels and alerts.
+
+![Launching a script, inspecting a port and reviewing Git history in simulated touch layouts](shot:lab-tools)
 
 File transfers require SFTP on the server. On Android, browse a remote folder, tap a file to download it or tap **Upload (上传)** to select a local file. Long-press an entry to use its path for training logs. On HarmonyOS, enter the full remote filename before choosing a direction. Choose a new name if the destination exists. Check for partial files after an interrupted transfer.

@@ -114,6 +114,8 @@ Default limits are 512 MiB total, confirmation above 50 MiB per file and a 24-ho
 
 ## Notification categories and quiet hours {#events}
 
+After a remote operation, check its success or failure on the current panel. Failed process, port and Git actions also appear in the notification center. Open the bell to review the cause. Canceling a confirmation leaves the action unexecuted.
+
 In **Settings → Preferences → Notifications**, choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running.
 
 **Resource alerts** uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure [metric alerts](tensorboard.html#alerts) by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut.

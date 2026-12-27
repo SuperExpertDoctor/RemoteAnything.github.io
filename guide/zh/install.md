@@ -64,5 +64,5 @@ sha256sum RemoteAnything-amd64.deb
 
 ## 移动端 {#mobile}
 
-- [Android 与鸿蒙](mobile.html#install) 提供 Android 调试版 APK、ARM64 未签名 HAP、校验值及安装步骤。
+- [Android 与鸿蒙](mobile.html#install) 提供 Android 调试版 APK、鸿蒙 ARM64 未签名 HAP 和 APP、可签名工程、校验值及安装步骤。
 - [iPhone 与 iPad](apple.html#build) 提供 ARM64 未签名 IPA、模拟器构建和签名步骤。

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TensorBoard · RemoteAnything Docs</title>
-<meta name="description" content="Start services on a server, switch dashboard tabs and compare curves by metric branch.">
+<meta name="description" content="Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=8a28e45f62">
+<link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=99362ba9f6"></script>
-<script defer src="../assets/app.js?v=d334137341"></script>
+<script defer src="search.js?v=74cef92249"></script>
+<script defer src="../assets/app.js?v=eff23a59ac"></script>
 <link rel="stylesheet" href="../assets/metric-demo.css?v=9b2a3a0416">
 <script defer src="../assets/metric-demo.js?v=b9dfac543e"></script>
 </head>
@@ -34,7 +34,7 @@
 <h2>Workspace</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
 <a href="tensorboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>Research tools</a>
-<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Process management</a>
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 <a href="git-graph.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
@@ -43,7 +43,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.7.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.8.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -52,7 +52,7 @@
 <div class="heading">
 <div class="eyebrow">Workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>TensorBoard</h1>
-<p>Start services on a server, switch dashboard tabs and compare curves by metric branch.</p>
+<p>Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard.</p>
 <div class="actions">
 <a class="primary" href="#filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>Try the metric tree</a>
 <a href="#browser">Choose a browser</a>
@@ -61,11 +61,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
+<div class="outline"><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
 <article>
 <h2 id="mode">Choose a launch mode</h2>
 <p>On a server tab, open <strong>TensorBoard → Add log directory</strong>. Choose a launch mode for each directory based on how long you want the service to run.</p>
@@ -95,14 +95,15 @@
 </tr>
 </tbody>
 </table></div>
-<p>For the first two modes, specify a remote log directory and a Conda environment with TensorBoard installed. Stop a task before changing its mode in the details panel or under <strong>… → Edit task</strong>.</p>
+<p><strong>Switch modes in the list.</strong> Use the <strong>Launch mode</strong> selector under <strong>Instances</strong>. In a narrow window select the experiment name and pick <strong>Persistent tmux</strong> or <strong>Direct SSH</strong> in its details. A stopped task saves the selection immediately. For a managed service that is already running, review the restart prompt. RemoteAnything applies the new mode only after it verifies that the old service stopped. Cancelling or a failed stop keeps the original configuration.</p>
+<p>A restart interrupts this instance’s local link briefly. Training, event files and the other instances are unaffected. External services only support forwarding. The first two modes require a usable Conda environment and a log directory. On <a href="#mobile">mobile</a>, stop the service before switching.</p>
 <h2 id="instances">Manage multiple instances</h2>
 <ol>
 <li>Save a separate task for each log directory. Enter the Conda environment, then use <strong>Scan and preview</strong> to check the event files. Both ports can be automatic.</li>
 <li>Select <strong>Start</strong>, or check several tasks and click <strong>Start selected</strong>. Once the service and tunnel are ready, <strong>Open dashboard</strong> and <strong>Open TensorBoard</strong> become available. A forward-only task has no log directory, so it offers only the TensorBoard view.</li>
 <li>Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use <strong>Recent</strong> to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action.</li>
 </ol>
-<figure><a class="zoom" href="../assets/en-board.webp?v=f4871d5f0f"><img src="../assets/en-board.webp?v=f4871d5f0f" width="1440" height="920" loading="lazy" decoding="async" alt="Direct SSH and persistent tmux running on one server, with both view buttons available for PPO"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Direct SSH and persistent tmux running on one server, with both view buttons available for PPO</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-board.webp?v=b914831073"><img src="../assets/en-board.webp?v=b914831073" width="1440" height="876" loading="lazy" decoding="async" alt="Three independent launch modes on one server. The selected row shows its real ports, directory and PID below"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Three independent launch modes on one server. The selected row shows its real ports, directory and PID below</figcaption></figure>
 <p>Each server has its own tabs and instance list. Open dashboards appear on the left. <strong>Instances</strong> stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select <strong>Stop</strong> under <strong>Instances</strong> to end the service. Training logs stay intact.</p>
 <h2 id="recover">Recover after an interruption</h2>
 <p>After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. If a different program owns the service, you can choose to forward it.</p>
@@ -142,9 +143,120 @@
 <figure><a class="zoom" href="../assets/en-embedded.webp?v=d0f49c9a75"><img src="../assets/en-embedded.webp?v=d0f49c9a75" width="1536" height="952" loading="lazy" decoding="async" alt="The dashboard and the original TensorBoard open in two tabs on the left. Instances stays on the right. The charts use test data."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The dashboard and the original TensorBoard open in two tabs on the left. Instances stays on the right. The charts use test data.</figcaption></figure>
 <p>The in-app browser opens TensorBoard in a dedicated tab and restricts network access to that task’s loopback port. Copy the local URL to a desktop browser if you need file downloads or external links.</p>
 <h2 id="dashboard">Dashboard</h2>
-<p>Select <strong>Open dashboard</strong>. Use the top-left selector to switch to another running directory on this server. Check directories and runs on the left to compare them. The dashboard reads scalar data directly from event files. Select <strong>Instances → Open TensorBoard</strong> for images, histograms and other plugins.</p>
-<figure><a class="zoom" href="../assets/en-studio.webp?v=94704af6db"><img src="../assets/en-studio.webp?v=94704af6db" width="1440" height="928" loading="lazy" decoding="async" alt="Select rollout under collect to plot env_return and total_return together"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Select rollout under collect to plot env_return and total_return together</figcaption></figure>
-<p>Double-click a run to edit its display name and color. Switch between step and elapsed time. Overlay raw samples, use EMA or a moving average, or apply PCHIP interpolation.</p>
+<p>Choose <strong>Open dashboard</strong>. Switch between running log directories on this server using the top-left selector. Choose experiments and tags on the left. Logs with mixed data open in a combined view. Use the type bar to isolate scalars, histograms, distributions, images, video, text, hyperparameters or audio.</p>
+<p>Drag the bottom <strong>Step</strong> slider to align the cards. Each card uses its latest observation at or before the cursor. At 14,850 a curve may show step 14,800 and the nearest earlier replay may be from 12,000. Cards display their actual sample positions. If a series has no earlier observation the card stays empty. Run metadata remains available throughout. Select <strong>Latest</strong> to resume following new events.</p>
+<h2 id="gallery">Compare the two viewers</h2>
+<p>These screenshots use the same <a href="#logging">example log</a>. The dashboard compares two selected runs. TensorBoard shows all three. Choose a view or select any screenshot to enlarge it.</p>
+<div class="metric-views">
+<figure><a class="zoom" href="../assets/en-rich-board.webp?v=58dce561f6"><img src="../assets/en-rich-board.webp?v=58dce561f6" width="1540" height="1010" loading="lazy" decoding="async" alt="The dashboard aligns episode return, replay, gradient distribution and a heatmap by step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The dashboard aligns episode return, replay, gradient distribution and a heatmap by step</figcaption></figure>
+<figure><a class="zoom" href="../assets/lab-web-scalars.webp?v=e6f366b716"><img src="../assets/lab-web-scalars.webp?v=e6f366b716" width="1350" height="775" loading="lazy" decoding="async" alt="TensorBoard groups the two return curves by prefix under Scalars"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>TensorBoard groups the two return curves by prefix under Scalars</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-replay.webp?v=8f4e37eef6"><img src="../assets/en-replay.webp?v=8f4e37eef6" width="1100" height="805" loading="lazy" decoding="async" alt="Synchronized playback compares two trajectories above the selected scalar series"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Synchronized playback compares two trajectories above the selected scalar series</figcaption></figure>
+<figure><a class="zoom" href="../assets/lab-web-images.webp?v=86d79c86a2"><img src="../assets/lab-web-images.webp?v=86d79c86a2" width="1350" height="775" loading="lazy" decoding="async" alt="TensorBoard Images shows an animated GIF per run with its own step slider"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>TensorBoard Images shows an animated GIF per run with its own step slider</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-hparams.webp?v=5e2d2180ba"><img src="../assets/en-hparams.webp?v=5e2d2180ba" width="1100" height="805" loading="lazy" decoding="async" alt="The built-in parameter table and parallel coordinates. Selecting a row highlights a run and shows its notes"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The built-in parameter table and parallel coordinates. Selecting a row highlights a run and shows its notes</figcaption></figure>
+<figure><a class="zoom" href="../assets/lab-web-hparams.webp?v=b3426e330c"><img src="../assets/lab-web-hparams.webp?v=b3426e330c" width="1350" height="775" loading="lazy" decoding="async" alt="TensorBoard HParams lists all three runs and their final scores, with tabs for parallel coordinates and a scatterplot matrix"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>TensorBoard HParams lists all three runs and their final scores, with tabs for parallel coordinates and a scatterplot matrix</figcaption></figure>
+</div>
+
+<ul>
+<li><strong>Synchronized playback.</strong> Open the comparison from a video card, choose two runs, and play or scrub the clip. The main Step slider chooses a sample. The playback control moves within the selected clip.</li>
+<li><strong>Hyperparameters.</strong> Open the comparison from a hyperparameter card, switch the score column to a return or loss, inspect individual runs and export CSV. A final score logged at the end appears only when the cursor reaches that step.</li>
+<li><strong>Other plugins.</strong> Select <strong>Open TensorBoard</strong> in the instance details to inspect plugins beyond the built-in dashboard. Both viewers use the same directory.</li>
+</ul>
+<h2 id="logging">Log events from training code</h2>
+<p><strong>Reproduce the screenshots.</strong> Download <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.8.0/src/examples/training_log.py">training_log.py</a> and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.</p>
+<pre><code class="language-sh">python training_log.py ./demo/tf-logs
+</code></pre>
+<p>Paste the printed absolute path into <strong>Add log directory</strong>. If you generated the logs locally, <a href="files.html#transfer">upload the directory</a> before opening it on the server. Use the parent folder to see all three runs. A slash in a tag like <code>collect/rollout/env_return</code> defines a tree level.</p>
+<p><strong>Instrument a training loop.</strong> Run this PyTorch example as written, then replace the generated arrays with your returns, gradients, images and audio. Share one increasing step counter across metrics, even when logging them at different intervals.</p>
+<pre><code class="language-python">from pathlib import Path
+
+import numpy as np
+from torch.utils.tensorboard import SummaryWriter
+
+run = Path(&quot;my-runs&quot;) / &quot;ppo-seed-7&quot;
+rng = np.random.default_rng(7)
+with SummaryWriter(str(run)) as writer:
+    for step in range(0, 1001, 100):
+        score = float(1 - np.exp(-step / 300))
+        writer.add_scalar(&quot;collect/rollout/env_return&quot;, score, step)
+        writer.add_histogram(&quot;train/actor/gradients&quot;,
+                             rng.normal(0, 1 - score / 2, 2048), step)
+        if step % 500 == 0:
+            rgb = rng.random((3, 64, 96), dtype=np.float32)
+            writer.add_image(&quot;eval/map&quot;, rgb, step, dataformats=&quot;CHW&quot;)
+            writer.add_text(&quot;eval/notes&quot;, f&quot;score = {score:.3f}&quot;, step)
+            writer.flush()
+
+    t = np.arange(16000) / 16000
+    writer.add_audio(&quot;eval/wave&quot;, 0.2 * np.sin(2 * np.pi * 220 * t),
+                     step, sample_rate=16000)
+    writer.add_hparams({&quot;lr&quot;: 0.0003, &quot;seed&quot;: 7},
+                       {&quot;eval/final_return&quot;: score},
+                       run_name=&quot;.&quot;, global_step=step)
+</code></pre>
+<p><strong>Add a replay.</strong> Define the following function and call <code>write_replay(writer, "rollout.gif", step)</code> before the writer closes. The GIF must contain multiple frames. The complete example generates the frames as well. A file path or a separate MP4 does not embed the clip in an event.</p>
+<pre><code class="language-python">from pathlib import Path
+from tensorboard.compat.proto.summary_pb2 import Summary
+
+def write_replay(writer, gif_path, step):
+    from PIL import Image
+
+    with Image.open(gif_path) as clip:
+        width, height = clip.size
+    frame = Summary.Image(width=width, height=height, colorspace=3,
+                          encoded_image_string=Path(gif_path).read_bytes())
+    item = Summary.Value(tag=&quot;collect/rollout/episode_replay&quot;, image=frame)
+    writer.file_writer.add_summary(Summary(value=[item]), step)
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Dashboard</th>
+<th>TensorBoard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_scalar</code></td>
+<td>Compare curves, smooth and export values</td>
+<td>Scalars or Time Series</td>
+</tr>
+<tr>
+<td><code>add_histogram</code></td>
+<td>Current bins and distributions over time</td>
+<td>Histograms and Distributions</td>
+</tr>
+<tr>
+<td><code>add_image</code></td>
+<td>Compare images by step. The example uses CHW floats in the range 0–1</td>
+<td>Images</td>
+</tr>
+<tr>
+<td>Animated GIF summary</td>
+<td>Replay and synchronized comparison</td>
+<td>Images</td>
+</tr>
+<tr>
+<td><code>add_audio</code></td>
+<td>WAV preview, here at 16 kHz mono</td>
+<td>Audio</td>
+</tr>
+<tr>
+<td><code>add_text</code></td>
+<td>Plain text and notes</td>
+<td>Text</td>
+</tr>
+<tr>
+<td><code>add_hparams</code></td>
+<td>Parameter table, metric, parallel coordinates and CSV</td>
+<td>HParams</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>run_name="."</code> writes parameters into the same run folder as the metrics. Flush the writer regularly and close it when training finishes. Images and clips typically have a lower logging frequency than scalars.</p>
+<h2 id="mobile">On phones and tablets</h2>
+<p>Open <strong>Training → 综合看板</strong>, select runs and navigate through <strong>指标树</strong>. On small screens swipe the type selector horizontally. Use the replay and parameter cards to open larger views. For the original service, open the TensorBoard link tab. Stop any active service before choosing direct SSH or tmux. See <a href="mobile.html#training">Android and HarmonyOS</a> or <a href="apple.html#link">iPhone and iPad</a>.</p>
+<figure data-frames="Dashboard|Replay|Parameters"><a class="zoom" href="../assets/lab-metrics.webp?v=22531a45d5"><img src="../assets/lab-metrics.webp?v=22531a45d5" width="1755" height="1118" loading="lazy" decoding="async" alt="Touchscreen dashboard, replay and parameter comparison using example logs and simulated touch input"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Touchscreen dashboard, replay and parameter comparison using example logs and simulated touch input</figcaption></figure>
 <h2 id="filters">Navigate the metric tree</h2>
 <p>Suppose a run logs <code>collect/rollout/env_return</code>, <code>collect/rollout/total_return</code> and <code>collect/progress</code>. Each slash adds a level to the metric tree.</p>
 <section class="metric-demo" hidden aria-label="Interactive metric tree">
@@ -239,7 +351,7 @@
 </tbody>
 </table></div>
 <p>Search by full tag or leaf name. Selecting a branch during search displays its matching descendants. Clearing the query restores the previous tree layout. Large branches display up to 16 charts per page. Use the page controls to continue.</p>
-<p>Select <strong>Filters</strong> to hide the metric panel and <strong>Collapse sidebar</strong> for icon-only navigation. Both panels can be restored independently.</p>
+<p>Select <strong>Filters</strong> to hide the metric panel and <strong>Collapse sidebar</strong> for icon-only navigation. Both panels can be restored independently. In the scalar view, double-click a run to edit its label and color. Choose step or elapsed time, overlay raw values and select EMA, moving average or PCHIP interpolation.</p>
 <figure><a class="zoom" href="../assets/en-collapsed.webp?v=7c0bed7e7b"><img src="../assets/en-collapsed.webp?v=7c0bed7e7b" width="1310" height="808" loading="lazy" decoding="async" alt="Two charts using the full workspace with the filters and navigation collapsed"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Two charts using the full workspace with the filters and navigation collapsed</figcaption></figure>
 <h2 id="compare">Comparing and exporting</h2>
 <p>Under <strong>Instances</strong> on the current server, select two to eight running log directories and click <strong>Compare selected</strong>. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.</p>
@@ -250,6 +362,7 @@
 <li>Use <strong>Log settings</strong> for recursive scanning, columns, intervals and downsampling. Auto mode uses remote Python 3 first. If unavailable, you can approve local SFTP decoding. This transfers raw file data and can use more bandwidth.</li>
 <li>Under <strong>Settings → Preferences → Training dashboard</strong>, the defaults are a 10-second interval and 2,000 plotted points per curve. Data saver extends routine intervals to at least 60 seconds. Initial scans and backlogs catch up in batches. Inactive sources with no alert rules pause polling.</li>
 <li>A source retains up to 50,000 points, with at most 20,000 per series. Local disk caching defaults to 500 MiB. Disable or clear it independently. Clearing cached observations and offsets may require a rescan. Remote event files are kept.</li>
+<li>Media is loaded on demand. The reader accepts media up to 5 MiB and individual mixed records up to 6 MiB. Desktop loads up to two previews concurrently, with a 52 MiB preview cache. Rapid seeks discard outdated requests. Leaving the dashboard pauses loading and releases idle previews. Long clips may be shortened. For missing media, check its size and encoding and compare with the original TensorBoard page.</li>
 </ul>
 <h2 id="alerts">Metric alerts</h2>
 <p>Open <strong>Metric alerts</strong>, choose a run and metric, then enable a rule. Watch for NaN or Inf, targets, sudden increases, new records or stalled updates. Configure raw thresholds, consecutive samples and cooldown. Rules pause during initial loading, disconnects and backlog replay.</p>

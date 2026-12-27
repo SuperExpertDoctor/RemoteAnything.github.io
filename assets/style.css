@@ -307,3 +307,26 @@ dialog::backdrop{background:#0817349c}
   .layout,main{display:block}
   figure,table{break-inside:avoid}
 }
+
+/* Pair the same event log across the dashboard and TensorBoard. */
+.metric-views{margin:22px 0 26px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);container-type:inline-size}
+.metric-views figure{margin:14px 0 0}
+.metric-views figure[hidden]{display:none}
+.metric-views .zoom{width:100%}
+.metric-views figcaption{max-width:64ch;text-wrap:pretty;padding:0 8px}
+.viewer-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.viewer-controls div{display:flex;gap:3px;font-weight:600;color:var(--dim);font-size:14px}
+.viewer-controls div:last-child{padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.viewer-controls button{padding:6px 11px;border-radius:7px;line-height:1.55}
+.viewer-controls button:hover{background:var(--tint);color:var(--blue)}
+.viewer-controls button[aria-pressed=true]{background:var(--soft);color:var(--blue)}
+.viewer-controls div:last-child button[aria-pressed=true]{background:#2151c2;color:#fff}
+.viewer-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@container(max-width:540px){
+  .viewer-controls div{flex:1 0 100%;justify-content:center}
+  .viewer-controls button{flex:1;min-height:40px;padding:5px 0;font-size:13px}
+}
+@media(max-width:540px){
+  .metric-views{padding:9px}
+  .metric-views figcaption{font-size:13px}
+}

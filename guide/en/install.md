@@ -64,5 +64,5 @@ Finish transfers and quit from the tray. Reopening the installer checks your acc
 
 ## Mobile {#mobile}
 
-- [Android and HarmonyOS](mobile.html#install) includes the Android debug APK, unsigned ARM64 HAP, checksums and installation steps.
+- [Android and HarmonyOS](mobile.html#install) includes the Android debug APK, unsigned ARM64 HAP and APP, the DevEco project, checksums and installation steps.
 - [iPhone and iPad](apple.html#build) includes the unsigned ARM64 IPA, simulator build and signing instructions.

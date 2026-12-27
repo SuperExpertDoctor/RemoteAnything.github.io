@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Git Graph · RemoteAnything Docs</title>
-<meta name="description" content="Explore commits and diffs over SSH, watch commits and pushes, and check GitHub branches on demand.">
+<meta name="description" content="Inspect history and diffs. Unlock the current repository to stage, commit, manage branches and open a terminal.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=8a28e45f62">
+<link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=99362ba9f6"></script>
-<script defer src="../assets/app.js?v=d334137341"></script>
+<script defer src="search.js?v=74cef92249"></script>
+<script defer src="../assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -32,7 +32,7 @@
 <h2>Workspace</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>Resources &amp; GPU radar</a>
 <a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>Research tools</a>
-<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Processes &amp; tasks</a>
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>Process management</a>
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>Terminal &amp; files</a>
 <a href="git-graph.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
@@ -41,7 +41,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.7.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.8.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,16 +50,16 @@
 <div class="heading">
 <div class="eyebrow">Workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>Git Graph</h1>
-<p>Explore commits and diffs over SSH, watch commits and pushes, and check GitHub branches on demand.</p>
+<p>Inspect history and diffs. Unlock the current repository to stage, commit, manage branches and open a terminal.</p>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#watch">Watch commits and pushes</a><a href="#network">Check GitHub and allow local access</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a></div>
+<div class="outline"><a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#write">Commit changes in the working tree</a><a href="#refs">Branches, tags and synchronization</a><a href="#terminal">Use a terminal in the repository</a><a href="#watch">Watch commits and pushes</a><a href="#network">Check GitHub and allow local access</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#watch">Watch commits and pushes</a><a href="#network">Check GitHub and allow local access</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#open">Open a remote repository</a><a href="#graph">Read branches and merges</a><a href="#commits">Filter branches and search commits</a><a href="#diff">Compare file changes</a><a href="#write">Commit changes in the working tree</a><a href="#refs">Branches, tags and synchronization</a><a href="#terminal">Use a terminal in the repository</a><a href="#watch">Watch commits and pushes</a><a href="#network">Check GitHub and allow local access</a><a href="#refresh">Refresh and read-only access</a><a href="#errors">Troubleshoot a repository</a></details>
 <article>
 <h2 id="open">Open a remote repository</h2>
 <ol>
@@ -67,11 +67,11 @@
 <li>Enter a project folder such as <code>/home/train/projects/GeoOPSD</code> in <strong>Remote path</strong>, or click <strong>Browse</strong> to explore folders over SFTP. Click once to select a folder or twice to enter it. Leave the list unselected to use the current folder.</li>
 <li>Check <strong>Selected folder</strong> at the bottom. Click <strong>OK</strong> to fill in the path, then <strong>Open repository</strong> to read the history.</li>
 </ol>
-<figure><a class="zoom" href="../assets/en-git-browser.webp"><img src="../assets/en-git-browser.webp" width="630" height="550" loading="lazy" decoding="async" alt="Selecting GeoOPSD under projects puts its full path in the Selected folder field"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Selecting GeoOPSD under projects puts its full path in the Selected folder field</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-browser.webp?v=a7966f7c42"><img src="../assets/en-git-browser.webp?v=a7966f7c42" width="630" height="550" loading="lazy" decoding="async" alt="Selecting GeoOPSD under projects puts its full path in the Selected folder field"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Selecting GeoOPSD under projects puts its full path in the Selected folder field</figcaption></figure>
 <p>In <strong>Terminal</strong> or <strong>File transfer</strong>, you can also right-click a remote folder and choose <strong>Open in Git Graph</strong>. The path dropdown remembers the last 10 repository roots per saved server. Temporary connections keep paths for the current session only.</p>
 <h2 id="graph">Read branches and merges</h2>
 <p>Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches.</p>
-<figure><a class="zoom" href="../assets/en-git-graph.webp"><img src="../assets/en-git-graph.webp" width="1380" height="1030" loading="lazy" decoding="async" alt="Selecting a commit on feat/amp shows changes to train.py below the sample graph"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Selecting a commit on feat/amp shows changes to train.py below the sample graph</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-graph.webp?v=fdaafb68cd"><img src="../assets/en-git-graph.webp?v=fdaafb68cd" width="1320" height="870" loading="lazy" decoding="async" alt="The graph marks main, feature and the v1 tag. The bottom pane shows the selected commit"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The graph marks main, feature and the v1 tag. The bottom pane shows the selected commit</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -89,12 +89,12 @@
 <td>A remote-tracking branch recorded on this server. It may lag behind the hosting service</td>
 </tr>
 <tr>
-<td><code>feat/amp</code></td>
-<td>The branch that introduced mixed precision in this example</td>
+<td><code>feature</code></td>
+<td>A local branch for work in progress</td>
 </tr>
 <tr>
-<td><code>v0.4.0</code></td>
-<td>A tag on the baseline commit</td>
+<td><code>v1</code></td>
+<td>A tag that identifies an earlier revision</td>
 </tr>
 </tbody>
 </table></div>
@@ -104,22 +104,63 @@
 <h2 id="diff">Compare file changes</h2>
 <ol>
 <li>Select a commit to open <strong>Commit details</strong>. Click the copy icon beside the short hash to copy the full hash.</li>
-<li>Choose <code>train.py</code> on the left. The right pane shows old and new line numbers, red <code>-</code> lines for deletions and green <code>+</code> lines for additions. In the example, the training loop introduces <code>torch.autocast</code>.</li>
+<li>Select a file on the left. The diff shows both sets of line numbers. Red <code>-</code> lines were removed and green <code>+</code> lines were added.</li>
 <li>Select a merge commit and use <strong>Compare</strong> to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch.</li>
 </ol>
 <p>Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line.</p>
+<h2 id="write">Commit changes in the working tree</h2>
+<p>Every repository opens in <strong>Read-only</strong> mode. You can inspect commits, diffs, local changes and references. To edit the working copy on the SSH server, check the host and full directory, turn off <strong>Read-only</strong>, then allow changes. Only do this for repositories you trust. Git may run their hooks.</p>
+<ol>
+<li>Open <strong>Working tree</strong> in the bottom panel. Select a file to see the staged or unstaged diff. <strong>Stage</strong> adds changes to the next commit. <strong>Unstage</strong> takes them out. Both keep your edits on disk.</li>
+<li>Type a commit message and click <strong>Commit</strong>. Check the branch and staged files in the confirmation. A commit updates the repository on the server. Use <strong>Push</strong> separately to publish it.</li>
+<li>Check the result. If another user changed the same working copy, refresh and read the new diff before retrying. Restoring changes can discard unstaged edits.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-git-stage.webp?v=8f80b7f62d"><img src="../assets/en-git-stage.webp?v=8f80b7f62d" width="1320" height="870" loading="lazy" decoding="async" alt="Choose a staged or unstaged file to review its diff before committing"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Choose a staged or unstaged file to review its diff before committing</figcaption></figure>
+<h2 id="refs">Branches, tags and synchronization</h2>
+<p>Select a target in <strong>Branches / tags</strong>. Switching branches changes files that a running experiment may use. Commit or stash edits before switching.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manage branches</td>
+<td>Create, switch, rename, merge into the current branch or delete a merged branch</td>
+</tr>
+<tr>
+<td>Mark a revision</td>
+<td>Create or delete a local tag. Cherry-pick and revert apply changes to the current branch</td>
+</tr>
+<tr>
+<td>Set work aside</td>
+<td>Stash changes. Apply keeps the stash and a successful pop removes it</td>
+</tr>
+<tr>
+<td>Synchronize</td>
+<td>Choose a remote. Fetch updates refs, pull requires a fast-forward and push targets the same branch name. There is no force push button</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="../assets/en-git-refs.webp?v=f6aff31aa0"><img src="../assets/en-git-refs.webp?v=f6aff31aa0" width="1320" height="870" loading="lazy" decoding="async" alt="The lower panel lists local branches and tags. Sync actions are disabled because this example has no remote"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The lower panel lists local branches and tags. Sync actions are disabled because this example has no remote</figcaption></figure>
+<p>For merge, cherry-pick or revert conflicts, check <code>git status</code> in the terminal before resolving or aborting the operation. Git uses the server's credentials for network commands. <a href="#network">Local network access</a> only checks public branches.</p>
+<h2 id="terminal">Use a terminal in the repository</h2>
+<p>After allowing changes, open <strong>Terminal</strong> in the bottom panel. On desktop a dedicated SSH terminal starts at the repository root. Type <code>git sta</code> and press <strong>Tab</strong> to complete a command. After <code>git add src/</code>, use <strong>Tab</strong> to complete paths. Use the panel size control for a larger terminal, or switch back to commit details. Finish foreground work before turning read-only back on. Doing so closes this terminal.</p>
+<p>Read-only applies to Git Graph. It does not control the separate <strong>Terminal</strong> page, other SSH sessions or completed changes. On mobile, check the existing terminal for active tasks before sending the prefilled command to change directory.</p>
 <h2 id="watch">Watch commits and pushes</h2>
 <p>Open a repository and click <strong>Watch</strong>. Choose a local branch or all local branches, enable <strong>Local commit</strong>, <strong>Push succeeded</strong>, or both, then click <strong>Start watching</strong>. Checks run every 30 seconds by default. The range is 5 to 3600 seconds. The first check establishes a baseline.</p>
-<figure><a class="zoom" href="../assets/en-git-watch.webp"><img src="../assets/en-git-watch.webp" width="470" height="400" loading="lazy" decoding="async" alt="Select a branch, check interval and events or stop an active watch"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Select a branch, check interval and events or stop an active watch</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-watch.webp?v=ecac5071c5"><img src="../assets/en-git-watch.webp?v=ecac5071c5" width="470" height="400" loading="lazy" decoding="async" alt="Select a branch, check interval and events or stop an active watch"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Select a branch, check interval and events or stop an active watch</figcaption></figure>
 <p>Local refers to the checkout on the SSH server. A commit followed by a successful push can generate two messages. Use the bell while the window is open. When minimized to the tray, the app sends a system notification. <strong>Refresh</strong> updates the graph and clears the new event count on the watch button. Inbox read status is independent.</p>
-<figure><a class="zoom" href="../assets/en-git-events.webp"><img src="../assets/en-git-events.webp" width="454" height="344" loading="lazy" decoding="async" alt="Separate notifications for a commit and a push"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Separate notifications for a commit and a push</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-events.webp?v=0e50e24c74"><img src="../assets/en-git-events.webp?v=0e50e24c74" width="454" height="344" loading="lazy" decoding="async" alt="Separate notifications for a commit and a push"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Separate notifications for a commit and a push</figcaption></figure>
 <ul>
 <li>Watches continue across tabs. They pause offline, resume from the last successful check and end when you quit. Use <strong>Settings → Preferences → Git activity</strong> to stop a watch or set defaults for new watches.</li>
 <li>Each check reads up to 256 recent reflog entries. Pushes require an <code>update by push</code> entry for a remote-tracking ref. Branch switches, failed pushes and pushes with no changes produce no success event. Direct URL pushes, missing reflogs and high activity can leave gaps. A push elsewhere on GitHub does not update the server’s reflog automatically.</li>
 </ul>
 <h2 id="network">Check GitHub and allow local access</h2>
 <p>Browsing history and watching a repository work without contacting GitHub. For recognized github.com origins, click <strong>Check GitHub</strong> to read public branch tips over HTTPS from the SSH server. Click the status for details and the time of the last check.</p>
-<figure><a class="zoom" href="../assets/en-git-access.webp"><img src="../assets/en-git-access.webp" width="470" height="369" loading="lazy" decoding="async" alt="Local access requires confirmation for the current repository"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Local access requires confirmation for the current repository</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-access.webp?v=26fe8830cb"><img src="../assets/en-git-access.webp?v=26fe8830cb" width="470" height="369" loading="lazy" decoding="async" alt="Local access requires confirmation for the current repository"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Local access requires confirmation for the current repository</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -147,9 +188,9 @@
 </tbody>
 </table></div>
 <p>Once enabled, <strong>Refresh</strong> repeats the check. The client tries the server first by default. Permission ends when you change repositories, restore direct connectivity or disconnect SSH. Adjust timeouts, attempts, prompts and automatic return or revoke access under <strong>Settings → Preferences → GitHub access</strong>.</p>
-<figure><a class="zoom" href="../assets/en-git-network.webp"><img src="../assets/en-git-network.webp" width="920" height="650" loading="lazy" decoding="async" alt="GitHub connection options and permission controls"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>GitHub connection options and permission controls</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-git-network.webp?v=8ecd70988f"><img src="../assets/en-git-network.webp?v=8ecd70988f" width="920" height="650" loading="lazy" decoding="async" alt="GitHub connection options and permission controls"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>GitHub connection options and permission controls</figcaption></figure>
 <h2 id="refresh">Refresh and read-only access</h2>
-<p><strong>Refresh</strong> rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs <code>fetch</code>, <code>pull</code> or <code>push</code> or switches the checked-out branch.</p>
+<p><strong>Refresh</strong> reads the history already present on the server. Filtering branches only changes the view. Fetch, pull, push and checkout require explicit actions after you disable read-only. Check the permission again if you switch repositories or reconnect.</p>
 <p>The graph omits uncommitted changes. To see training curves, select an event directory separately in <a href="tensorboard.html#launch">TensorBoard</a>.</p>
 <h2 id="errors">Troubleshoot a repository</h2>
 <div class="table"><table>

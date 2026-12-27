@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Git Graph · RemoteAnything 使用手册</title>
-<meta name="description" content="通过 SSH 浏览提交与差异，订阅新提交和成功推送，按需核对 GitHub 分支。">
+<meta name="description" content="浏览提交和差异。确认可写后，在同一界面暂存、提交、管理分支和使用仓库终端。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=8a28e45f62">
+<link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=5eb79319ad"></script>
-<script defer src="assets/app.js?v=d334137341"></script>
+<script defer src="search.js?v=fb2c67985d"></script>
+<script defer src="assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -32,7 +32,7 @@
 <h2>服务器工作区</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
 <a href="tensorboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
-<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程监视与任务管理</a>
+<a href="processes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>进程管理</a>
 <a href="files.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"></path></svg>终端与文件传输</a>
 <a href="git-graph.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 5q9 0 9 4m0 6q0 4-9 4"></path></svg>Git Graph</a>
 <a href="prompts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8z M16 8V3H3v13h5"></path></svg>Prompt Template</a>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.7.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.8.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,16 +50,16 @@
 <div class="heading">
 <div class="eyebrow">服务器工作区 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>Git Graph</h1>
-<p>通过 SSH 浏览提交与差异，订阅新提交和成功推送，按需核对 GitHub 分支。</p>
+<p>浏览提交和差异。确认可写后，在同一界面暂存、提交、管理分支和使用仓库终端。</p>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#watch">监视提交与推送</a><a href="#network">检查 GitHub 与本地网络辅助</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a></div>
+<div class="outline"><a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#write">从工作区提交修改</a><a href="#refs">分支、标签和同步</a><a href="#terminal">在仓库里使用终端</a><a href="#watch">监视提交与推送</a><a href="#network">检查 GitHub 与本地网络辅助</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#watch">监视提交与推送</a><a href="#network">检查 GitHub 与本地网络辅助</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#open">打开远端仓库</a><a href="#graph">读懂分支和合并记录</a><a href="#commits">筛选分支和搜索提交</a><a href="#diff">对比文件差异</a><a href="#write">从工作区提交修改</a><a href="#refs">分支、标签和同步</a><a href="#terminal">在仓库里使用终端</a><a href="#watch">监视提交与推送</a><a href="#network">检查 GitHub 与本地网络辅助</a><a href="#refresh">刷新和只读范围</a><a href="#errors">仓库打不开时怎么办</a></details>
 <article>
 <h2 id="open">打开远端仓库</h2>
 <ol>
@@ -67,11 +67,11 @@
 <li>在 <strong>远端路径</strong> 填写项目目录，例如 <code>/home/train/projects/GeoOPSD</code>。也可以点击 <strong>浏览</strong>，通过 SFTP 选择目录。单击选中子目录，双击进入该目录。没有选中子目录时，使用当前目录。</li>
 <li>核对底部的 <strong>已选目录</strong>。点击 <strong>确定</strong> 将路径填回输入框，再点击 <strong>打开仓库</strong> 读取历史。</li>
 </ol>
-<figure><a class="zoom" href="assets/zh-git-browser.webp"><img src="assets/zh-git-browser.webp" width="630" height="550" loading="lazy" decoding="async" alt="在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-browser.webp?v=ef07e25224"><img src="assets/zh-git-browser.webp?v=ef07e25224" width="630" height="550" loading="lazy" decoding="async" alt="在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>在 projects 下单击选中 GeoOPSD，底部显示即将填入的完整路径</figcaption></figure>
 <p>也可以在 <strong>终端</strong> 或 <strong>文件传输助手</strong> 的远端目录列表中右键点击项目文件夹，选择 <strong>使用 Git Graph 打开</strong>。每个服务器存档最多记住最近 10 个仓库根目录，可从路径下拉列表重新选择。临时连接只在本次会话保留路径。</p>
 <h2 id="graph">读懂分支和合并记录</h2>
 <p>图中每行是一条提交。沿彩色连线向下可以追溯父提交，双圈标出合并提交。提交按拓扑顺序排列，跨分支比较时请同时查看提交时间。</p>
-<figure><a class="zoom" href="assets/zh-git-graph.webp"><img src="assets/zh-git-graph.webp" width="1380" height="1030" loading="lazy" decoding="async" alt="演示仓库的分支图。选中 feat/amp 上的提交后，下方显示 train.py 的变化"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>演示仓库的分支图。选中 feat/amp 上的提交后，下方显示 train.py 的变化</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-graph.webp?v=695740a33f"><img src="assets/zh-git-graph.webp?v=695740a33f" width="1320" height="870" loading="lazy" decoding="async" alt="提交图标出当前分支 main、功能分支 feature 和标签 v1。下方面板展开所选提交的变化"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>提交图标出当前分支 main、功能分支 feature 和标签 v1。下方面板展开所选提交的变化</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -89,12 +89,12 @@
 <td>这台服务器上记录的远程跟踪分支，可能落后于代码托管平台</td>
 </tr>
 <tr>
-<td><code>feat/amp</code></td>
-<td>演示中加入混合精度训练的分支</td>
+<td><code>feature</code></td>
+<td>项目中正在开发的功能分支</td>
 </tr>
 <tr>
-<td><code>v0.4.0</code></td>
-<td>指向基线提交的标签</td>
+<td><code>v1</code></td>
+<td>指向历史提交的版本标签</td>
 </tr>
 </tbody>
 </table></div>
@@ -104,22 +104,63 @@
 <h2 id="diff">对比文件差异</h2>
 <ol>
 <li>单击一条提交，查看下方的 <strong>提交详情</strong>。点击哈希旁的复制图标可取得完整哈希。</li>
-<li>在左侧文件列表选择 <code>train.py</code>。右侧显示修改前后的行号，红色 <code>-</code> 表示删除，绿色 <code>+</code> 表示新增。图中可以看到训练循环加入了 <code>torch.autocast</code>。</li>
+<li>选择左侧的一个文件。右侧显示修改前后的行号，红色 <code>-</code> 表示删除，绿色 <code>+</code> 表示新增。</li>
 <li>要查看合并带来的变化，选择双圈提交，从 <strong>对比</strong> 切换父提交。选择第一个父提交通常可以看到合并给原分支带来的改动。</li>
 </ol>
 <p>拖动分隔线调整图、文件列表和代码区域的大小。点击详情栏右侧的箭头收起或展开。文件和差异按需读取，内存只缓存最近 8 项。二进制文件仅显示状态。一次对比最多读取 2000 个变更文件，差异预览上限为 192 KiB、4000 行、每行 2048 个字符。</p>
+<h2 id="write">从工作区提交修改</h2>
+<p>打开仓库时默认开启 <strong>只读</strong>。可以查看提交、差异、工作区和引用。要写入服务器上的工作副本，先核对服务器和完整目录，关闭 <strong>只读</strong>，再确认 <strong>允许更改</strong>。只给你信任的仓库授权，Git 可能执行仓库钩子。</p>
+<ol>
+<li>打开底部 <strong>工作区</strong>。单击文件，分清已暂存和未暂存的内容。用 <strong>暂存</strong> 加入本次提交，用 <strong>取消暂存</strong> 移出。两种操作都保留工作区修改。</li>
+<li>填写提交说明，点 <strong>提交</strong>。在确认框复核当前分支及已暂存文件。提交只写入服务器仓库，要同步到托管平台还需 <strong>推送</strong>。</li>
+<li>提交后核对操作结果。若有其他人在同一目录操作，看到状态变化提示时先刷新差异，再决定是否继续。<strong>还原修改</strong> 可能丢失未暂存内容。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-git-stage.webp?v=b5fdebed4e"><img src="assets/zh-git-stage.webp?v=b5fdebed4e" width="1320" height="870" loading="lazy" decoding="async" alt="左侧按暂存状态选文件，右侧审阅差异，在工具栏填写提交说明"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>左侧按暂存状态选文件，右侧审阅差异，在工具栏填写提交说明</figcaption></figure>
+<h2 id="refs">分支、标签和同步</h2>
+<p>在 <strong>分支与标签</strong> 中选择目标。切换分支会改变工作目录中的文件，正在运行的实验可能使用这些文件。建议先提交或储藏更改，再切换分支。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>需要完成的操作</th>
+<th>入口和结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理分支</td>
+<td>新建、切换、重命名、合并到当前分支或删除已合并分支</td>
+</tr>
+<tr>
+<td>标记版本</td>
+<td>新建或删除本地标签。拣选和还原提交会在当前分支上应用更改</td>
+</tr>
+<tr>
+<td>暂时保存工作</td>
+<td>储藏更改。应用后保留储藏，弹出成功后移除储藏</td>
+</tr>
+<tr>
+<td>与托管仓库同步</td>
+<td>选择远端。获取只更新引用，快进拉取只允许快进，推送的目标为同名分支。没有强制推送按钮</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="assets/zh-git-refs.webp?v=b67e4c4852"><img src="assets/zh-git-refs.webp?v=b67e4c4852" width="1320" height="870" loading="lazy" decoding="async" alt="下方面板列出本地分支和标签。此示例没有配置远端，同步按钮处于禁用状态"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>下方面板列出本地分支和标签。此示例没有配置远端，同步按钮处于禁用状态</figcaption></figure>
+<p>发生合并、拣选或还原冲突时，可在终端检查 <code>git status</code> 并解决冲突，也可以选择对应的取消操作。网络操作以服务器上的 Git 身份执行。<a href="#network">本地网络辅助</a> 仅用于查询公开分支。</p>
+<h2 id="terminal">在仓库里使用终端</h2>
+<p>允许更改后，选底部 <strong>终端</strong>。桌面端在当前仓库根目录新建独立的 SSH 终端。输入 <code>git sta</code> 后按 <strong>Tab</strong> 补全命令，输入 <code>git add src/</code> 后按 <strong>Tab</strong> 补全路径。切换底部标签可返回提交详情，点击右上角的面板大小图标可扩大终端。重新开启只读会关闭这个终端，先处理好前台任务。</p>
+<p>只读限制适用于 Git Graph。它不影响独立的 <strong>终端</strong> 或其他 SSH 会话，也不会撤销已完成的更改。手机端打开的是应用的终端，请先检查已有前台程序，核对并发送预填的目录切换命令。</p>
 <h2 id="watch">监视提交与推送</h2>
 <p>打开仓库后，点击右上角 <strong>监视提醒</strong>。选择全部本地分支或某一个分支，勾选 <strong>本地提交</strong>、<strong>推送成功</strong> 中的至少一项，再点击 <strong>开启监视</strong>。默认每 30 秒检查一次，可设为 5 至 3600 秒。首次检查只记录起点。</p>
-<figure><a class="zoom" href="assets/zh-git-watch.webp"><img src="assets/zh-git-watch.webp" width="470" height="383" loading="lazy" decoding="async" alt="监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-watch.webp?v=3d1d401e63"><img src="assets/zh-git-watch.webp?v=3d1d401e63" width="470" height="383" loading="lazy" decoding="async" alt="监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>监视对话框中选择分支、间隔和事件，已开启的任务可以单独停止</figcaption></figure>
 <p>这里的“本地”指当前 SSH 服务器上的工作副本。在该目录提交一次再成功推送，通常会看到两条消息。窗口打开时，点击左下角铃铛查看，最小化到托盘后由系统通知。点击 <strong>刷新</strong> 重新读取提交图并重置监视按钮上的新增数量。通知中心的已读状态单独管理。</p>
-<figure><a class="zoom" href="assets/zh-git-events.webp"><img src="assets/zh-git-events.webp" width="454" height="344" loading="lazy" decoding="async" alt="通知中心分别显示服务器工作副本的本地提交和推送成功记录"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>通知中心分别显示服务器工作副本的本地提交和推送成功记录</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-events.webp?v=5846cba195"><img src="assets/zh-git-events.webp?v=5846cba195" width="454" height="344" loading="lazy" decoding="async" alt="通知中心分别显示服务器工作副本的本地提交和推送成功记录"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>通知中心分别显示服务器工作副本的本地提交和推送成功记录</figcaption></figure>
 <ul>
 <li>切换标签或打开其他仓库，已有监视会继续。离线期间暂停，重连后从最近一次成功检查继续。退出客户端会结束本次会话的任务。在 <strong>设置 → 偏好设置 → Git 监视</strong> 可查看和停止任务，也可调整新任务默认值。</li>
 <li>监视读取最近 256 条 Git 引用日志（reflog）。推送成功依赖本地远程跟踪引用中的 <code>update by push</code> 记录。重复推送相同提交、失败推送、切换分支不会产生新的成功提醒。禁用或清理引用日志、直接推送到 URL、短时间出现大量变动，都可能造成漏报。别人在 GitHub 上的新推送不会自动出现在这里。</li>
 </ul>
 <h2 id="network">检查 GitHub 与本地网络辅助</h2>
 <p>打开仓库和监视提交都无需访问 GitHub。若 <code>origin</code> 指向可识别的 github.com 仓库，点击 <strong>检测 GitHub</strong> 可以从服务器通过 HTTPS 读取公开分支，比较当前检出分支的提交。点击状态可查看最近检测时间和结果。</p>
-<figure><a class="zoom" href="assets/zh-git-access.webp"><img src="assets/zh-git-access.webp" width="470" height="318" loading="lazy" decoding="async" alt="服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-access.webp?v=e770951483"><img src="assets/zh-git-access.webp?v=e770951483" width="470" height="318" loading="lazy" decoding="async" alt="服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>服务器无法访问 GitHub 时，确认框列出仓库、授权范围和取消选项</figcaption></figure>
 <div class="table"><table>
 <thead>
 <tr>
@@ -147,9 +188,9 @@
 </tbody>
 </table></div>
 <p>启用检测后，<strong>刷新</strong> 也会重新查询分支。默认优先恢复服务器直连。切换仓库、恢复直连或断开 SSH 都会结束本地授权。进入 <strong>设置 → 偏好设置 → GitHub 网络</strong> 可以设置超时、直连尝试次数、是否询问和恢复直连偏好，或清除授权。</p>
-<figure><a class="zoom" href="assets/zh-git-network.webp"><img src="assets/zh-git-network.webp" width="920" height="650" loading="lazy" decoding="async" alt="GitHub 网络设置与本次会话授权管理"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>GitHub 网络设置与本次会话授权管理</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-git-network.webp?v=f7589fd5b1"><img src="assets/zh-git-network.webp?v=f7589fd5b1" width="920" height="650" loading="lazy" decoding="async" alt="GitHub 网络设置与本次会话授权管理"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>GitHub 网络设置与本次会话授权管理</figcaption></figure>
 <h2 id="refresh">刷新和只读范围</h2>
-<p><strong>刷新</strong> 重新读取这台服务器上已有的 Git 历史。切换筛选分支只改变显示范围。客户端不会执行 <code>fetch</code>、<code>pull</code>、<code>push</code> 或切换工作区分支。</p>
+<p><strong>刷新</strong> 重新读取这台服务器上已有的 Git 历史。切换筛选分支只改变显示范围。只有关闭只读并主动操作时才会执行获取、快进拉取、推送或切换工作区分支。换仓库或连接后，请重新检查授权状态。</p>
 <p>尚未提交的代码不会出现在提交图里。查看训练曲线请在 <a href="tensorboard.html#launch">TensorBoard</a> 中选择事件目录，两项功能相互独立。</p>
 <h2 id="errors">仓库打不开时怎么办</h2>
 <div class="table"><table>

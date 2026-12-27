@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.7.0"
+VERSION = "v1.8.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -22,8 +22,8 @@ SECTIONS = {
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
-     "从第一次 SSH 连接开始，查看 GPU 负载，对比训练曲线，取回实验结果。",
-     "Connect over SSH to check GPUs, compare training runs and retrieve your results."),
+     "连接 Linux 服务器，启动训练脚本，在同一 Step 比较曲线和回放，查看代码变动。",
+     "Start a training script over SSH, compare curves and replays at the same step, and inspect code changes."),
     ("install", "下载与安装", "Installation",
      "选择适合你的 Windows 或 Linux 版本，并检查远端环境。",
      "Choose a desktop package for Windows or Linux and check the remote host."),
@@ -34,20 +34,20 @@ PAGES = [
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
-     "在当前服务器启动多个实例，切换看板标签，按指标树比较训练曲线。",
-     "Start services on a server, switch dashboard tabs and compare curves by metric branch."),
+     "选择 tmux 或 SSH 直连。用一组示例日志，对照综合看板和原版 TensorBoard 的实际效果。",
+     "Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard."),
     ("research", "科研工具", "Research tools",
      "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
      "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
-    ("processes", "进程监视与任务管理", "Processes & tasks",
-     "在进程监视中跟踪训练任务，在任务管理中检查端口和处理进程。",
-     "Track training jobs in the process monitor and inspect ports in task management."),
+    ("processes", "进程管理", "Process management",
+     "启动 Python 和 Bash 脚本，监视显存和内存，核对进程身份并释放端口。",
+     "Launch Python or Bash scripts, watch GPU and host memory, identify processes and release ports."),
     ("files", "终端与文件传输", "Terminal & files",
      "用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。",
      "Navigate remote folders with Bash and move scripts and model weights over SFTP."),
     ("git-graph", "Git Graph", "Git Graph",
-     "通过 SSH 浏览提交与差异，订阅新提交和成功推送，按需核对 GitHub 分支。",
-     "Explore commits and diffs over SSH, watch commits and pushes, and check GitHub branches on demand."),
+     "浏览提交和差异。确认可写后，在同一界面暂存、提交、管理分支和使用仓库终端。",
+     "Inspect history and diffs. Unlock the current repository to stage, commit, manage branches and open a terminal."),
     ("prompts", "Prompt Template", "Prompt Template",
      "在本机准备 SSH 和 TensorBoard 提示词，选择要分享的连接信息。",
      "Prepare SSH and TensorBoard prompts locally and choose which details to share."),
@@ -67,6 +67,8 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
+    "lab-metrics": (("综合看板", "同步回放", "超参数"), ("Dashboard", "Replay", "Parameters")),
+    "lab-tools": (("启动脚本", "检测端口", "Git Graph"), ("Run script", "Check port", "Git Graph")),
     "android-network": (("在线", "采样延迟", "已断开"), ("Online", "Delayed", "Offline")),
     "apple-iphone": (("资源监视", "训练看板", "深色模式"), ("Resources", "Training", "Dark mode")),
     "apple-tools": (("终端", "文件", "通知"), ("Terminal", "Files", "Notifications")),
@@ -103,14 +105,14 @@ def render(lang):
 
     def figure(match):
         alt, name = match.groups()
-        file = f"{name}.webp" if name.startswith(("apple-", "android-")) else f"{lang}-{name}.webp"
+        file = f"{name}.webp" if name.startswith(("apple-", "android-", "lab-")) else f"{lang}-{name}.webp"
         with Image.open(ROOT / "assets" / file) as im:
             width, height = im.size
         gallery = ""
         if name in FRAME_LABELS:
             labels = "|".join(FRAME_LABELS[name][pick])
             gallery = f' data-frames="{labels}"'
-        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name in {"resource", "board", "studio", "compare", "collapsed", "browser", "embedded", "editor", "process"} else "")
+        url = assets + file + "?v=" + revision(file)
         return (f'<figure{gallery}><a class="zoom" href="{url}">'
                 f'<img src="{url}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'
@@ -149,6 +151,9 @@ def render(lang):
     for i, (page, toc, body) in enumerate(outputs):
         if page["id"] == "tensorboard":
             assert '<div id="tree-example"></div>' in body
+            assert body.count('<!-- metric-views -->') == 1
+            body = body.replace('<!-- metric-views -->', '<div class="metric-views">')
+            body = body.replace('<!-- /metric-views -->', '</div>')
             demo = DEMO.render(t=lambda a, b: a if zh else b)
             demo = "\n".join(x.rstrip() for x in demo.splitlines() if x.strip())
             body = body.replace('<div id="tree-example"></div>', demo)

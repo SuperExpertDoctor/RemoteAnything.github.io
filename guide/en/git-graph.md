@@ -12,14 +12,14 @@ In **Terminal** or **File transfer**, you can also right-click a remote folder a
 
 Each row represents a commit. Follow the colored lines down to its parents. A double circle marks a merge. Commits appear in topological order, so check timestamps when comparing branches.
 
-![Selecting a commit on feat/amp shows changes to train.py below the sample graph](shot:git-graph)
+![The graph marks main, feature and the v1 tag. The bottom pane shows the selected commit](shot:git-graph)
 
 | Label | Meaning |
 |---|---|
 | `HEAD → main` | The server working tree has main checked out |
 | `origin/main` | A remote-tracking branch recorded on this server. It may lag behind the hosting service |
-| `feat/amp` | The branch that introduced mixed precision in this example |
-| `v0.4.0` | A tag on the baseline commit |
+| `feature` | A local branch for work in progress |
+| `v1` | A tag that identifies an earlier revision |
 
 ## Filter branches and search commits {#commits}
 
@@ -30,10 +30,41 @@ Each page holds up to 200 commits. Use the left and right arrows next to the ran
 ## Compare file changes {#diff}
 
 1. Select a commit to open **Commit details**. Click the copy icon beside the short hash to copy the full hash.
-2. Choose `train.py` on the left. The right pane shows old and new line numbers, red `-` lines for deletions and green `+` lines for additions. In the example, the training loop introduces `torch.autocast`.
+2. Select a file on the left. The diff shows both sets of line numbers. Red `-` lines were removed and green `+` lines were added.
 3. Select a merge commit and use **Compare** to switch parents. Comparing with the first parent usually shows what the merge brought into the original branch.
 
 Drag the dividers to resize the graph, file list and diff. Use the arrow on the right to collapse or expand details. The client loads files and diffs on demand and caches the last eight items in memory. Binary files show status only. A comparison can list up to 2,000 changed files. Previews are limited to 192 KiB, 4,000 lines and 2,048 characters per line.
+
+## Commit changes in the working tree {#write}
+
+Every repository opens in **Read-only** mode. You can inspect commits, diffs, local changes and references. To edit the working copy on the SSH server, check the host and full directory, turn off **Read-only**, then allow changes. Only do this for repositories you trust. Git may run their hooks.
+
+1. Open **Working tree** in the bottom panel. Select a file to see the staged or unstaged diff. **Stage** adds changes to the next commit. **Unstage** takes them out. Both keep your edits on disk.
+2. Type a commit message and click **Commit**. Check the branch and staged files in the confirmation. A commit updates the repository on the server. Use **Push** separately to publish it.
+3. Check the result. If another user changed the same working copy, refresh and read the new diff before retrying. Restoring changes can discard unstaged edits.
+
+![Choose a staged or unstaged file to review its diff before committing](shot:git-stage)
+
+## Branches, tags and synchronization {#refs}
+
+Select a target in **Branches / tags**. Switching branches changes files that a running experiment may use. Commit or stash edits before switching.
+
+| Goal | Actions |
+|---|---|
+| Manage branches | Create, switch, rename, merge into the current branch or delete a merged branch |
+| Mark a revision | Create or delete a local tag. Cherry-pick and revert apply changes to the current branch |
+| Set work aside | Stash changes. Apply keeps the stash and a successful pop removes it |
+| Synchronize | Choose a remote. Fetch updates refs, pull requires a fast-forward and push targets the same branch name. There is no force push button |
+
+![The lower panel lists local branches and tags. Sync actions are disabled because this example has no remote](shot:git-refs)
+
+For merge, cherry-pick or revert conflicts, check `git status` in the terminal before resolving or aborting the operation. Git uses the server's credentials for network commands. [Local network access](#network) only checks public branches.
+
+## Use a terminal in the repository {#terminal}
+
+After allowing changes, open **Terminal** in the bottom panel. On desktop a dedicated SSH terminal starts at the repository root. Type `git sta` and press **Tab** to complete a command. After `git add src/`, use **Tab** to complete paths. Use the panel size control for a larger terminal, or switch back to commit details. Finish foreground work before turning read-only back on. Doing so closes this terminal.
+
+Read-only applies to Git Graph. It does not control the separate **Terminal** page, other SSH sessions or completed changes. On mobile, check the existing terminal for active tasks before sending the prefilled command to change directory.
 
 ## Watch commits and pushes {#watch}
 
@@ -67,7 +98,7 @@ Once enabled, **Refresh** repeats the check. The client tries the server first b
 
 ## Refresh and read-only access {#refresh}
 
-**Refresh** rereads Git history already on the SSH server. Selecting a branch only filters the view. The client never runs `fetch`, `pull` or `push` or switches the checked-out branch.
+**Refresh** reads the history already present on the server. Filtering branches only changes the view. Fetch, pull, push and checkout require explicit actions after you disable read-only. Check the permission again if you switch repositories or reconnect.
 
 The graph omits uncommitted changes. To see training curves, select an event directory separately in [TensorBoard](tensorboard.html#launch).
 

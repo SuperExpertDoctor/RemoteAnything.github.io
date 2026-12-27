@@ -8,7 +8,9 @@
 | 只在使用客户端时看曲线，或服务器没有 tmux | **SSH 直连** | 客户端启动的服务随会话结束 |
 | 已经有 TensorBoard，知道远端端口 | **仅转发现有 TensorBoard** | 结束转发，保留原有服务 |
 
-前两种方式需要指定可用的 Conda 环境和远端日志目录。要切换方式，先停止实例，再点击详情中的启动方式，或打开 **… → 编辑任务**。
+**直接在列表切换**　宽窗口用 **实例管理 → 启动方式** 下拉框。窄窗口点击实验名，在下方详情选择 **tmux 后台常驻** 或 **SSH 直连**。停止的任务会保存新配置。运行中的托管任务先请求确认，明确停止旧服务后才按新模式重启。取消或无法确认停止时，保留原配置，避免重复启动。
+
+切换会短暂中断这个实例的本地访问。训练程序、事件文件和其他实验不受影响。外部服务只提供转发。前两种启动方式均需可用的 Conda 环境与日志目录。移动端请先停止当前服务再切换，见[手机与平板](#mobile)。
 
 ## 管理多个实例 {#instances}
 
@@ -16,7 +18,7 @@
 2. 点击 **启动**，也可勾选多个任务后点 **批量启动**。服务启动和端口转发都就绪后，状态变成 **运行中**，**打开内置看板** 与 **打开 TensorBoard** 变为可用。仅转发任务没有日志路径，只提供后一个入口。
 3. 点击实验名称，在下方查看路径、本地链接、启动方式和 PID。按名称、目录或端口搜索，或用 **最近使用** 找回之前打开过的任务。搜索和筛选会保留隐藏行的勾选，批量操作前请核对数量。
 
-![两条实例分别使用 SSH 直连与 tmux，选中的 PPO 实验在下方显示两个打开入口](shot:board)
+![同一台服务器的三个实例各自选择启动方式。下方显示所选实例的日志目录、实际端口和 PID](shot:board)
 
 每台服务器都有单独的标签和实例列表。打开的内置看板排在左侧，**实例管理** 始终在最右侧。同一目录再打开时回到已有标签。关闭标签保留服务和隧道，需要结束时回到 **实例管理** 点 **停止**。停止操作不会删除训练日志。
 
@@ -51,11 +53,106 @@
 
 ## 内置看板 {#dashboard}
 
-点击 **打开内置看板**。左上角下拉框可以切换当前服务器上运行中的其他日志目录。左侧复选框决定哪些目录和实验参与对比。内置看板直接解析事件文件里的标量。需要图像、直方图等插件时，返回 **实例管理** 选择 **打开 TensorBoard**。
+点 **打开内置看板**。上方下拉框切换本服务器上已运行的日志目录。左侧先选实验，再按路径选择指标。混合日志默认打开综合视图，点击类型栏可单独查看标量、直方图、分布、图像、视频、文本、超参数或音频。
 
-![点击 collect 下的 rollout，一次查看 env_return 和 total_return 两张曲线图](shot:studio)
+拖动底部 **Step**，每张卡片显示该步或此前最近的有效记录。比如停在 14,850，曲线最后一个点是 14,800，回放最新一段是 12,000，各自显示实际采样位置。该步之前没有记录就保持空白。实验级超参数在所有 Step 可见。点 **最新** 恢复跟随。
 
-双击实验可以修改显示名与颜色。横轴可选 Step 或相对时间，曲线可叠加原始值、使用 EMA 或滑动平均，也可用 PCHIP 插值。
+## 两种界面的实际效果 {#gallery}
+
+切换下方视图，比较同一份[示例日志](#logging)。综合看板已选两组实验，网页显示全部三组。点击截图可以放大。
+
+<!-- metric-views -->
+![内置看板按 Step 联动回报、轨迹、梯度直方图和访问热图](shot:rich-board)
+
+![原版 TensorBoard 的 Scalars 页面按路径前缀组织回报曲线](shot:lab-web-scalars)
+
+![内置同步回放将两次实验并排播放，下方可切换对照曲线](shot:replay)
+
+![原版 Images 页面将 GIF 按实验分别展示，每个实验有自己的步数滑块](shot:lab-web-images)
+
+![内置超参数表与平行坐标图。选中一行，高亮该实验并显示备注](shot:hparams)
+
+![原版 HParams 的表格列出三次实验及最终回报，也能切换到平行坐标和散点矩阵](shot:lab-web-hparams)
+<!-- /metric-views -->
+
+- **同步回放**　在视频卡片点 **同步对比**，选两次实验，按播放、拖动片段进度或调整倍速。下方总 Step 控制选哪次采样，片段内的进度条控制播放位置。
+- **超参数对比**　在超参数卡片点 **对比**，在右上角选择回报或损失，点表格行看对应试验，按需导出 CSV。单独写入的最终成绩只在到达对应 Step 后出现。
+- **原版插件**　要查看当前内置看板没有解析的插件，请在实例详情点 **打开 TensorBoard**。两种视图共享同一日志目录，无需复制数据。
+
+## 从训练代码写入日志 {#logging}
+
+**先试一组可复现的实验**　下载[示例脚本 training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.8.0/src/examples/training_log.py)，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。
+
+```sh
+python training_log.py ./demo/tf-logs
+```
+
+把输出的绝对路径填入 **添加日志目录**。本地电脑生成的数据可先用[文件传输助手](files.html#transfer)上传到服务器。打开父目录即可同时看到三个实验。指标名如 `collect/rollout/env_return`，每个斜杠表示一级。
+
+**接入自己的训练循环**　下面的 PyTorch 例子独立可运行。接入训练代码时，将示例数值替换为真实的回报、梯度、图片和音频。所有写入使用统一递增的 `step`，不同类型可采用不同记录间隔。
+
+```python
+from pathlib import Path
+
+import numpy as np
+from torch.utils.tensorboard import SummaryWriter
+
+run = Path("my-runs") / "ppo-seed-7"
+rng = np.random.default_rng(7)
+with SummaryWriter(str(run)) as writer:
+    for step in range(0, 1001, 100):
+        score = float(1 - np.exp(-step / 300))
+        writer.add_scalar("collect/rollout/env_return", score, step)
+        writer.add_histogram("train/actor/gradients",
+                             rng.normal(0, 1 - score / 2, 2048), step)
+        if step % 500 == 0:
+            rgb = rng.random((3, 64, 96), dtype=np.float32)
+            writer.add_image("eval/map", rgb, step, dataformats="CHW")
+            writer.add_text("eval/notes", f"score = {score:.3f}", step)
+            writer.flush()
+
+    t = np.arange(16000) / 16000
+    writer.add_audio("eval/wave", 0.2 * np.sin(2 * np.pi * 220 * t),
+                     step, sample_rate=16000)
+    writer.add_hparams({"lr": 0.0003, "seed": 7},
+                       {"eval/final_return": score},
+                       run_name=".", global_step=step)
+```
+
+**写入 GIF 回放**　将下面的函数放到训练脚本中，在 writer 关闭前执行 `write_replay(writer, "rollout.gif", step)`。文件应为真正的动画 GIF。完整示例包含生成轨迹帧的代码。MP4 文件路径或普通视频附件不会自动变成事件中的回放。
+
+```python
+from pathlib import Path
+from tensorboard.compat.proto.summary_pb2 import Summary
+
+def write_replay(writer, gif_path, step):
+    from PIL import Image
+
+    with Image.open(gif_path) as clip:
+        width, height = clip.size
+    frame = Summary.Image(width=width, height=height, colorspace=3,
+                          encoded_image_string=Path(gif_path).read_bytes())
+    item = Summary.Value(tag="collect/rollout/episode_replay", image=frame)
+    writer.file_writer.add_summary(Summary(value=[item]), step)
+```
+
+| 记录 | 在内置看板查看 | 在原版 TensorBoard 查看 |
+|---|---|---|
+| `add_scalar` | 标量曲线，多组实验、平滑、导出 | Scalars 或 Time Series |
+| `add_histogram` | 在直方图看当前分桶，在分布看分位数随训练变化 | Histograms、Distributions |
+| `add_image` | 按 Step 比较图片，示例为三通道 CHW，浮点范围 0 到 1 | Images |
+| 动画 GIF 摘要 | 视频卡片与同步回放 | Images 中显示动图 |
+| `add_audio` | WAV 试听，示例为 16 kHz 单声道 | Audio |
+| `add_text` | 纯文本和实验备注 | Text |
+| `add_hparams` | 超参数表、指标列、平行坐标和 CSV | HParams |
+
+`run_name="."` 将参数写入同一实验目录，便于内置看板把参数与指标对应起来。训练时定期执行 `flush()`，退出时关闭 writer。只要标量的写入频率高于图像和视频，浏览时就常会看到不同的实际 Step。
+
+## 手机上查看 {#mobile}
+
+在 **训练 → 综合看板** 读取目录，选实验后从 **指标树** 进入某个分支。在窄屏中向左右滑动类型栏，点回放或超参数卡进入详细视图。要走原版服务，切换到 TensorBoard 链接，停止当前服务后选择直连或 tmux。详见 [Android 与鸿蒙](mobile.html#training) 或 [iPhone 与 iPad](apple.html#link)。
+
+![触屏布局中的综合看板、回放和超参数对比。图中使用示例日志和模拟触屏](shot:lab-metrics)
 
 ## 点选指标树 {#filters}
 
@@ -73,7 +170,7 @@
 
 搜索完整路径或末级名称都可以。搜索时点分支会显示其中匹配的指标，清空搜索恢复原来的展开状态。大分支每页最多显示 16 张图，用图表区的上一页、下一页继续查看。
 
-点 **筛选** 收起指标栏，点左上角 **收起侧边栏** 把主导航切换为图标。两处都可以单独恢复。
+点 **筛选** 收起指标栏，点左上角 **收起侧边栏** 把主导航切换为图标。两处都可以单独恢复。 仅看标量时，双击实验可修改显示名与颜色，横轴可以切换 Step 和相对时间。曲线可叠加原始值，支持 EMA、滑动平均和 PCHIP 插值。
 
 ![收起两处侧边栏后，图表填满窗口可用宽度](shot:collapsed)
 
@@ -90,6 +187,7 @@
 - **日志设置** 可指定递归扫描、每行图表数、刷新间隔和降采样方式。自动模式优先在远端用 Python 3 解析。远端解析不可用时可确认改用 SFTP 在电脑解码。该模式会传输原始文件数据，流量较大。
 - **设置 → 偏好设置 → 训练可视化** 中，默认每 10 秒刷新，单条曲线绘制上限为 2,000 点。省流量模式下常规刷新间隔至少 60 秒。首轮或积压数据会分批追赶。未显示且未设置提醒的来源暂停轮询。
 - 每个日志源保留最多 50,000 个标量点，每条序列最多 20,000 点。磁盘缓存默认上限 500 MiB，可关闭或单独清空。清空只移除电脑上的指标和读取位置，下次可能需要重新扫描。远端训练事件文件始终保留。
+- 媒体按需读取。单个媒体不超过 5 MiB，含多种指标的单条事件不超过 6 MiB。桌面端最多并行读取两项，内存预览缓存限制为 52 MiB。快速拖动 Step 时会合并过期请求，离开后暂停加载并清理缓存。较长动画可能只预览部分帧。若媒体缺失，先检查编码和大小，再到原版网页核对。
 
 ## 指标提醒 {#alerts}
 

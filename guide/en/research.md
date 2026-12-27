@@ -56,7 +56,7 @@ Reconnecting never replays the queue automatically. After a failure or disconnec
 
 Open **Distributed** and click **Inspect ranks**. Group workers by master address and port, then check PID, Rank, Local, World, visible GPUs and Slurm job ID. Results cover processes on this host that belong to the current SSH user and expose the relevant training fields.
 
-For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check [Process monitoring](processes.html#watch) to confirm the job is running, then check which training fields the launcher sets.
+For a multi-host run, inspect each server separately. The number of local processes may be smaller than World. If the list is empty, check [Process management](processes.html#watch) to confirm the job is running, then check which training fields the launcher sets.
 
 ![Check local workers by rank and visible GPU](shot:distributed)
 

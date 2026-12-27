@@ -6,9 +6,9 @@
 
 Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-256。不同构建的调试签名可能不同，更新前请备份连接资料。
 
-[下载鸿蒙 ARM64 未签名 HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [校验值](release:SHA256SUMS-mobile.txt) · [构建说明](https://github.com/SuperExpertDoctor/RemoteAnything/blob/main/src/mobile/README.md#构建-harmonyos)
+**HarmonyOS ARM64**　[未签名 HAP](release:RemoteAnything-HarmonyOS-arm64-unsigned.hap) · [未签名 APP（ZIP）](release:RemoteAnything-HarmonyOS-arm64-unsigned-APP.zip) · [DevEco 可签名工程与双包](release:Harmony-RemoteAything.zip) · [校验值](release:SHA256SUMS-mobile.txt)
 
-HAP 以 HarmonyOS 5.1 API 18 为目标，安装前需用自己的开发者证书和设备配置签名。真机兼容性仍需验证。
+面向 HarmonyOS 5.1 API 18。解压工程包，在 DevEco Studio 打开 `DevEcoProject`。按自己的应用标识和开发者账号配置签名，先用调试签名验证真机。发行前重新构建发布签名 APP，并按[华为上传软件包指南](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/agc-help-release-app-upload-pkg-0000002277983368)核对。此处下载的两个包均未签名，不能直接上架。
 
 1. 在 **服务器** 页点 **＋**，分别填写主机地址、端口和用户名。
 2. 选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。
@@ -47,12 +47,20 @@ done
 进入 **训练**，填写服务器上的绝对路径，例如 `/home/train/project/tf-logs`。
 
 - **内置看板** 每约 10 秒读取一次新增标量。按 `collect → rollout` 逐级查看指标，点叶子只看一项，点 **上一级** 返回。Android 支持多实验叠加、滑动读数和双指缩放。鸿蒙端可在分支内切换指标。统计仅覆盖内存保留的记录。
-- **TensorBoard 链接** 启动服务器上的原版服务，可指定 Conda 环境名。应用通过 SSH 生成手机本地的 `http://127.0.0.1:端口/` 链接。等待服务启动后在浏览器打开。Android 可选端口，鸿蒙端使用远程 6006。保持 SSH 连接，用完点 **停止**。本机其他应用也可能访问这个端口。
+- **综合看板** 在同一目录下按实验、指标树和 Step 联动曲线、图像、文本、分布与音频，点回放或超参数卡查看细节。[查看图示与样例代码](tensorboard.html#gallery)。
+- **TensorBoard 链接** 启动服务器上的原版服务。填写 Conda 环境，选择 **SSH 直连** 或 **tmux 常驻**。远端和本机端口可留空。启动成功后在浏览器打开手机上的 `http://127.0.0.1:端口/`。本机的其他应用也可能访问这个端口。
+- 直连随会话结束。tmux 断线后保留服务，重新连接同一服务器、目录与模式即可尝试恢复。手机上要换模式，先点 **停止**，再切换并启动。
 
 没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 `tensorboard` 或 `conda`，再核对端口是否冲突。
 
 ## 终端与文件 {#tools}
 
-终端支持逐行命令、方向键和 Ctrl+C，适合查看日志、运行短命令。全屏终端程序的显示可能不完整。Android 的 **更多** 提供进程、端口、Conda 环境和只读 Git 提交图。
+终端支持逐行命令、方向键和 Ctrl+C，适合查看日志、运行短命令。全屏终端程序的显示可能不完整。
+
+- 在 **更多 → 进程管理** 检测后台工具和 Python 环境，选脚本并决定是否自动监视。要释放端口，先查出对应的进程，核对 PID、用户和目录。若需要提升权限，可在系统原生对话框输入临时密码或取消操作。
+- 在 **更多 → Git Graph** 输入工作目录。默认只读，核对仓库后再允许写入。调用终端后，检查预填的命令和当前前台任务，再手动发送。
+- 小窗优先显示关键操作与读数。需要看完整表格和并排图表时，请放大窗口或横屏。系统暂停应用后，部分采样、隧道和通知可能中断。
+
+![触屏布局的脚本启动、端口检查和 Git 提交图。图中使用演示数据](shot:lab-tools)
 
 SFTP 需要服务器启用文件传输子系统。Android 可浏览远端目录，点文件下载，点 **上传** 选择本机文件，长按远端条目可将路径用于训练看板。鸿蒙端填写完整远程文件名后再选择方向。上传遇到重名文件请更换目标名称，中断后检查是否有未完成的文件。

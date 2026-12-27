@@ -1,4 +1,4 @@
-[v1.7.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.7.0) 在每台服务器上分别[管理 TensorBoard 实例](tensorboard.html#instances)。点击[指标树](tensorboard.html#filters)中的分支同时查看一组曲线，或者选择[原版 TensorBoard 的打开方式](tensorboard.html#browser)。
+[v1.8.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0) 可以在同一看板查看[曲线、图像、音频与超参数](tensorboard.html#gallery)，从[进程管理](processes.html#launch)启动远端脚本，在 [Git Graph](git-graph.html#write) 审阅并提交更改。桌面端在当前页面按 **F1**，可直接打开对应的使用说明。
 
 ## 下载便携版 {#download}
 
@@ -26,13 +26,13 @@
 
 连接后，在侧栏选择 **[Git Graph](git-graph.html)**。点击 **浏览**，选中项目目录并点击 **确定**，再点 **打开仓库**。也可以直接填入远端路径，例如 `/home/train/projects/GeoOPSD`。
 
-点选一条提交，再选择文件，即可查看逐行差异。Git Graph 只读取服务器上已有的提交，查看历史不会改变训练目录里的代码。
+选择提交和文件，查看逐行差异。Git Graph 默认开启只读。需要修改文件或切换分支时，先确认服务器和目录，了解[如何允许更改](git-graph.html#write)。
 
 ## 打开训练曲线 {#experiment}
 
 1. 在目标服务器的 **TensorBoard** 面板点 **添加日志目录**，输入远端目录，例如 `/home/train/projects/GeoOPSD/tf-logs`。
-2. 选择 Conda 环境与启动方式，点 **扫描并预览**。保存后在 **实例管理** 点击 **启动**。
-3. 显示 **运行中** 后，点 **打开内置看板**，再[点选指标分支](tensorboard.html#filters)。需要完整插件时点 **打开 TensorBoard**。
+2. 选 Conda 环境和[SSH 直连或 tmux 常驻](tensorboard.html#mode)，点 **扫描并预览**。保存后在 **实例管理** 点击 **启动**。
+3. 显示 **运行中** 后，点 **打开内置看板**，再[点选指标分支](tensorboard.html#filters)。需要完整插件时点 **打开 TensorBoard**。还没有日志时，可以先[运行示例](tensorboard.html#logging)。
 
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
 
