@@ -69,7 +69,7 @@ window.sections = [
     "install.html#mobile",
     "Installation",
     "Mobile",
-    "Android & HarmonyOS covers the Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA."
+    "Android & HarmonyOS covers the Android test APK, host fingerprint verification and the HarmonyOS project. iPhone & iPad covers source builds for iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA."
   ],
   [
     "ssh.html#auth",
@@ -99,7 +99,13 @@ window.sections = [
     "resources.html#charts",
     "Resources & GPU radar",
     "Read the charts",
-    "Open Resources on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates. Resource monitor with network traffic, storage by filesystem and CPU readings Metric What it measures CPU and system memory Host totals. For one program, use Process monitor GPU utilization and VRAM Per GPU. High memory use can coexist with low compute utilization Receive and send Combined rates across non-loopback interfaces, including other processes and virtual interfaces Storage One bar per filesystem, split into used, available and reserved space The first network reading needs a second sample. A gap after a counter reset or missing reading does not imply zero traffic. Plan dataset and checkpoint storage around Available space."
+    "Open Resources on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates. SSH status and probe time above the upload chart, with storage and CPU readings below Metric What it measures CPU and system memory Host totals. For one program, use Process monitor GPU utilization and VRAM Per GPU. High memory use can coexist with low compute utilization Receive and send Combined rates across non-loopback interfaces, including other processes and virtual interfaces Storage One bar per filesystem, split into used, available and reserved space Plan dataset and checkpoint storage around Available space."
+  ],
+  [
+    "resources.html#connection",
+    "Resources & GPU radar",
+    "Check upload speed and SSH status",
+    "The Send chart on the right measures uploads from the server. The badge above it shows the current SSH session and the time taken by the last SSH probe. RemoteAnything uses the existing session. It does not contact an external website or test internet access. SSH connected Recent samples are available. An upload rate of 0 B/s means no bytes were sent during that interval. Sampling The first rate after login or a counter reset requires two valid readings. Stale sample If no sample arrives for 15 seconds or three sampling intervals, whichever is longer, the current rate changes to — . Historical points remain visible. Probe timed out RemoteAnything retries the probe. One timeout is insufficient to declare the session disconnected. If No rate data appears, check access to interface counters on the host. For a confirmed disconnect, see automatic reconnect ."
   ],
   [
     "resources.html#radar",
@@ -177,7 +183,7 @@ window.sections = [
     "research.html#workspace",
     "Research tools",
     "Open Research tools from the sidebar",
-    "Connect over SSH and select Research tools just below TensorBoard in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard. When you switch pages or server tabs, return to the same server to continue editing. Click Save snapshot before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires python3 on the server. This guide follows the main branch . In release v1.5.0, open TensorBoard → Research tools in a separate window. Closing that window stops further launches in that version."
+    "Connect over SSH and select Research tools just below TensorBoard in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard. When you switch pages or server tabs, return to the same server to continue editing. Click Save snapshot before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires python3 on the server. Since v1.5.1, Research tools has its own entry in the sidebar. In v1.5.0, open TensorBoard → Research tools in a separate window. Closing that window stops further launches in that version."
   ],
   [
     "research.html#experiments",
@@ -375,7 +381,7 @@ window.sections = [
     "mobile.html#monitor",
     "Android & HarmonyOS",
     "Multiple servers, alerts and compact windows",
-    "Resources refresh about every five seconds. CPU and network rates require two samples. The Linux host needs Python 3 and NVIDIA monitoring requires nvidia-smi . Return to the server list to add another host while keeping existing connections open. Action Android HarmonyOS project Check GPUs GPU 雷达 combines all hosts. Tap a GPU for recent trends Switch hosts to view GPU load and memory Enable alerts Open 设置 → 系统通知 . Idle thresholds are adjustable Open 消息 → 开启系统通知 Use a small window Tap 小窗 in Resources or Training and allow picture-in-picture Resize the app on a device that supports freeform windows The default idle rule requires at most 5% GPU utilization and 1024 MiB of used GPU memory for two consecutive samples. Android polls in the foreground and picture-in-picture. The phone may suspend background work. Alerts can stop after locking the screen or closing the app. Check the update time and connection status."
+    "Resources refresh about every five seconds. CPU and network rates require two samples. The Linux host needs Python 3 and NVIDIA monitoring requires nvidia-smi . Return to the server list to add another host while keeping existing connections open. The badge next to Upload shows whether the SSH session is receiving fresh data. 0 B/s means no traffic during the interval. A dash means the rate is unavailable. Failures or 15 seconds without a new sample trigger a warning. After returning to the foreground, wait for a fresh sample. Android network card with demo data showing online, delayed and disconnected states Action Android HarmonyOS project Check GPUs GPU 雷达 combines all hosts. Tap a GPU for recent trends Switch hosts to view GPU load and memory Enable alerts Open 设置 → 系统通知 . Idle thresholds are adjustable Open 消息 → 开启系统通知 Use a small window Tap 小窗 in Resources or Training and allow picture-in-picture Resize the app on a device that supports freeform windows The default idle rule requires at most 5% GPU utilization and 1024 MiB of used GPU memory for two consecutive samples. Android polls in the foreground and picture-in-picture. The phone may suspend background work. Alerts can stop after locking the screen or closing the app. Check the update time and connection status."
   ],
   [
     "mobile.html#training",
@@ -393,7 +399,7 @@ window.sections = [
     "apple.html#build",
     "iPhone & iPad",
     "Build the client",
-    "The iOS and iPadOS project is on the main branch. It targets iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA or App Store download. Build from the full repository on a Mac. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
+    "The iOS and iPadOS project is on the main branch. It targets iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA or App Store download. Build from the full repository on a Mac. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators. cd src/mobile/ios bash Native/prepare.sh xcodegen generate open RemoteAnything.xcodeproj Select the RemoteAnything scheme and an iPhone or iPad simulator in Xcode. To try sample data without SSH credentials, add -demo under Edit Scheme → Run → Arguments and run the app. Disable this argument and relaunch before connecting to your server. To run on a physical device, assign RemoteAnything and Monitor to the same development team and set a unique APP_ID in the project. The app uses that identifier and the extension adds .monitor . Run xcodegen generate again after editing project.yml . You can also launch the app and tap 查看演示数据 on the server list. Demo sessions use local samples. They do not run commands on a server or transfer files."
   ],
   [
     "apple.html#connect",
@@ -405,7 +411,7 @@ window.sections = [
     "apple.html#resources",
     "iPhone & iPad",
     "Monitor GPUs and host resources",
-    "Under Resources (资源) , select a GPU by index to view utilization and memory use. The total includes busy GPUs. The idle count depends on utilization and memory thresholds. CPU and network rates require two valid samples. If readings are missing, check the server requirements . Tap 空闲 to adjust alerts. The default rule requires at most 5% utilization and 1024 MiB of used GPU memory for two consecutive samples. Open 更多 → GPU 资源雷达 to filter GPUs on the current server by model, free memory or idle status."
+    "Under Resources (资源) , select a GPU by index to view utilization and memory use. The total includes busy GPUs. The idle count depends on utilization and memory thresholds. CPU and network rates require two valid samples. If readings are missing, check the server requirements . The badge above Upload reports the SSH connection to the host. Green means a sample arrived. A failed sample or 15 seconds without an update brings up a warning. Rates show — until fresh readings arrive. The time in milliseconds includes execution of the remote sampling command. Tap 空闲 to adjust alerts. The default rule requires at most 5% utilization and 1024 MiB of used GPU memory for two consecutive samples. Open 更多 → GPU 资源雷达 to filter GPUs on the current server by model, free memory or idle status."
   ],
   [
     "apple.html#training",
@@ -513,7 +519,7 @@ window.sections = [
     "help.html#metrics",
     "Troubleshooting",
     "Missing GPU data or charts",
-    "Run these commands on the remote server with the same account. python3 --version nvidia-smi If nvidia-smi fails, ask the administrator to check driver availability and GPU visibility. For empty process charts, add a watch , check for matches and wait for two samples. Network throughput measures server traffic. Check probe latency for SSH responsiveness."
+    "Run these commands on the remote server with the same account. python3 --version nvidia-smi If nvidia-smi fails, ask the administrator to check driver availability and GPU visibility. For empty process charts, add a watch , check for matches and wait for two samples. When Upload reads 0 B/s , check the SSH badge . A healthy connection can be idle. If you see a dash, wait for another sample or check the host environment."
   ],
   [
     "help.html#events",

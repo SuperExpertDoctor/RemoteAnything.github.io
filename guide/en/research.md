@@ -4,7 +4,7 @@
 
 When you switch pages or server tabs, return to the same server to continue editing. Click **Save snapshot** before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires `python3` on the server.
 
-> This guide follows the [main branch](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main). In release v1.5.0, open **TensorBoard → Research tools** in a separate window. Closing that window stops further launches in that version.
+> Since v1.5.1, **Research tools** has its own entry in the sidebar. In v1.5.0, open **TensorBoard → Research tools** in a separate window. Closing that window stops further launches in that version.
 
 ## Record an experiment {#experiments}
 

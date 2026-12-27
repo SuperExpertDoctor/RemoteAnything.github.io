@@ -1,4 +1,4 @@
-This guide follows the [main branch](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main). Desktop downloads are for v1.5.0, so some screens may differ.
+In [v1.5.1](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1), open **Resources** to check [SSH status](resources.html#connection) next to the upload rate and distinguish zero traffic from missing samples.
 
 ## Choose a download {#download}
 

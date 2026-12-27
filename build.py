@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.5.0"
+VERSION = "v1.5.1"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -67,6 +67,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
+    "android-network": (("在线", "采样延迟", "已断开"), ("Online", "Delayed", "Offline")),
     "apple-iphone": (("资源监视", "训练看板", "深色模式"), ("Resources", "Training", "Dark mode")),
     "apple-tools": (("终端", "文件", "通知"), ("Terminal", "Files", "Notifications")),
     "apple-metrics": (("资源监视", "训练看板"), ("Resources", "Training")),
@@ -100,14 +101,14 @@ def render(lang):
 
     def figure(match):
         alt, name = match.groups()
-        file = f"{name}.webp" if name.startswith("apple-") else f"{lang}-{name}.webp"
+        file = f"{name}.webp" if name.startswith(("apple-", "android-")) else f"{lang}-{name}.webp"
         with Image.open(ROOT / "assets" / file) as im:
             width, height = im.size
         gallery = ""
         if name in FRAME_LABELS:
             labels = "|".join(FRAME_LABELS[name][pick])
             gallery = f' data-frames="{labels}"'
-        url = assets + file + ("?v=" + revision(file) if name.startswith("apple-") else "")
+        url = assets + file + ("?v=" + revision(file) if name.startswith(("apple-", "android-")) or name == "resource" else "")
         return (f'<figure{gallery}><a class="zoom" href="{url}">'
                 f'<img src="{url}" width="{width}" height="{height}" '
                 f'loading="lazy" decoding="async" alt="{alt}"><span aria-hidden="true">'

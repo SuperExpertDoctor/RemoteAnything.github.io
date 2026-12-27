@@ -2,7 +2,7 @@
 
 ## 从源码构建 {#build}
 
-**适用于 iOS 17、iPadOS 17 及以上版本。** v1.5.0 未提供 IPA 或 App Store 下载，请在 Mac 上获取 [main 分支的完整源码](https://github.com/SuperExpertDoctor/RemoteAnything)后构建。
+**适用于 iOS 17、iPadOS 17 及以上版本。** v1.5.1 未提供 IPA 或 App Store 下载，请在 Mac 上获取 [main 分支的完整源码](https://github.com/SuperExpertDoctor/RemoteAnything)后构建。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。
@@ -31,6 +31,8 @@ open RemoteAnything.xcodeproj
 ## 监视 GPU 和主机资源 {#resources}
 
 进入 **资源** 后，点选 GPU 序号查看该卡的利用率和显存。总数包括正在被使用的卡，空闲数量取决于利用率和显存阈值。CPU 和网速需要至少两次有效采样才能计算。若没有数据，先检查[服务器运行环境](install.html#server)。
+
+**上传速度上方的圆点** 显示本机与服务器的 SSH 连接状态。绿色表示已收到服务器采样。采样失败或 15 秒没有新样本时，提示会变成 **采样异常** 或 **采样延迟**，旧速率改为 `—`。恢复采样后自动更新。旁边的毫秒数是采样耗时，包含远端命令执行时间。
 
 点 **空闲** 调整提醒条件。默认条件为 GPU 利用率不超过 5% 且已用显存不超过 1024 MiB。连续两次采样符合条件后发出提醒。在 **更多 → GPU 资源雷达** 中还可按型号、可用显存或空闲状态筛选当前服务器的 GPU。
 

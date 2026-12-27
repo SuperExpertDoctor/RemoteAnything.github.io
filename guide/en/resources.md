@@ -2,7 +2,7 @@
 
 Open **Resources** on a server tab. Select the last 1, 5, 15 or 60 minutes and hover to see measured values. The charts use shape-preserving PCHIP interpolation. Values between samples are estimates.
 
-![Resource monitor with network traffic, storage by filesystem and CPU readings](shot:resource)
+![SSH status and probe time above the upload chart, with storage and CPU readings below](shot:resource)
 
 | Metric | What it measures |
 |---|---|
@@ -11,7 +11,20 @@ Open **Resources** on a server tab. Select the last 1, 5, 15 or 60 minutes and h
 | Receive and send | Combined rates across non-loopback interfaces, including other processes and virtual interfaces |
 | Storage | One bar per filesystem, split into used, available and reserved space |
 
-The first network reading needs a second sample. A gap after a counter reset or missing reading does not imply zero traffic. Plan dataset and checkpoint storage around **Available** space.
+Plan dataset and checkpoint storage around **Available** space.
+
+## Check upload speed and SSH status {#connection}
+
+The **Send** chart on the right measures uploads from the server. The badge above it shows the current SSH session and the time taken by the last SSH probe. RemoteAnything uses the existing session. It does not contact an external website or test internet access.
+
+<dl class="network-key">
+  <div><dt class="ok">SSH connected</dt><dd>Recent samples are available. An upload rate of <code>0 B/s</code> means no bytes were sent during that interval.</dd></div>
+  <div><dt>Sampling</dt><dd>The first rate after login or a counter reset requires two valid readings.</dd></div>
+  <div><dt class="warn">Stale sample</dt><dd>If no sample arrives for 15 seconds or three sampling intervals, whichever is longer, the current rate changes to <code>—</code>. Historical points remain visible.</dd></div>
+  <div><dt class="warn">Probe timed out</dt><dd>RemoteAnything retries the probe. One timeout is insufficient to declare the session disconnected.</dd></div>
+</dl>
+
+If **No rate data** appears, check access to interface counters on the host. For a confirmed disconnect, see [automatic reconnect](ssh.html#retry).
 
 ## Find a free GPU {#radar}
 

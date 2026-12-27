@@ -15,7 +15,7 @@ nvidia-smi
 
 - 登录环境无法运行 `nvidia-smi` 时，向管理员确认驱动和 GPU 可见性。
 - 进程图为空时，先[添加监视规则](processes.html#watch)，确认有匹配项并等待两次采样。
-- 网速表示服务器收发速率。检查 SSH 连接质量时看探测耗时。
+- 上传显示 `0 B/s` 时，先看[网络区的 SSH 状态](resources.html#connection)。连接正常时，零流量也很常见。显示 `—` 时需要等待新样本或检查采集环境。
 
 ## TensorBoard 没有曲线 {#events}
 

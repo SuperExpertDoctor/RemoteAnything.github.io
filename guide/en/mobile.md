@@ -26,6 +26,10 @@ Compare the full string beginning with `SHA256:` on your phone. **Trust only an 
 
 Resources refresh about every five seconds. CPU and network rates require two samples. The Linux host needs Python 3 and NVIDIA monitoring requires `nvidia-smi`. Return to the server list to add another host while keeping existing connections open.
 
+The badge next to **Upload** shows whether the SSH session is receiving fresh data. `0 B/s` means no traffic during the interval. A dash means the rate is unavailable. Failures or 15 seconds without a new sample trigger a warning. After returning to the foreground, wait for a fresh sample.
+
+![Android network card with demo data showing online, delayed and disconnected states](shot:android-network)
+
 | Action | Android | HarmonyOS project |
 |---|---|---|
 | Check GPUs | **GPU 雷达** combines all hosts. Tap a GPU for recent trends | Switch hosts to view GPU load and memory |

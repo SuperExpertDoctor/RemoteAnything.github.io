@@ -2,7 +2,7 @@
 
 ## Build the client {#build}
 
-**The iOS and iPadOS project is on the main branch.** It targets iOS 17 and iPadOS 17 or later. Release v1.5.0 has no IPA or App Store download. Build from the [full repository](https://github.com/SuperExpertDoctor/RemoteAnything) on a Mac.
+**The iOS and iPadOS project is on the main branch.** It targets iOS 17 and iPadOS 17 or later. Release v1.5.1 has no IPA or App Store download. Build from the [full repository](https://github.com/SuperExpertDoctor/RemoteAnything) on a Mac.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
@@ -31,6 +31,8 @@ Keep up to six SSH sessions open. Tap the server name at the top to switch hosts
 ## Monitor GPUs and host resources {#resources}
 
 Under **Resources (资源)**, select a GPU by index to view utilization and memory use. The total includes busy GPUs. The idle count depends on utilization and memory thresholds. CPU and network rates require two valid samples. If readings are missing, check the [server requirements](install.html#server).
+
+The **badge above Upload** reports the SSH connection to the host. Green means a sample arrived. A failed sample or 15 seconds without an update brings up a warning. Rates show `—` until fresh readings arrive. The time in milliseconds includes execution of the remote sampling command.
 
 Tap **空闲** to adjust alerts. The default rule requires at most 5% utilization and 1024 MiB of used GPU memory for two consecutive samples. Open **更多 → GPU 资源雷达** to filter GPUs on the current server by model, free memory or idle status.
 

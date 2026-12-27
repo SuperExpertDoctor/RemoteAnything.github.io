@@ -6,9 +6,9 @@
 <title>科研工具 · RemoteAnything 使用手册</title>
 <meta name="description" content="保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=4c5ddf43fb">
+<link rel="stylesheet" href="assets/style.css?v=8a28e45f62">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=df89c2cadd"></script>
+<script defer src="search.js?v=1559d22d4b"></script>
 <script defer src="assets/app.js?v=d334137341"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.5.1 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -65,7 +65,7 @@
 <p><a href="ssh.html#auth">连接服务器</a> 后，在该服务器左侧点击 <strong>TensorBoard</strong> 下方的 <strong>科研工具</strong>。先核对右上角的服务器和 SSH 账号，再选择顶部的工具。可以直接创建独立实验，无需先添加日志目录或启动 TensorBoard。</p>
 <p>切换页面或服务器标签后，回到同一台服务器可继续填写表单。断开连接或退出前，点击 <strong>保存快照</strong> 保留记录。浏览目录和下载文件使用 SFTP，读取实验信息需要远端安装 <code>python3</code>。</p>
 <blockquote>
-<p>本页按 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main">main 分支</a> 编写。使用 v1.5.0 发行版时，请从 <strong>TensorBoard → 科研工具</strong> 打开独立窗口。该版本关闭工具窗口会停止后续调度。</p>
+<p>从 v1.5.1 开始，<strong>科研工具</strong> 有独立的侧边栏入口。使用 v1.5.0 时，在 <strong>TensorBoard → 科研工具</strong> 中打开独立窗口，关闭该窗口会停止后续调度。</p>
 </blockquote>
 <h2 id="experiments">记录一次实验</h2>
 <ol>

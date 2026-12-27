@@ -1,4 +1,4 @@
-这份手册对应 [main 分支](https://github.com/SuperExpertDoctor/RemoteAnything/tree/main)。桌面下载为 v1.5.0，界面可能与新版截图略有不同。
+在 [v1.5.1](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.5.1) 中，打开 **资源监视** 就能在上传速度旁查看 [SSH 连接状态](resources.html#connection)，了解网速为零或暂时没有数据的原因。
 
 ## 下载便携版 {#download}
 

@@ -15,7 +15,7 @@ nvidia-smi
 
 - If `nvidia-smi` fails, ask the administrator to check driver availability and GPU visibility.
 - For empty process charts, [add a watch](processes.html#watch), check for matches and wait for two samples.
-- Network throughput measures server traffic. Check probe latency for SSH responsiveness.
+- When Upload reads `0 B/s`, check the [SSH badge](resources.html#connection). A healthy connection can be idle. If you see a dash, wait for another sample or check the host environment.
 
 ## TensorBoard shows no curves {#events}
 
