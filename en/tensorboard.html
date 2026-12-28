@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=af1ea6d05e"></script>
+<script defer src="search.js?v=fa637cb6f4"></script>
 <script defer src="../assets/app.js?v=eff23a59ac"></script>
 <link rel="stylesheet" href="../assets/metric-demo.css?v=9b2a3a0416">
 <script defer src="../assets/metric-demo.js?v=b9dfac543e"></script>
@@ -43,7 +43,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.9.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -162,7 +162,7 @@
 <li><strong>Other plugins.</strong> Select <strong>Open TensorBoard</strong> in the instance details to inspect plugins beyond the built-in dashboard. Both viewers use the same directory.</li>
 </ul>
 <h2 id="logging">Log events from training code</h2>
-<p><strong>Reproduce the screenshots.</strong> Download <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.9.0/src/examples/training_log.py">training_log.py</a> and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.</p>
+<p><strong>Reproduce the screenshots.</strong> Download <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.10.0/src/examples/training_log.py">training_log.py</a> and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.</p>
 <pre><code class="language-sh">python training_log.py ./demo/tf-logs
 </code></pre>
 <p>Paste the printed absolute path into <strong>Add log directory</strong>. If you generated the logs locally, <a href="files.html#transfer">upload the directory</a> before opening it on the server. Use the parent folder to see all three runs. A slash in a tag like <code>collect/rollout/env_return</code> defines a tree level.</p>

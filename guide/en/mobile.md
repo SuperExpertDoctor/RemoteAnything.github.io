@@ -57,11 +57,13 @@ If the charts are empty, check directory permissions and event files. If the URL
 
 ## Review incidents on a phone {#review}
 
-On Android, HarmonyOS or iOS, open **More → Process management** (更多 → 进程管理). Swipe the tabs to see jobs, processes, watches, launches, ports, members, history, incidents and activity. Tablets can show the list and evidence side by side.
+On Android, HarmonyOS or iOS open **More → Process management** (更多 → 进程管理). Filter **任务管理** by managed, external or historical jobs. Tap a job for workers or **启动脚本** to start a script. Each workspace keeps up to 32 job and watch records. Check **进程列表** for PIDs and parent PIDs and **进程监视** for live watches.
 
-![Mobile workspace with sample data. The overview, pending incidents and selected job's memory trend and analysis](shot:lab-review)
+![Filters, worker details and incident review with sample data](shot:lab-review)
 
-1. Register up to 24 non-overlapping folders per connection in **成员**. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.
+Use the gear to set the disk threshold and choose all monitored disks or a minimum count. Alerts require active workspace samples. Locking the device or backgrounding the app can interrupt sampling.
+
+1. Register up to 24 non-overlapping folders per connection in **成员**. A blank name defaults to the last path component. In the task manager search by member, PID or job to check launch methods and usage.
 2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Choose a 5, 10, 15, 30 or 60 second interval. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
 3. In **管理规则** add up to 12 rules per connection. Choose one or more conditions, a duration and a cooldown. Open **复核** to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.
 4. For advice, open the gear and **AI 管理**. Enter a trusted HTTPS URL, model and API key. Test the connection and apply the settings. For DeepSeek, try `https://api.deepseek.com` with a model available to your account. Use a [Chat Completions](https://api-docs.deepseek.com/) compatible service. The test requests a short response and can use credits.

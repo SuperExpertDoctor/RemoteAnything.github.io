@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## Build from source {#source}
 
-For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.9.0) and configure signing in Xcode.
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.10.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.

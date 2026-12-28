@@ -126,7 +126,9 @@ Click the bell next to **Settings** at the lower left. [Git watches](git-graph.h
 - A red dot on the **bell** indicates unread messages. A red dot on the **app icon** means at least one server is online.
 - Opening the list preserves unread messages. Click a card to mark it as read, or choose **Mark all as read**. Click **×** to close the list.
 - The broom clears all read and unread messages after confirmation. Session logs are kept. The inbox holds the latest 100 messages until you quit.
-- With the window open, messages stay in the inbox. In the tray, the app uses system notifications. Click one to reopen the list. If the system blocks delivery, you can still check the inbox.
+- When in-app alerts are enabled, a card appears at the bottom right for five seconds. Hover to pause or click **×** to dismiss it. The message stays in the inbox. Opening details takes you to the related view. When minimized to the tray, the operating system handles notification timing. Confirmation prompts still wait for your choice.
+
+![Disk notification with a countdown bar, shown with sample data](shot:disk-toast)
 
 Manage alerts and retries under **Settings → Preferences → SSH connections**. Each server has an independent timer. Manual disconnects are silent.
 
@@ -159,4 +161,16 @@ After a remote operation, check its success or failure on the current panel. Fai
 
 In **Settings → Preferences → Notifications**, choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running.
 
-**Resource alerts** uses free disk space, GPU memory utilization and consecutive samples. Defaults are 5 GiB, 98% and 3 samples. Configure [metric alerts](tensorboard.html#alerts) by run and tag. Text fields have a right-click editing menu. Password fields restrict copy and cut.
+## Set how many disks trigger an alert {#disk-alerts}
+
+Open **Settings → Resource alerts**. Counts are per server. Repeated mounts count once, and available space excludes reserved blocks.
+
+![Choose the free-space threshold, disk count and consecutive samples](shot:disk-alerts)
+
+| When to notify | Settings |
+| --- | --- |
+| All monitored writable disks are low | The default is **All disks**, below 5 GiB for 3 consecutive samples |
+| At least two of four disks have under 10 GiB | Choose **At least**, enter 2 and set 10 GiB |
+| All monitored disks have no space left | Choose **All disks** and set 0 to count only 0 B free |
+
+Positive thresholds are strict. Incomplete data cannot establish that every disk is low. A continuing incident triggers once and rearms after recovery. GPU memory alerts use a separate threshold of 98% by default. Configure [metric alerts](tensorboard.html#alerts) by run and tag.

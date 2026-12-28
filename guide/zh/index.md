@@ -1,4 +1,4 @@
-[v1.9.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0) 支持[按成员统计用量](processes.html#members)、[导出进程历史](processes.html#history)和[异常复核](processes.html#policies)。在桌面端测试 [AI 命令行工具](settings.html#ai)，或在[手机上配置 API](mobile.html#review)。按 **F1** 可查看当前页面的用法。
+[v1.10.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0) 把启动记录和实时任务放进[任务管理](processes.html#tasks)。可以查看工作进程、跟踪日志、重启脚本，或[按磁盘数量设置预警](settings.html#disk-alerts)。桌面按 **F1** 查看当前页面说明。
 
 ## 下载便携版 {#download}
 

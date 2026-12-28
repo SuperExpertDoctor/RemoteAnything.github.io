@@ -1,4 +1,4 @@
-[v1.9.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0) adds [member usage](processes.html#members), [history exports](processes.html#history) and [incident review](processes.html#policies). Test [local AI tools](settings.html#ai) on desktop or [configure an API](mobile.html#review) on mobile. Press **F1** on desktop for page-specific help.
+[v1.10.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0) brings live jobs and launch history together in [Task manager](processes.html#tasks). Inspect workers, view output, restart a script or [choose how many disks trigger an alert](settings.html#disk-alerts). Press **F1** on desktop for contextual help.
 
 ## Choose a download {#download}
 

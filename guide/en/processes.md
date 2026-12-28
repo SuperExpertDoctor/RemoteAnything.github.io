@@ -1,17 +1,21 @@
 Start with the job and the people sharing the server. Check resource history before acting on an alert. Press **F1** on desktop to open the guide for your current view. The screenshots use sample data.
 
-## Jobs and launch methods {#tasks}
+## Task manager and launch methods {#tasks}
 
-Open **Process management → Job overview**. Expand a training job to see its main process and workers. Filter by PID, folder, member or launcher. Select a row and open **Details**.
+Open **Process management → Task manager**. Expand a training job to see its workers and select it to inspect recent VRAM and RSS. Double-click for details. On compact screens open [Process monitor](#watch) for larger charts.
 
-![Job overview groups GPU, VRAM, host memory and CPU by job. The sample jobs run under tmux, nohup and SSH](shot:tasks)
+![Task manager groups jobs by their main process. Sample data shows GPU usage, memory and runtime.](shot:tasks)
 
 | Question | Where to look |
 |---|---|
 | How many GPUs does it use? | Check GPU IDs. A GPU used by two workers in the same job counts once |
-| Where did it start? | Check the mode and its evidence. Look for a launch record, a tmux pane or a parent process. When evidence is limited, the origin may be inferred or unknown |
+| Where did it start? | Inspect the mode and evidence in details. A dash (`-`) means the session, markers or process ancestry could not establish a launch method |
 | Why is memory high? | Compare each worker's RSS. Shared pages may be counted multiple times. Whole-device utilization can also include other jobs |
-| Is it still running? | Verify the launch in **Background jobs**. Use [Monitor](#watch) for live checks and [Process history](#history) for past samples |
+| Is it still running? | Check **Task manager**, add a live [watch](#watch) or consult [Process history](#history) |
+
+Use **Managed** to find scripts started here. **External** includes detected tmux and screen jobs and other training processes. A standalone nohup launch can leave no reliable marker. Check the [process list](#list) for individual PIDs before acting.
+
+**History** includes ended jobs and failed starts. You can run a script again or remove its local record. For a verified managed job, **Restart** opens the script settings for review. After confirmation the client requests termination of the existing group. If the original job keeps running, the replacement is not started.
 
 ## Share a login and register folders {#members}
 
@@ -59,16 +63,16 @@ Use **Activity log** to review the timeline, affected jobs and action results. F
 2. Wait for remote detection. Only available launchers can be selected. Refresh after changing directories. If neither is available, check PATH in the [remote terminal](files.html#terminal).
 3. For Python, select a detected interpreter or enter its absolute path. The probe checks for Conda, Mamba, Micromamba, uv, Poetry, pip and common virtual environment locations. Finding a package manager does not imply the project environment exists. The selected Python executable runs the script. Shell scripts run with Bash.
 4. Enter arguments such as `--epochs 80 --run-name "test 01"`. Pipes, redirects and command substitutions are not expanded here. Put more complex launch logic in your own Bash script.
-5. Choose whether to watch the new PID automatically. Run the script and check **Background jobs** for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically.
+5. Choose whether to watch the new PID automatically. Run the script and check **Task manager** for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically.
 
 ![Starting train.py with a detected Conda environment, tmux and automatic monitoring](shot:launcher)
 
 | Launcher | After disconnecting SSH | Output |
 |---|---|---|
-| tmux | The remote session stays alive | Copy the attach command from details into the terminal. Press Ctrl+B, release, then D to detach |
-| nohup | The script can continue in the background | Standard output and error are discarded. Configure file logging in the script if needed |
+| tmux | The session stays alive | Use **View tmux** to attach read-only, **Output** to read the recent pane contents, or copy the attach command from details |
+| nohup | The script can continue in the background | New launches keep two output segments of up to 256 KiB each in the remote user’s `~/.cache/remoteanything-output/`. View up to the last 32 KiB. Configure file logging for full training history |
 
-Background jobs keeps up to 64 entries for this session. A successful start does not predict whether training will finish. For early exits, check the arguments, interpreter, working directory and training logs. After a timeout refresh the process list before retrying.
+Desktop retains up to 64 launch records per server. Reconnection checks the server boot ID, user, PID, start tick and task marker. Unverified records cannot control a process. Two complete samples without the original process mark it ended at the confirmation time. Re-enter script arguments after reopening the app. Launch records omit arguments and automation grants. After a timeout refresh the list before retrying.
 
 ## Read the GPU table {#gpu}
 
@@ -94,7 +98,7 @@ Each server supports 16 rules and up to 64 historical series. Narrow rules that 
 
 ## Find a process and inspect details {#list}
 
-In **Processes**, filter by PID, name or working directory. Start with your own processes. Selecting all users still respects server permissions. Double-click for copyable details. Long values wrap in their column, and longer lists scroll.
+In **Processes**, search by PID, parent PID, name or working directory. Enable **Process tree** to see the parent chain. Search preserves ancestors of matching rows. Other users’ processes are subject to server permissions. Double-click to copy details.
 
 ![Filter a process list and select a row to watch or stop it](shot:proc-list)
 
@@ -102,7 +106,7 @@ In **Processes**, filter by PID, name or working directory. Start with your own 
 
 ## Stop a process and authorize access {#end}
 
-Save a checkpoint first. In **Processes** or **Background jobs**, verify the server, user, PID and start time. Select **End process** and confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results. Stopping a verified, detached job group created by the client may stop its children as well.
+Save a checkpoint first. In **Task manager**, verify the script and PID and choose **Stop** for the managed group. For a single PID choose **End process** in **Processes** after checking its owner and start time. Confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results.
 
 The client rechecks the target. It skips protected processes, reused PIDs and changed port owners. The panel reports success or failure. Failures also appear in the [notification center](settings.html#events). Refresh to confirm that the process has exited.
 

@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.9.0"
+VERSION = "v1.10.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -67,7 +67,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
-    "lab-review": (("任务概览", "异常列表", "分析证据"), ("Jobs", "Incidents", "Evidence")),
+    "lab-review": (("任务管理", "任务详情", "异常复核"), ("Tasks", "Job details", "Incident review")),
     "lab-metrics": (("综合看板", "同步回放", "超参数"), ("Dashboard", "Replay", "Parameters")),
     "lab-tools": (("启动脚本", "检测端口", "Git Graph"), ("Run script", "Check port", "Git Graph")),
     "android-network": (("在线", "采样延迟", "已断开"), ("Online", "Delayed", "Offline")),
