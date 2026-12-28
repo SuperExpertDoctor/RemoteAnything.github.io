@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## Build from source {#source}
 
-For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.8.0) and configure signing in Xcode.
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.9.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
@@ -92,6 +92,8 @@ Under **Remote files (远程文件)**, tap a file to download it or use the uplo
 Opening a document from Files in RemoteAnything prompts you to confirm the server and upload path. Uploads stop when a file with the same name already exists.
 
 ## More tools and notifications {#tools}
+
+Open **More → Process management** for jobs, members, history, rules and incident review. iPhone and iPad use the HTTPS endpoint you configure. See [review and API setup](mobile.html#review).
 
 - In **更多 → 进程管理**, launch or watch scripts, check a PID, stop a process and inspect ports. **Git Graph** opens read-only. Allow changes to edit the working tree. See the [mobile layout](mobile.html#tools).
 - Tap the bell to open **通知中心**. Open a message to mark it read or choose **全部已读**. This list keeps up to 80 messages from the current session. To receive system notifications, enable **允许系统通知** under **更多** and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts.

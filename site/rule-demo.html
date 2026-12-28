@@ -1,0 +1,46 @@
+<section class="rd" id="rule-example" aria-labelledby="rd-title">
+  <div class="rd-heading">
+    <strong id="rd-title">{{ t('训练任务内存上限', 'Training job memory limit') }}</strong>
+    <span>{{ t('模拟采样 · 每 5 秒', 'Sample data · every 5 s') }}</span>
+  </div>
+  <div class="rd-scenes" role="group" aria-label="{{ t('内存变化', 'Memory pattern') }}">
+    {% for name, title in [('rise', t('持续超限', 'Sustained')), ('spike', t('短时峰值', 'Brief spike')), ('gap', t('采样中断', 'Gap')), ('steady', t('稳定运行', 'Steady'))] %}
+    <button type="button" data-scene="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ title }}</button>
+    {% endfor %}
+  </div>
+  <div class="rd-summary">
+    <div><span>{{ t('当前 RSS', 'Current RSS') }}</span><b id="rd-last">42.6 GiB</b></div>
+    <div><span>{{ t('持续超限', 'Time above limit') }}</span><b id="rd-time">120 s</b></div>
+    <div><span>{{ t('当前状态', 'Rule state') }}</span><b id="rd-state" data-hit="true">{{ t('待复核', 'Review') }}</b></div>
+  </div>
+  <div class="rd-plot">
+    <div class="rd-axis"><span>50</span><span>40</span><span>30</span><span>20</span></div>
+    <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H600M0 50H600M0 100H600M0 150H600" stroke="var(--line)" fill="none" stroke-dasharray="4 4"/>
+      <path id="rd-break"/>
+      <path id="rd-fill"/>
+      <path id="rd-trace"/>
+      <path id="rd-limit"/>
+    </svg>
+    <div class="rd-x"><span>0 s</span><span>60 s</span><span>120 s</span><span>180 s</span></div>
+  </div>
+  <div class="rd-legend"><span>RSS (GiB)</span><span>{{ t('规则阈值', 'Threshold') }}</span><span hidden id="rd-blind">{{ t('无数据', 'No samples') }}</span></div>
+  <div class="rd-controls">
+    <div>
+      <label for="rd-slider">{{ t('内存阈值', 'Memory limit') }} <output for="rd-slider" id="rd-number">32 GiB</output></label>
+      <input id="rd-slider" type="range" min="24" max="48" step="1" value="32">
+    </div>
+    <div>
+      <label for="rd-duration">{{ t('最短持续时间', 'Required duration') }}</label>
+      <select id="rd-duration">
+        {% for s in (30, 60, 120, 180) %}
+        <option value="{{ s }}"{% if s == 120 %} selected{% endif %}>{{ s }} {{ t('秒', 'seconds') }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="rd-foot">
+    <p class="rd-note" role="status" id="rd-note">{{ t('超限持续时间达到要求，生成一条待复核事件。', 'The job stayed above the limit long enough for review.') }}</p>
+    <button type="button" id="rd-reset">{{ t('重置', 'Reset') }}</button>
+  </div>
+</section>

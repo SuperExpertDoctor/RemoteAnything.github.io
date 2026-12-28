@@ -46,6 +46,47 @@ Go to **Settings → Preferences → Archives**. Select **SSH profiles** or **Sn
 - Deleting an active profile leaves the connection running as a temporary session. To keep the profile and remove only its credentials, use the row’s action menu.
 - Switch to **Snapshots** to inspect saved monitoring data. You can select and clear snapshots independently of SSH profiles.
 
+## Sampling and storage {#sampling}
+
+Open **Settings → Sampling & storage**. Leave recording off for live checks. For historical reports, enable recording by default on connection or turn it on for a single server. Check the recorded range in [Process history](processes.html#history).
+
+| Setting | Default | Tip |
+|---|---|---|
+| Process and folder scans | 5 seconds and 30 minutes | Increase the folder interval for large directory trees |
+| Raw samples and history | 24 hours and 30 days | Aggregates cover longer periods. Use short intervals for brief jobs |
+| Sampling capacity per server and overall | 512 MiB and 2048 MiB | Leave space for writes. Oldest samples are removed first at capacity |
+| Incidents and activity log | 180 days | Adjust in advance if you need to keep records across terms |
+
+Select separate local paths for sampling and session logs. To keep old data in the new location, leave **Copy and verify** selected. With that option off, new writes start at the new location and the previous sampling database stays available for read-only queries in history. Verify that the destination is writable.
+
+Under cleanup, choose a scope and record type. Preview the count before confirming. Cleanup is irreversible and applies to the active sampling directory. Manage session logs, archives, notifications and training files separately.
+
+## Set up rules {#rules}
+
+Choose **Rules → New rule**. Start with manual review to check the effect on your lab's shared server.
+
+1. Select the server and scope. Use a **Training job** to combine workers, one process for a single PID or a member for a personal quota. Directory usage applies to members only.
+2. Set **Memory > 32 GiB**, a duration of **120 seconds** and a cooldown of **600 seconds**. Combine one to eight conditions, requiring all or any. Use separate rules for independent timers or actions.
+3. Select **Review**. Test against the available history from the last 24 hours or try the [interactive example](processes.html#policies). Enable and save the rule once the matches look right.
+4. Open **Incidents** to inspect measured values, conditions and actions. A sampling gap resets the duration. The cooldown limits repeated alerts.
+
+![Sample rules for a training job and its resources. Check the conditions, duration and action before enabling a rule](shot:rules)
+
+**Automatic exit requests** apply only to jobs launched by this client with explicit authorization for the specific rule. AI recommendations cannot trigger a stop. Cancel during the grace period if needed. A changed process identity, an interrupted sample stream or invalid authorization blocks the automatic signal. Whole-GPU utilization and disk usage cannot authorize an automatic stop. The client cannot automatically escalate privileges or force a stop.
+
+## AI settings, CLI tests and incident alerts {#ai}
+
+After startup the desktop app locates Codex CLI, Claude Code, Gemini CLI and OpenCode in the background and checks their local versions. Detection shows that a program can start. A separate check validates the network and a model response before analysis.
+
+![One path, status and connection test per CLI. The paths and states are examples](shot:cli)
+
+1. Open **CLI & connection tests**. Rescan or use the gear for a trusted executable path and optional HTTPS test host. Your CLI provides its own account and model configuration.
+2. Select **Test connection**. The client checks HTTPS and requests a short fixed response. This can consume credits. If HTTPS works but the reply fails, check the CLI login, model permissions and usage limits. A successful check lasts five minutes.
+3. In **AI settings**, enable AI before requesting analysis from an incident. It starts off. Automatic analysis also requires enabling that option and allowing it in the rule. You can limit requests per hour and adjust the timeout.
+4. **Incident alerts** controls rule, analysis and action failure messages. Alerts appear inside the open app and as system notifications when minimized to the tray. You can still check incidents and activity with pop-ups off.
+
+Analysis uses numeric evidence, thresholds and durations. Your optional instructions or rule draft requests may also reach the provider. Leave out personal data and secrets. Sampling, rules and manual review continue with AI off. On a phone, see [API setup](mobile.html#review).
+
 ## Locate local data {#storage}
 
 | Client | Data directory |

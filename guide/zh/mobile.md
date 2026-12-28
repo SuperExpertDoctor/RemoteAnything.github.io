@@ -10,6 +10,8 @@ Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-25
 
 面向 HarmonyOS 5.1 API 18。解压工程包，在 DevEco Studio 打开 `DevEcoProject`。按自己的应用标识和开发者账号配置签名，先用调试签名验证真机。发行前重新构建发布签名 APP，并按[华为上传软件包指南](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/agc-help-release-app-upload-pkg-0000002277983368)核对。此处下载的两个包均未签名，不能直接上架。
 
+**DevEco Studio 26**　[可签名工程](release:RemoteAnything-HarmonyOS-DevEco26-project.zip) · [未签名 HAP](release:RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned.hap) · [未签名 APP](release:RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned-APP.zip) · [校验值](release:SHA256SUMS-HarmonyOS-DevEco26.txt)。这一组使用 API 26 编译，兼容版本从 6.1.0（API 23）起。
+
 1. 在 **服务器** 页点 **＋**，分别填写主机地址、端口和用户名。
 2. 选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。
 3. 核对服务器指纹后登录。手机保存连接资料和主机指纹。密码、私钥与口令不会写入应用存档。使用粘贴功能时，留意系统剪贴板和输入法的历史记录。
@@ -52,6 +54,19 @@ done
 - 直连随会话结束。tmux 断线后保留服务，重新连接同一服务器、目录与模式即可尝试恢复。手机上要换模式，先点 **停止**，再切换并启动。
 
 没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 `tensorboard` 或 `conda`，再核对端口是否冲突。
+
+## 在手机上复核异常 {#review}
+
+在 Android、HarmonyOS 或 iOS 中打开 **更多 → 进程管理**。手机横滑顶部标签，可在概览、进程、监视、启动、端口、成员、历史、复核和记录之间切换。平板横屏可以并排查看列表与证据。
+
+![手机工作区的演示数据。概览、待复核事件与选中事件的内存趋势和分析](shot:lab-review)
+
+1. 在 **成员** 登记项目目录。成员名留空时取最后一级文件夹名。回到 **概览**，按使用者、PID 或任务搜索，查看启动方式和资源。
+2. 点齿轮进入 **采样与存储**，按需开启本机历史摘要。工作区可见、服务器连接有效时才会采样。按 UTC 日汇总，最多 340 条、最长 30 天。单次读取最多 1,000 个进程，摘要优先记录 GPU 和内存占用靠前的 260 个进程。可以导出 JSON。
+3. 在 **管理规则** 设置一个或多个条件、持续时间和冷却时间。点 **复核** 查看异常。确认是哪个任务后，检查命中的阈值、实测值、持续时间和处理过程。采样中断会重新计时。
+4. 要获取建议，打开 **齿轮 → AI 管理**。填写可信的 HTTPS 地址、模型名和 API Key，点 **测试连接** 后应用设置。以 DeepSeek 为例，可填写 `https://api.deepseek.com` 和账号可用的模型名。服务需兼容 [Chat Completions](https://api-docs.deepseek.com/zh-cn/)。测试会请求简短回复，可能产生费用。
+
+手机直接调用所填服务，密钥只在本次工作区使用。仅开启 AI 不会自动分析所有异常，自动分析与规则授权需要单独打开。AI 仅给出建议，不能操作远端进程。设备中最多保留 50 条异常和 80 条操作，空间不足时优先移除较早的历史摘要。退出工作区或系统暂停应用时，不能保证持续采样。
 
 ## 终端与文件 {#tools}
 

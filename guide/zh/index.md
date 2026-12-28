@@ -1,4 +1,4 @@
-[v1.8.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0) 可以在同一看板查看[曲线、图像、音频与超参数](tensorboard.html#gallery)，从[进程管理](processes.html#launch)启动远端脚本，在 [Git Graph](git-graph.html#write) 审阅并提交更改。桌面端在当前页面按 **F1**，可直接打开对应的使用说明。
+[v1.9.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0) 支持[按成员统计用量](processes.html#members)、[导出进程历史](processes.html#history)和[异常复核](processes.html#policies)。在桌面端测试 [AI 命令行工具](settings.html#ai)，或在[手机上配置 API](mobile.html#review)。按 **F1** 可查看当前页面的用法。
 
 ## 下载便携版 {#download}
 

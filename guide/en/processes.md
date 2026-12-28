@@ -1,4 +1,57 @@
-**Process management** brings monitoring, processes, launch history and ports together for the current server. Select **Run script** to start a training job. Open **Monitor** or **Processes** for an existing job. Use the question mark or F1 for the active tab.
+Start with the job and the people sharing the server. Check resource history before acting on an alert. Press **F1** on desktop to open the guide for your current view. The screenshots use sample data.
+
+## Jobs and launch methods {#tasks}
+
+Open **Process management → Job overview**. Expand a training job to see its main process and workers. Filter by PID, folder, member or launcher. Select a row and open **Details**.
+
+![Job overview groups GPU, VRAM, host memory and CPU by job. The sample jobs run under tmux, nohup and SSH](shot:tasks)
+
+| Question | Where to look |
+|---|---|
+| How many GPUs does it use? | Check GPU IDs. A GPU used by two workers in the same job counts once |
+| Where did it start? | Check the mode and its evidence. Look for a launch record, a tmux pane or a parent process. When evidence is limited, the origin may be inferred or unknown |
+| Why is memory high? | Compare each worker's RSS. Shared pages may be counted multiple times. Whole-device utilization can also include other jobs |
+| Is it still running? | Verify the launch in **Background jobs**. Use [Monitor](#watch) for live checks and [Process history](#history) for past samples |
+
+## Share a login and register folders {#members}
+
+Suppose three people use one Linux account, `train`. Open **Users → Register folder** and assign `/data/team/lin` to one person. Leave the name empty to use `lin`. A person can have several project folders.
+
+![Members with their resource usage, registered directories and processes. Names and paths are examples](shot:team)
+
+- The client uses the working directory to assign a job. For nested paths the closest match wins. Check ambiguous or unassigned entries before making a decision.
+- **Disk** measures directory space. **RSS** is resident host memory. **VRAM** is GPU memory. Disk scans have their own slower schedule.
+- Select a member to inspect processes and open history. These labels are local. Server accounts and permissions stay unchanged. A regular account and root may see different sets of processes.
+
+## Record and export process history {#history}
+
+1. Enable recording under [Sampling & storage](settings.html#sampling) or use **Record history** for this server in **Process history**.
+2. Choose the last 24 hours, 7 days, 30 days or a custom range. Filter by start time to find new jobs. Choose **Ran in range** to include training that started before the range.
+3. Group by job or process, then filter by member, launch method or state. Inspect the time range, peaks and gaps in details.
+4. Select **Export report**. Choose XLSX for a report, CSV for a spreadsheet or JSON for further analysis. Review usernames, script names and paths before sharing.
+
+![Process history with date range, status, memory peaks and export action](shot:history)
+
+Recording starts off. The client can miss jobs that finish between samples. Disconnects, closed clients and insufficient permissions can leave gaps. If a process is present at 10:00:05 and absent at the next valid sample at 10:00:10, the exit can only be placed within that interval. **Last seen** can also indicate a lost connection.
+
+## Review an incident {#policies}
+
+Imagine a job's resident memory stays above 32 GiB for 120 seconds. The rule opens an incident for review. In this local example, compare a brief spike, a sustained increase and a gap at the same threshold.
+
+<div id="rule-demo"></div>
+
+1. Select the notification or open **Incidents → Pending**. Search by job, person or rule. In a narrow window, open a row and return to the list when done.
+2. Check the server, PID, job, rule version and trigger time. The solid line shows samples and the dashed line marks the threshold. For several conditions check if all or any are required.
+3. Check workers in **Job details**. Optional [AI analysis](settings.html#ai) describes the evidence, uncertainties and a suggested next step. The model cannot execute commands.
+4. Choose **Dismiss** if no action is needed. To request a stop, save a checkpoint, verify the target and impact, then confirm **Request exit**. Contact the owner when you lack authorization.
+
+![Incidents with filters, a sample memory trend, the threshold, an analysis and the timeline. The example names and analysis are in Chinese](shot:incident)
+
+[Rules](settings.html#rules) decide when to open an incident. [Incident alerts](settings.html#ai) control pop-ups. Clearing notifications leaves the incidents available.
+
+## Inspect the activity log {#audit}
+
+Use **Activity log** to review the timeline, affected jobs and action results. Follow an incident ID through detection, analysis, manual decisions and execution. A sent signal only confirms a request. Check the process list for the outcome. If a disconnect leaves an action unverified, reconnect and check the target's identity and current state before trying again.
 
 ## Run Python or Bash scripts {#launch}
 
@@ -6,7 +59,7 @@
 2. Wait for remote detection. Only available launchers can be selected. Refresh after changing directories. If neither is available, check PATH in the [remote terminal](files.html#terminal).
 3. For Python, select a detected interpreter or enter its absolute path. The probe checks for Conda, Mamba, Micromamba, uv, Poetry, pip and common virtual environment locations. Finding a package manager does not imply the project environment exists. The selected Python executable runs the script. Shell scripts run with Bash.
 4. Enter arguments such as `--epochs 80 --run-name "test 01"`. Pipes, redirects and command substitutions are not expanded here. Put more complex launch logic in your own Bash script.
-5. Choose whether to watch the new PID automatically. Run the script and check **Launch history** for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically.
+5. Choose whether to watch the new PID automatically. Run the script and check **Background jobs** for its PID, mode, working directory and status. Only a process verified as still running can be watched automatically.
 
 ![Starting train.py with a detected Conda environment, tmux and automatic monitoring](shot:launcher)
 
@@ -15,7 +68,7 @@
 | tmux | The remote session stays alive | Copy the attach command from details into the terminal. Press Ctrl+B, release, then D to detach |
 | nohup | The script can continue in the background | Standard output and error are discarded. Configure file logging in the script if needed |
 
-Launch history keeps up to 64 entries for this session. A successful start does not predict whether training will finish. For early exits, check the arguments, interpreter, working directory and training logs. After a timeout refresh the process list before retrying.
+Background jobs keeps up to 64 entries for this session. A successful start does not predict whether training will finish. For early exits, check the arguments, interpreter, working directory and training logs. After a timeout refresh the process list before retrying.
 
 ## Read the GPU table {#gpu}
 
@@ -49,7 +102,7 @@ In **Processes**, filter by PID, name or working directory. Start with your own 
 
 ## Stop a process and authorize access {#end}
 
-Save a checkpoint first. In **Processes** or **Launch history**, verify the server, user, PID and start time. Select **End process** and confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results. Stopping a verified, detached job group created by the client may stop its children as well.
+Save a checkpoint first. In **Processes** or **Background jobs**, verify the server, user, PID and start time. Select **End process** and confirm to send TERM. Force a stop only if a normal stop fails and you accept losing unsaved results. Stopping a verified, detached job group created by the client may stop its children as well.
 
 The client rechecks the target. It skips protected processes, reused PIDs and changed port owners. The panel reports success or failure. Failures also appear in the [notification center](settings.html#events). Refresh to confirm that the process has exited.
 

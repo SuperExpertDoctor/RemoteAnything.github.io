@@ -1,0 +1,60 @@
+.rd{
+  --limit:#bc6417;--hot:#a5470b;--wash:#fff4e4;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:clamp(14px,2.1vw,25px);margin:20px 0 28px;box-shadow:var(--shadow);
+  font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;
+  container-type:inline-size;scroll-margin-top:15px
+}
+[data-theme="dark"] .rd{--limit:#ffa458;--hot:#ffbf81;--wash:#392918}
+.rd .rd-heading,.rd .rd-controls label,.rd .rd-foot,.rd .rd-legend{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+.rd .rd-heading strong{color:var(--ink);font-size:1.13em}
+.rd .rd-heading span,.rd .rd-summary span,.rd .rd-legend{color:var(--dim);font-size:13px}
+.rd .rd-scenes{display:flex;gap:4px;padding:4px;background:var(--tint);border-radius:10px;margin-top:14px}
+.rd button{border-radius:7px;font-weight:600;min-height:36px;padding:6px 8px;line-height:1.4}
+.rd .rd-scenes button{flex:1;color:var(--text)}
+.rd .rd-scenes button:hover,.rd #rd-reset:hover{background:var(--soft);color:var(--blue)}
+.rd .rd-scenes button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 5px #15285322;color:var(--blue)}
+.rd :is(button,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rd .rd-summary{display:grid;grid-template-columns:1fr 1fr 1fr;margin:22px 0 24px}
+.rd .rd-summary>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-left:12%;border-left:1px solid var(--line)}
+.rd .rd-summary>div:first-child{padding-left:0;border:0}
+.rd .rd-summary b{font-size:19px;color:var(--ink)}
+.rd #rd-last,.rd #rd-number,.rd #rd-reset{color:var(--blue)}
+.rd #rd-state{background:var(--tint);color:var(--teal);border-radius:6px;padding:3px 8px;font-size:14px}
+.rd #rd-state[data-hit="true"]{background:var(--wash);color:var(--hot)}
+.rd .rd-plot{position:relative;margin:0 6px 0 30px;font-size:12px;color:var(--dim)}
+.rd .rd-plot svg{width:100%;height:clamp(126px,26cqw,174px);display:block;overflow:visible}
+.rd .rd-plot path{vector-effect:non-scaling-stroke}
+.rd #rd-trace,.rd #rd-limit{fill:none;stroke:var(--blue);stroke-width:2.4px;stroke-linejoin:round}
+.rd #rd-fill{fill:var(--blue);opacity:.09}
+.rd #rd-limit{stroke:var(--limit);stroke-width:1.8px;stroke-dasharray:5 4}
+.rd #rd-break{fill:var(--dim);opacity:.16}
+.rd .rd-axis{position:absolute;top:-9px;left:-30px;bottom:17px;display:flex;flex-direction:column;justify-content:space-between}
+.rd .rd-x{display:flex;justify-content:space-between;padding-top:8px;line-height:18px}
+.rd .rd-legend{justify-content:center;gap:8px 20px;margin:12px 0 16px}
+.rd .rd-legend span:before{content:"";display:inline-block;width:18px;margin:0 6px 4px 0;border-top:2px solid var(--blue)}
+.rd .rd-legend span:nth-child(2):before{border-color:var(--limit);border-top-style:dashed}
+.rd .rd-legend span:last-child:before{border-top:10px solid var(--line);margin-bottom:0}
+.rd .rd-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,32%);gap:22px;padding-top:15px;border-top:1px solid var(--rule)}
+.rd .rd-controls label{color:var(--text);font-weight:600;margin-bottom:6px}
+.rd #rd-slider{display:block;accent-color:var(--blue);width:100%;margin:0;cursor:pointer;height:38px}
+.rd #rd-duration{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:0 7px;font:inherit;height:38px;width:100%}
+.rd .rd-foot{background:var(--surface);border-radius:8px;margin-top:15px;padding:6px 8px 6px 12px}
+.rd .rd-foot .rd-note{margin:0;flex:1;color:var(--text);font-size:14px;line-height:1.55}
+@container (max-width:460px){
+  .rd .rd-scenes{display:grid;grid-template-columns:1fr 1fr}
+  .rd .rd-controls{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rd .rd-controls>div:last-child{display:flex;align-items:center;justify-content:space-between}
+  .rd .rd-controls label{margin:0}
+  .rd #rd-duration{width:auto}
+  .rd .rd-summary{grid-template-columns:1fr .9fr 1fr;margin-top:16px}
+  .rd .rd-summary>div{padding-left:7px;justify-content:space-between}
+  .rd .rd-summary span{font-size:12px}
+  .rd .rd-summary b{font-size:15px;white-space:nowrap}
+  .rd #rd-state{font-size:13px}
+  .rd button{min-height:40px}
+  .rd .rd-legend{gap:6px 10px;font-size:12px}
+  .rd .rd-foot .rd-note{font-size:13px}
+}

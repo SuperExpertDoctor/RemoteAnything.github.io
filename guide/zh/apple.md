@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## 从源码构建 {#source}
 
-在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.8.0)，用自己的开发团队配置签名。
+在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.9.0)，用自己的开发团队配置签名。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。
@@ -65,7 +65,7 @@ open RemoteAnything.xcodeproj
 
 在 iPhone 上纵向滑动查看各组指标。在 iPad 上，点左上角的侧边栏按钮可以切换功能。空间充足时，同组指标并排显示。组内只有一条指标时，图表会占满一行。
 
-![iPad 模拟器中 v1.8.0 的标量曲线。训练损失和学习率并排，验证准确率使用整行。图中是演示数据](shot:apple-ipad)
+![iPad 模拟器中的标量曲线。训练损失和学习率并排，验证准确率使用整行。图中是演示数据](shot:apple-ipad)
 
 ## 打开原版 TensorBoard {#link}
 
@@ -90,6 +90,8 @@ open RemoteAnything.xcodeproj
 在 **远程文件** 中浏览目录。点文件下载，或点上传按钮从系统文件选择器选择文件。长按日志目录或点右侧菜单，选 **用于训练看板**，即可带入路径。服务器需要启用 SFTP。从系统「文件」中使用 RemoteAnything 打开文件时，先核对待上传的服务器和目录，再确认上传。上传遇到同名文件会停止。传输中断后请检查目标文件是否完整。
 
 ## 更多工具与通知 {#tools}
+
+从 **更多 → 进程管理** 可进入任务概览、成员与历史、规则和异常复核。iPhone 与 iPad 直接使用配置的 HTTPS 接口。参见[复核流程和 API 配置](mobile.html#review)。
 
 - **更多 → 进程管理** 支持启动脚本、监视、核对 PID、停止任务和管理端口。**Git Graph** 打开仓库后默认只读，允许更改后可管理工作区。参见[手机端操作图示](mobile.html#tools)。
 - 点铃铛打开 **通知中心**，点消息查看详情并标为已读，也可点 **全部已读**。通知中心最多保留本次使用期间的 80 条消息。需要系统提醒时，在 **更多** 打开 **允许系统通知** 并授予权限。后台暂停采样期间不会产生新读数或空闲提醒。

@@ -81,7 +81,7 @@ These screenshots use the same [example log](#logging). The dashboard compares t
 
 ## Log events from training code {#logging}
 
-**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.8.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
+**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.9.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
 
 ```sh
 python training_log.py ./demo/tf-logs

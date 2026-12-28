@@ -13,6 +13,9 @@
 {% if page.id == 'tensorboard' %}
 <link rel="stylesheet" href="{{ assets }}metric-demo.css?v={{ demo_css }}">
 <script defer src="{{ assets }}metric-demo.js?v={{ demo_js }}"></script>
+{% elif page.id == 'processes' %}
+<link rel="stylesheet" href="{{ assets }}rule-demo.css?v={{ rule_css }}">
+<script defer src="{{ assets }}rule-demo.js?v={{ rule_js }}"></script>
 {% endif %}
 </head>
 <body>
@@ -77,6 +80,16 @@
 <a class="primary" href="#filters">{{ icon(icons[4]) }}{{ t('试用指标树','Try the metric tree') }}</a>
 <a href="#browser">{{ t('选择浏览器','Choose a browser') }}</a>
 </div>
+{% elif page.id == 'processes' %}
+<div class="actions">
+<a class="primary" href="#rule-example">{{ icon(icons[6]) }}{{ t('试算内存告警','Try a memory rule') }}</a>
+<a href="#launch">{{ t('启动脚本','Run a script') }}</a>
+</div>
+{% elif page.id == 'settings' %}
+<div class="actions">
+<a class="primary" href="#ai">{{ icon(icons[12]) }}{{ t('测试 CLI','Test a CLI') }}</a>
+<a href="#sampling">{{ t('采样与存储','Sampling & storage') }}</a>
+</div>
 {% elif page.id == 'apple' %}
 <div class="actions">
 <a class="primary" href="#build">{{ icon('M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16') }}{{ t('下载与构建','Download and build') }}</a>
@@ -93,7 +106,7 @@
 </div>
 {% if not i %}
 <div class="shortcuts" role="navigation" aria-label="{{ t('常用功能','Popular topics') }}">
-{% for n in [2, 3, 4, 5] %}<a href="{{ pages[n].url }}">{{ icon(icons[n]) }}{{ [t('SSH 连接','SSH setup'), t('GPU 雷达','GPU radar'), 'TensorBoard', t('科研工具','Research tools')][loop.index0] }}{{ chevron }}</a>{% endfor %}
+{% for n in [2, 3, 4, 6] %}<a href="{{ pages[n].url }}">{{ icon(icons[n]) }}{{ [t('SSH 连接','SSH setup'), t('GPU 雷达','GPU radar'), 'TensorBoard', t('进程管理','Processes')][loop.index0] }}{{ chevron }}</a>{% endfor %}
 </div>
 {% endif %}
 <aside>

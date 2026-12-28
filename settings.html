@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>设置、托盘与日志 · RemoteAnything 使用手册</title>
-<meta name="description" content="调整界面和关闭行为，管理登录凭据、本地存档与日志容量。">
+<meta name="description" content="设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=fb2c67985d"></script>
+<script defer src="search.js?v=baa0d26637"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.8.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.9.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,16 +50,20 @@
 <div class="heading">
 <div class="eyebrow">参考 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>设置、托盘与日志</h1>
-<p>调整界面和关闭行为，管理登录凭据、本地存档与日志容量。</p>
+<p>设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。</p>
+<div class="actions">
+<a class="primary" href="#ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>测试 CLI</a>
+<a href="#sampling">采样与存储</a>
+</div>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a></div>
+<div class="outline"><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 管理、CLI 测试与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 管理、CLI 测试与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a></details>
 <article>
 <h2 id="language">语言和布局</h2>
 <p>从 <strong>设置 → 界面语言 / Language</strong> 选择简体中文或 English。<strong>视图</strong> 菜单可切换主题和恢复默认布局。拖动分隔线可调整侧栏、终端、文件传输和服务器管理区的大小。</p>
@@ -111,6 +115,61 @@
 <li><strong>保留在线工作</strong>。移除在线服务器的存档后，当前连接转为临时连接。想保留连接参数、只移除凭据时，从该行的操作菜单选择忘记凭据。</li>
 <li><strong>管理快照</strong>。切换到 <strong>监控快照</strong> 查看已保存的采样记录。可以单独勾选并清理，无需删除 SSH 存档。</li>
 </ul>
+<h2 id="sampling">采样与存储</h2>
+<p>打开 <strong>设置 → 采样与存储</strong>。只想观察当前情况可以保持默认设置。需要回看进程时，开启 <strong>连接后默认持续记录历史</strong>，也可以只为当前服务器开启。前往 <a href="processes.html#history">进程历史</a> 查看已记录的时间范围。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>默认值</th>
+<th>调整建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进程采样、目录统计</td>
+<td>5 秒、30 分钟</td>
+<td>目录很大时先调长目录统计周期</td>
+</tr>
+<tr>
+<td>原始采样、历史保存</td>
+<td>24 小时、30 天</td>
+<td>长期趋势使用汇总数据，短任务需要较短的采样间隔</td>
+</tr>
+<tr>
+<td>单连接、全部连接采样容量</td>
+<td>512 MiB、2048 MiB</td>
+<td>留出写入空间。达到限制会优先移除早期样本</td>
+</tr>
+<tr>
+<td>事件与处置记录</td>
+<td>180 天</td>
+<td>需要跨学期留存时先调整期限</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <strong>保存位置</strong> 分别选择采样库和会话日志的本地目录。希望在新目录继续查询原数据时，保留 <strong>复制旧数据并校验后切换</strong>。关闭复制后新数据写入新目录，历史页可以只读查询原采样库。切换前检查目标位置能否写入。</p>
+<p>在 <strong>数据清理</strong> 选择范围与数据类型，点 <strong>预览并清理</strong>，确认数量后再继续。清理不可恢复，只涉及当前采样目录。会话日志、存档、通知和服务器上的训练文件独立管理。</p>
+<h2 id="rules">配置管理规则</h2>
+<p>进入 <strong>管理规则 → 新建规则</strong>。下例适用于一台共享训练服务器。先用人工复核观察规则效果。</p>
+<ol>
+<li>选服务器和对象。选 <strong>训练任务</strong> 汇总主进程和工作进程，选 <strong>单个进程</strong> 检查一个 PID，选 <strong>成员汇总</strong> 评估个人配额。目录空间只用于成员。</li>
+<li>设 <strong>运行内存 &gt; 32 GiB</strong>、持续 <strong>120 秒</strong>、冷却 <strong>600 秒</strong>。一条规则可以有 1 至 8 个条件，用 <strong>全部满足</strong> 或 <strong>任一满足</strong> 组合。需要独立计时和通知时，请拆成不同规则。</li>
+<li>选择 <strong>人工复核</strong>。点 <strong>试算</strong> 查看近 24 小时可用历史中的命中对象，也可以先在<a href="processes.html#policies">交互示例</a>感受持续时间的影响。确认无误后再启用并保存。</li>
+<li>在 <strong>异常事件</strong> 查看触发时的读数、条件和处置进度。采样中断会重置连续超限计时。冷却用于限制重复提醒。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-rules.webp?v=fb271a130e"><img src="assets/zh-rules.webp?v=fb271a130e" width="754" height="715" loading="lazy" decoding="async" alt="规则配置示例。名称、范围、条件、持续时间和处置方式一起保存"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>规则配置示例。名称、范围、条件、持续时间和处置方式一起保存</figcaption></figure>
+<p><strong>自动请求退出</strong> 只适用于客户端启动、明确授权给指定规则的训练任务。模型建议本身不会触发退出。宽限期内可以取消。进程身份变化、采样中断或授权不匹配时不会自动发送信号。整卡利用率或目录空间不能用来自动停止任务。客户端不会自动提权或强制结束。</p>
+<h2 id="ai">AI 管理、CLI 测试与异常提醒</h2>
+<p>桌面版启动后在后台识别 Codex CLI、Claude Code、Gemini CLI 和 OpenCode，检查位置与本地版本。<strong>识别成功</strong> 只说明程序可以启动。首次分析前还要验证网络和模型应答。</p>
+<figure><a class="zoom" href="assets/zh-cli.webp?v=1cd9d08748"><img src="assets/zh-cli.webp?v=1cd9d08748" width="772" height="630" loading="lazy" decoding="async" alt="连接测试页为每种工具单独显示检测结果、安装位置和测试按钮。路径和状态为示例"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>连接测试页为每种工具单独显示检测结果、安装位置和测试按钮。路径和状态为示例</figcaption></figure>
+<ol>
+<li>在 <strong>CLI 与连接测试</strong> 看已安装的工具。缺少程序时可重新扫描，或点该行齿轮，指定可信程序路径和可选的 HTTPS 检测域名。账号与模型沿用工具自己的配置。</li>
+<li>点对应的 <strong>测试连接</strong>。客户端先验证 HTTPS 连接，再请求一次固定短回复。测试可能消耗额度。网络成功但回复失败时，检查所选工具的登录、模型权限与用量。成功结果缓存 5 分钟。</li>
+<li>在 <strong>AI 管理</strong> 开启总开关，再从事件中请求分析。默认关闭。要自动分析，另开 <strong>持续异常时自动分析</strong>，并在对应规则中允许 AI 辅助分析。可限制每小时次数和超时。</li>
+<li>打开 <strong>异常提醒</strong>，可分别调整资源规范异常、AI 分析完成、操作失败的提醒。应用打开时显示应用内消息，最小化至托盘后使用系统通知。关闭弹窗仍可查阅事件和处置记录。</li>
+</ol>
+<p>自动分析仅提供数值、阈值和持续时间等证据。自定义分析偏好与生成规则草案的文字也可能发给模型，请勿填写密钥或个人信息。AI 关闭时，数据采样、规则和人工复核仍可独立工作。手机端请看 <a href="mobile.html#review">API 配置</a>。</p>
 <h2 id="storage">查找本地数据</h2>
 <div class="table"><table>
 <thead>

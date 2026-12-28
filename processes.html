@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>进程管理 · RemoteAnything 使用手册</title>
-<meta name="description" content="启动 Python 和 Bash 脚本，监视显存和内存，核对进程身份并释放端口。">
+<meta name="description" content="找出谁在用 GPU，核对脚本启动方式，导出进程历史并复核异常。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=fb2c67985d"></script>
+<script defer src="search.js?v=baa0d26637"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
+<link rel="stylesheet" href="assets/rule-demo.css?v=75afb04996">
+<script defer src="assets/rule-demo.js?v=e74f84d616"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +43,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.8.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.9.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,25 +52,136 @@
 <div class="heading">
 <div class="eyebrow">服务器工作区 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>进程管理</h1>
-<p>启动 Python 和 Bash 脚本，监视显存和内存，核对进程身份并释放端口。</p>
+<p>找出谁在用 GPU，核对脚本启动方式，导出进程历史并复核异常。</p>
+<div class="actions">
+<a class="primary" href="#rule-example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>试算内存告警</a>
+<a href="#launch">启动脚本</a>
+</div>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#launch">启动 Python 或 Bash 脚本</a><a href="#gpu">读懂 GPU 进程表</a><a href="#watch">监视训练进程</a><a href="#list">查找进程和查看详情</a><a href="#end">结束进程和确认权限</a><a href="#ports">检测和释放端口</a></div>
+<div class="outline"><a href="#tasks">任务概览与启动方式</a><a href="#members">共享账号与用户管理</a><a href="#history">记录和导出进程历史</a><a href="#policies">异常事件与复核</a><a href="#audit">处置记录</a><a href="#launch">启动 Python 或 Bash 脚本</a><a href="#gpu">读懂 GPU 进程表</a><a href="#watch">监视训练进程</a><a href="#list">查找进程和查看详情</a><a href="#end">结束进程和确认权限</a><a href="#ports">检测和释放端口</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#launch">启动 Python 或 Bash 脚本</a><a href="#gpu">读懂 GPU 进程表</a><a href="#watch">监视训练进程</a><a href="#list">查找进程和查看详情</a><a href="#end">结束进程和确认权限</a><a href="#ports">检测和释放端口</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#tasks">任务概览与启动方式</a><a href="#members">共享账号与用户管理</a><a href="#history">记录和导出进程历史</a><a href="#policies">异常事件与复核</a><a href="#audit">处置记录</a><a href="#launch">启动 Python 或 Bash 脚本</a><a href="#gpu">读懂 GPU 进程表</a><a href="#watch">监视训练进程</a><a href="#list">查找进程和查看详情</a><a href="#end">结束进程和确认权限</a><a href="#ports">检测和释放端口</a></details>
 <article>
-<p><strong>进程管理</strong> 把监视、进程列表、启动记录和端口管理放在同一台服务器下。要运行新训练，点右上角的 <strong>启动脚本</strong>。要查看已有训练，从 <strong>监视</strong> 或 <strong>进程列表</strong> 开始。点击标题旁的问号或按 F1 可以定位到当前页签。</p>
+<p>在同一台服务器上先找任务和成员，再看一段时间内的资源变化。收到提醒时，从 <strong>异常事件</strong> 打开当时的读数和规则，核对身份后再决定是否干预。按 <strong>F1</strong> 可打开当前页的说明。</p>
+<h2 id="tasks">任务概览与启动方式</h2>
+<p>打开 <strong>进程管理 → 任务概览</strong>。同一个训练作业可能有多个 Python 进程，先展开任务看主进程和工作进程，再用 PID、目录、使用者或启动方式筛选。双击可查看详情。</p>
+<figure><a class="zoom" href="assets/zh-tasks.webp?v=75cf752e39"><img src="assets/zh-tasks.webp?v=75cf752e39" width="1360" height="876" loading="lazy" decoding="async" alt="任务概览按作业汇总 GPU、显存、运行内存和 CPU，演示数据中的任务来自 tmux、nohup 和 SSH"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>任务概览按作业汇总 GPU、显存、运行内存和 CPU，演示数据中的任务来自 tmux、nohup 和 SSH</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>想确认的事</th>
+<th>查看方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练占了几张卡</td>
+<td>看 GPU 编号。两个工作进程共用同一张卡时，任务只计一张</td>
+</tr>
+<tr>
+<td>最初从哪里启动</td>
+<td>查看启动方式和证据。优先参考本次启动记录、tmux 窗格与父进程。只剩间接线索时可能显示推测或未知</td>
+</tr>
+<tr>
+<td>内存是否异常</td>
+<td>展开后逐个核对 RSS。共享内存页可能被多次计入，整卡使用率也可能包含其他人的任务</td>
+</tr>
+<tr>
+<td>脚本还会不会运行</td>
+<td>在 <strong>后台任务</strong> 核对本次启动结果，用 <a href="#watch">监视</a> 跟踪存活状态，用 <a href="#history">进程历史</a> 查过去的采样</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="members">共享账号与用户管理</h2>
+<p>例如三名同学共用 Linux 账号 <code>train</code>。打开 <strong>用户管理 → 登记目录</strong>，把 <code>/data/team/lin</code> 登记给一名成员。名称留空时显示 <code>lin</code>。一个人可以登记多个项目目录。</p>
+<figure><a class="zoom" href="assets/zh-team.webp?v=bdf440548c"><img src="assets/zh-team.webp?v=bdf440548c" width="1360" height="876" loading="lazy" decoding="async" alt="成员资源表和选中成员的目录、训练进程与资源用量。示例姓名和目录为演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>成员资源表和选中成员的目录、训练进程与资源用量。示例姓名和目录为演示数据</figcaption></figure>
+<ul>
+<li>客户端按工作目录归属任务。目录嵌套时优先采用更具体的匹配。无法判断的进程应先核对目录，避免错误归属。</li>
+<li><strong>空间</strong> 表示目录占用的磁盘空间，<strong>RSS</strong> 表示驻留内存，<strong>显存</strong> 表示进程在 GPU 上使用的内存。目录统计较慢，按单独的周期更新。</li>
+<li>选择成员可看进程明细并进入历史。登记只改变本地统计方式，远端账号、文件权限不变。普通账号和 root 能读取的进程范围可能不同。</li>
+</ul>
+<h2 id="history">记录和导出进程历史</h2>
+<ol>
+<li>在 <a href="settings.html#sampling">采样与存储</a> 启用持续记录，也可在 <strong>进程历史</strong> 为当前服务器开启记录。</li>
+<li>选择最近 24 小时、7 天、30 天或自定义日期。要查本周新开的训练，就按启动时间筛选。要查本周用过资源的任务，就选运行区间，跨周运行的任务也能查到。</li>
+<li>按进程或任务查看，筛选成员、启动方式与运行状态。打开详情查看时间范围、资源峰值和采样空缺。</li>
+<li>点 <strong>导出报表</strong>。汇报可用 XLSX，表格处理可用 CSV，进一步分析可用 JSON。分享前检查用户名、脚本名和路径。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-history.webp?v=3ff729194d"><img src="assets/zh-history.webp?v=3ff729194d" width="1360" height="876" loading="lazy" decoding="async" alt="进程历史中的时间范围、状态、内存峰值和导出入口"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>进程历史中的时间范围、状态、内存峰值和导出入口</figcaption></figure>
+<p>持续记录默认关闭。程序退出、SSH 断开、权限不足或两次采样之间很快结束的任务，都可能造成记录缺失。假如 10 点 00 分 05 秒仍在运行、下一次 10 点 00 分 10 秒看不到，实际退出时间只能定位到这两次观测之间。<strong>最后可见</strong> 也可能意味着连接中断。</p>
+<h2 id="policies">异常事件与复核</h2>
+<p>例如训练任务的 RSS 连续 120 秒大于 32 GiB，规则会产生一条待复核事件。试试下面的示例，在同一个阈值下比较短时峰值、持续超限和采样中断。示例只在浏览器中计算。</p>
+<section class="rd" id="rule-example" aria-labelledby="rd-title">
+  <div class="rd-heading">
+    <strong id="rd-title">训练任务内存上限</strong>
+    <span>模拟采样 · 每 5 秒</span>
+  </div>
+  <div class="rd-scenes" role="group" aria-label="内存变化">
+        <button type="button" data-scene="rise" aria-pressed="true">持续超限</button>
+        <button type="button" data-scene="spike" aria-pressed="false">短时峰值</button>
+        <button type="button" data-scene="gap" aria-pressed="false">采样中断</button>
+        <button type="button" data-scene="steady" aria-pressed="false">稳定运行</button>
+      </div>
+  <div class="rd-summary">
+    <div><span>当前 RSS</span><b id="rd-last">42.6 GiB</b></div>
+    <div><span>持续超限</span><b id="rd-time">120 s</b></div>
+    <div><span>当前状态</span><b id="rd-state" data-hit="true">待复核</b></div>
+  </div>
+  <div class="rd-plot">
+    <div class="rd-axis"><span>50</span><span>40</span><span>30</span><span>20</span></div>
+    <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H600M0 50H600M0 100H600M0 150H600" stroke="var(--line)" fill="none" stroke-dasharray="4 4"/>
+      <path id="rd-break"/>
+      <path id="rd-fill"/>
+      <path id="rd-trace"/>
+      <path id="rd-limit"/>
+    </svg>
+    <div class="rd-x"><span>0 s</span><span>60 s</span><span>120 s</span><span>180 s</span></div>
+  </div>
+  <div class="rd-legend"><span>RSS (GiB)</span><span>规则阈值</span><span hidden id="rd-blind">无数据</span></div>
+  <div class="rd-controls">
+    <div>
+      <label for="rd-slider">内存阈值 <output for="rd-slider" id="rd-number">32 GiB</output></label>
+      <input id="rd-slider" type="range" min="24" max="48" step="1" value="32">
+    </div>
+    <div>
+      <label for="rd-duration">最短持续时间</label>
+      <select id="rd-duration">
+                <option value="30">30 秒</option>
+                <option value="60">60 秒</option>
+                <option value="120" selected>120 秒</option>
+                <option value="180">180 秒</option>
+              </select>
+    </div>
+  </div>
+  <div class="rd-foot">
+    <p class="rd-note" role="status" id="rd-note">超限持续时间达到要求，生成一条待复核事件。</p>
+    <button type="button" id="rd-reset">重置</button>
+  </div>
+</section>
+
+<ol>
+<li>点前台消息或打开 <strong>异常事件 → 待复核</strong>。用任务、成员或规则名称检索。窄窗口点开一条后可返回列表。</li>
+<li>核对服务器、任务、PID、规则版本和触发时间。图中实线是采样值，虚线是阈值。多个条件要看清是全部满足还是任意满足。</li>
+<li>从 <strong>任务详情</strong> 核对工作进程和资源。可选的 <a href="settings.html#ai">AI 分析</a> 给出依据、尚不确定的地方和下一步建议。模型没有执行权限。</li>
+<li>确认无需处置时点 <strong>忽略本次</strong>。确需停止时，先保存检查点，再核对身份和影响范围，按提示确认 <strong>请求退出</strong>。未获授权时请联系任务负责人。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-incident.webp?v=0a44955fb8"><img src="assets/zh-incident.webp?v=0a44955fb8" width="1360" height="876" loading="lazy" decoding="async" alt="异常事件左侧按状态筛选，右侧显示触发时的趋势、判定条件、分析建议和处置进度。使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>异常事件左侧按状态筛选，右侧显示触发时的趋势、判定条件、分析建议和处置进度。使用演示数据</figcaption></figure>
+<p><a href="settings.html#rules">管理规则</a> 决定何时触发。<a href="settings.html#ai">异常提醒</a> 决定是否弹窗。清空通知后仍然可以从异常事件中找到记录。</p>
+<h2 id="audit">处置记录</h2>
+<p>打开 <strong>处置记录</strong>，按时间、对象或操作结果查找处理经过。对照事件编号核查触发、分析、人工决定和执行结果。请求已发送只说明发出了信号，是否退出应再查看进程列表。连接中断后出现 <strong>待核实</strong> 时，先重连并核对进程身份及其最新状态，避免重复请求。</p>
 <h2 id="launch">启动 Python 或 Bash 脚本</h2>
 <ol>
 <li>选择当前服务器上的 <code>.py</code> 或 <code>.sh</code> 文件，或填写远端绝对路径。工作目录留空时使用脚本所在目录。如果数据集路径相对项目根目录，手动填入根目录。</li>
 <li>等待探测完成。后台方式由远端实际能运行的程序决定。更改路径后可重新检测。两种方式都不可用时，可在<a href="files.html#terminal">远端终端</a>检查 PATH。</li>
 <li>Python 脚本选择已识别的解释器，或输入绝对路径。探测覆盖 Conda、Mamba、Micromamba、uv、Poetry、pip 和常见虚拟环境位置。检测到包管理器不一定代表项目环境已建好。启动时使用选定的 Python 可执行文件。Shell 脚本使用 Bash。</li>
 <li>在 <strong>脚本参数</strong> 中填入例如 <code>--epochs 80 --run-name "test 01"</code>。这里传递参数，不展开管道、重定向或命令替换。需要复杂启动逻辑时，将命令写入自己的 Bash 脚本。</li>
-<li>按需勾选 <strong>启动成功后自动监视此 PID</strong>，再点 <strong>启动脚本</strong>。在 <strong>启动记录</strong> 核对 PID、启动方式、目录和状态。仅在确认进程仍然存活时自动加监视。</li>
+<li>按需勾选 <strong>启动成功后自动监视此 PID</strong>，再点 <strong>启动脚本</strong>。在 <strong>后台任务</strong> 核对 PID、启动方式、目录和状态。仅在确认进程仍然存活时自动加监视。</li>
 </ol>
 <figure><a class="zoom" href="assets/zh-launcher.webp?v=19fe69d588"><img src="assets/zh-launcher.webp?v=19fe69d588" width="660" height="463" loading="lazy" decoding="async" alt="从远端探测到的 Conda 解释器启动 train.py，使用 tmux 并开启监视"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>从远端探测到的 Conda 解释器启动 train.py，使用 tmux 并开启监视</figcaption></figure>
 <div class="table"><table>
@@ -92,7 +205,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>启动记录属于当前会话，最多 64 条。启动成功表示客户端已确认本次启动结果。训练能否完成仍取决于程序本身。脚本很快退出时请检查参数、解释器、工作目录和训练日志。启动超时后请先刷新进程列表，避免重复启动。</p>
+<p>后台任务属于当前会话，最多 64 条。启动成功表示客户端已确认本次启动结果。训练能否完成仍取决于程序本身。脚本很快退出时请检查参数、解释器、工作目录和训练日志。启动超时后请先刷新进程列表，避免重复启动。</p>
 <h2 id="gpu">读懂 GPU 进程表</h2>
 <p><strong>监视</strong> 页按 PID 合并多卡信息。下例中 GPU 1 和 2 分别占用 444 和 462 MiB，系统常驻内存 RSS 只计一次。</p>
 <div class="table"><table>
@@ -130,7 +243,7 @@
 <figure><a class="zoom" href="assets/zh-proc-list.webp?v=001209a38e"><img src="assets/zh-proc-list.webp?v=001209a38e" width="1280" height="842" loading="lazy" decoding="async" alt="按 PID、进程名或目录筛选。选中后可添加监视或请求停止"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>按 PID、进程名或目录筛选。选中后可添加监视或请求停止</figcaption></figure>
 <figure><a class="zoom" href="assets/zh-proc-details.webp?v=58bddf895c"><img src="assets/zh-proc-details.webp?v=58bddf895c" width="656" height="394" loading="lazy" decoding="async" alt="进程详情保留完整目录，支持复制与滚动"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>进程详情保留完整目录，支持复制与滚动</figcaption></figure>
 <h2 id="end">结束进程和确认权限</h2>
-<p>先保存训练检查点。在 <strong>进程列表</strong> 或 <strong>启动记录</strong> 核对服务器、用户、PID 和启动时间，选择 <strong>结束进程</strong>，确认后发送 TERM。仅在正常退出失败并能承担数据丢失风险时选择 <strong>强制结束</strong>。对由客户端创建且身份仍匹配的独立任务组，停止可能同时影响它的子进程。</p>
+<p>先保存训练检查点。在 <strong>进程列表</strong> 或 <strong>后台任务</strong> 核对服务器、用户、PID 和启动时间，选择 <strong>结束进程</strong>，确认后发送 TERM。仅在正常退出失败并能承担数据丢失风险时选择 <strong>强制结束</strong>。对由客户端创建且身份仍匹配的独立任务组，停止可能同时影响它的子进程。</p>
 <p>执行前会重新检查目标。PID 已被复用、端口换了占用者或目标受保护时会跳过。界面显示成功或失败，失败时还可在<a href="settings.html#events">通知中心</a>查看。回到列表刷新，确认进程确实退出。</p>
 <p>需要额外权限的受支持操作会先显示服务器和操作范围。可以取消，也可以提供当前远端用户的 sudo 密码。免密策略可直接确认。授权只限当前请求。不会自动复用 SSH 登录密码。普通脚本和 Git 操作始终使用当前 SSH 用户权限。</p>
 <h2 id="ports">检测和释放端口</h2>

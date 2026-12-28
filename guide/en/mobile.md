@@ -10,6 +10,8 @@ The Android debug APK requires Android 9 or later. Verify the source and SHA-256
 
 Targeted at HarmonyOS 5.1 API 18. Extract the archive and open `DevEcoProject` in DevEco Studio. Configure your own application identity and signing credentials, then use debug signing for device tests. Build a release-signed APP and follow the [Huawei upload guide](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/agc-help-release-app-upload-pkg-0000002277983368) before distribution. Neither unsigned package is ready for store submission.
 
+**DevEco Studio 26**　[Project](release:RemoteAnything-HarmonyOS-DevEco26-project.zip) · [Unsigned HAP](release:RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned.hap) · [Unsigned APP](release:RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned-APP.zip) · [Checksums](release:SHA256SUMS-HarmonyOS-DevEco26.txt). This set targets API 26 with compatibility starting at 6.1.0 (API 23).
+
 1. On **Servers (服务器)**, tap **＋**. Enter the host, SSH port and username separately.
 2. Choose a password, a private key file or a pasted private key. Include the BEGIN and END lines. Supply a passphrase for an encrypted key. Long-press an input to use the system editing menu.
 3. Verify the server fingerprint before signing in. The app saves connection details and host fingerprints. It does not store passwords, private keys or passphrases in profiles. Keep clipboard and keyboard history in mind when pasting sensitive text.
@@ -52,6 +54,19 @@ Open **Training (训练)** and enter the absolute path on the server, such as `/
 - Direct mode ends with the session. For tmux, reconnect to the same server, log directory and mode to recover the service. To change modes on mobile, stop the service first and then start it in the new mode.
 
 If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find `tensorboard` or `conda` and whether the remote port is available.
+
+## Review incidents on a phone {#review}
+
+On Android, HarmonyOS or iOS, open **More → Process management** (更多 → 进程管理). Swipe the tabs to see jobs, processes, watches, launches, ports, members, history, incidents and activity. Tablets can show the list and evidence side by side.
+
+![Mobile workspace with sample data. The overview, pending incidents and selected job's memory trend and analysis](shot:lab-review)
+
+1. Register a folder in **成员**. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.
+2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
+3. In **管理规则** choose one or more conditions, a duration and a cooldown. Open **复核** to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.
+4. For advice, open the gear and **AI 管理**. Enter a trusted HTTPS URL, model and API key. Test the connection and apply the settings. For DeepSeek, try `https://api.deepseek.com` with a model available to your account. Use a [Chat Completions](https://api-docs.deepseek.com/) compatible service. The test requests a short response and can use credits.
+
+Your phone contacts the configured service directly. The key lasts for the current workspace. Automatic analysis requires both the automation option and permission on the rule. AI can give advice only. The workspace retains up to 50 incidents and 80 actions and discards older history first under storage pressure. Sampling can pause if you leave the workspace or the system suspends the app.
 
 ## Terminal and files {#tools}
 

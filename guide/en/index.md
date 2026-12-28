@@ -1,4 +1,4 @@
-[v1.8.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.8.0) brings [curves, images, audio and hyperparameters](tensorboard.html#gallery) into one dashboard. Launch scripts in [Process management](processes.html#launch) and review or commit changes in [Git Graph](git-graph.html#write). On desktop press **F1** for help with the current page.
+[v1.9.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.9.0) adds [member usage](processes.html#members), [history exports](processes.html#history) and [incident review](processes.html#policies). Test [local AI tools](settings.html#ai) on desktop or [configure an API](mobile.html#review) on mobile. Press **F1** on desktop for page-specific help.
 
 ## Choose a download {#download}
 

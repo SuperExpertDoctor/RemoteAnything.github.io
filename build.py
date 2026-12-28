@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.8.0"
+VERSION = "v1.9.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -40,8 +40,8 @@ PAGES = [
      "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
      "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
     ("processes", "进程管理", "Process management",
-     "启动 Python 和 Bash 脚本，监视显存和内存，核对进程身份并释放端口。",
-     "Launch Python or Bash scripts, watch GPU and host memory, identify processes and release ports."),
+     "找出谁在用 GPU，核对脚本启动方式，导出进程历史并复核异常。",
+     "Identify GPU users, trace how a job started, export process history and review incidents."),
     ("files", "终端与文件传输", "Terminal & files",
      "用 Bash 定位远端目录，通过 SFTP 上传代码或取回训练结果。",
      "Navigate remote folders with Bash and move scripts and model weights over SFTP."),
@@ -58,8 +58,8 @@ PAGES = [
      "用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。",
      "Connect over SSH, compare training runs and follow a metric on the Lock Screen with the SwiftUI client."),
     ("settings", "设置、托盘与日志", "Settings, tray & logs",
-     "调整界面和关闭行为，管理登录凭据、本地存档与日志容量。",
-     "Configure the desktop, credentials, data storage and session log limits."),
+     "设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。",
+     "Configure sampling, resource rules, AI tools, alerts, archives and logs."),
     ("help", "常见问题", "Troubleshooting",
      "从连接、采样和事件文件入手，定位工作区中常见的问题。",
      "Check the connection, resource samples and event files to narrow down problems."),
@@ -67,6 +67,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
+    "lab-review": (("任务概览", "异常列表", "分析证据"), ("Jobs", "Incidents", "Evidence")),
     "lab-metrics": (("综合看板", "同步回放", "超参数"), ("Dashboard", "Replay", "Parameters")),
     "lab-tools": (("启动脚本", "检测端口", "Git Graph"), ("Run script", "Check port", "Git Graph")),
     "android-network": (("在线", "采样延迟", "已断开"), ("Online", "Delayed", "Offline")),
@@ -78,6 +79,7 @@ ENV = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True,
                   undefined=StrictUndefined, trim_blocks=True)
 TEMPLATE = ENV.get_template("page.html")
 DEMO = ENV.get_template("metric-demo.html")
+RULE_DEMO = ENV.get_template("rule-demo.html")
 
 
 def plain(html):
@@ -157,7 +159,12 @@ def render(lang):
             demo = DEMO.render(t=lambda a, b: a if zh else b)
             demo = "\n".join(x.rstrip() for x in demo.splitlines() if x.strip())
             body = body.replace('<div id="tree-example"></div>', demo)
+        if page["id"] == "processes":
+            marker = '<div id="rule-demo"></div>'
+            assert body.count(marker) == 1
+            body = body.replace(marker, RULE_DEMO.render(t=lambda a, b: a if zh else b))
         write(out / page["url"], TEMPLATE.render(
+            rule_css=revision("rule-demo.css"), rule_js=revision("rule-demo.js"),
             demo_css=revision("metric-demo.css"), demo_js=revision("metric-demo.js"),
             zh=zh, t=lambda a, b: a if zh else b, page=page, pages=pages, i=i,
             group=groups[max(n for n in groups if n <= i)], groups=groups,
