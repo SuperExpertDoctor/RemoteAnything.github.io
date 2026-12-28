@@ -19,14 +19,14 @@ Suppose three people use one Linux account, `train`. Open **Users → Register f
 
 ![Members with their resource usage, registered directories and processes. Names and paths are examples](shot:team)
 
-- The client uses the working directory to assign a job. For nested paths the closest match wins. Check ambiguous or unassigned entries before making a decision.
+- The client uses the working directory to assign a job. Each connection can have up to 128 folders. The remote path is checked before registration. The app rejects duplicate, parent and child paths. If `/data/team/lin` is registered, leave `/data/team` and `/data/team/lin/run1` out. Check ambiguous or unassigned entries before making a decision.
 - **Disk** measures directory space. **RSS** is resident host memory. **VRAM** is GPU memory. Disk scans have their own slower schedule.
 - Select a member to inspect processes and open history. These labels are local. Server accounts and permissions stay unchanged. A regular account and root may see different sets of processes.
 
 ## Record and export process history {#history}
 
 1. Enable recording under [Sampling & storage](settings.html#sampling) or use **Record history** for this server in **Process history**.
-2. Choose the last 24 hours, 7 days, 30 days or a custom range. Filter by start time to find new jobs. Choose **Ran in range** to include training that started before the range.
+2. Choose the last 24 hours, 7 days, 30 days, the current month or a custom range. Filter by start time to find new jobs. Choose **Ran in range** to include training that started before the range.
 3. Group by job or process, then filter by member, launch method or state. Inspect the time range, peaks and gaps in details.
 4. Select **Export report**. Choose XLSX for a report, CSV for a spreadsheet or JSON for further analysis. Review usernames, script names and paths before sharing.
 

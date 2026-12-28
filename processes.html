@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=baa0d26637"></script>
+<script defer src="search.js?v=cff9f34600"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
 <link rel="stylesheet" href="assets/rule-demo.css?v=75afb04996">
 <script defer src="assets/rule-demo.js?v=e74f84d616"></script>
@@ -101,14 +101,14 @@
 <p>例如三名同学共用 Linux 账号 <code>train</code>。打开 <strong>用户管理 → 登记目录</strong>，把 <code>/data/team/lin</code> 登记给一名成员。名称留空时显示 <code>lin</code>。一个人可以登记多个项目目录。</p>
 <figure><a class="zoom" href="assets/zh-team.webp?v=bdf440548c"><img src="assets/zh-team.webp?v=bdf440548c" width="1360" height="876" loading="lazy" decoding="async" alt="成员资源表和选中成员的目录、训练进程与资源用量。示例姓名和目录为演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>成员资源表和选中成员的目录、训练进程与资源用量。示例姓名和目录为演示数据</figcaption></figure>
 <ul>
-<li>客户端按工作目录归属任务。目录嵌套时优先采用更具体的匹配。无法判断的进程应先核对目录，避免错误归属。</li>
+<li>客户端按工作目录归属任务。每个连接最多登记 128 个目录。登记前会核验远端真实路径，重复或相互包含的目录会被拒绝。例如已有 <code>/data/team/lin</code> 时，请勿再登记 <code>/data/team</code> 或 <code>/data/team/lin/run1</code>。无法判断的进程应先核对目录，避免错误归属。</li>
 <li><strong>空间</strong> 表示目录占用的磁盘空间，<strong>RSS</strong> 表示驻留内存，<strong>显存</strong> 表示进程在 GPU 上使用的内存。目录统计较慢，按单独的周期更新。</li>
 <li>选择成员可看进程明细并进入历史。登记只改变本地统计方式，远端账号、文件权限不变。普通账号和 root 能读取的进程范围可能不同。</li>
 </ul>
 <h2 id="history">记录和导出进程历史</h2>
 <ol>
 <li>在 <a href="settings.html#sampling">采样与存储</a> 启用持续记录，也可在 <strong>进程历史</strong> 为当前服务器开启记录。</li>
-<li>选择最近 24 小时、7 天、30 天或自定义日期。要查本周新开的训练，就按启动时间筛选。要查本周用过资源的任务，就选运行区间，跨周运行的任务也能查到。</li>
+<li>选择最近 24 小时、7 天、30 天、本月或自定义日期。要查本周新开的训练，就选 <strong>期间启动</strong>。要查本周用过资源的任务，就选 <strong>期间运行过</strong>，跨周运行的任务也能查到。</li>
 <li>按进程或任务查看，筛选成员、启动方式与运行状态。打开详情查看时间范围、资源峰值和采样空缺。</li>
 <li>点 <strong>导出报表</strong>。汇报可用 XLSX，表格处理可用 CSV，进一步分析可用 JSON。分享前检查用户名、脚本名和路径。</li>
 </ol>

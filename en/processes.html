@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=5d00bf8c00"></script>
+<script defer src="search.js?v=af1ea6d05e"></script>
 <script defer src="../assets/app.js?v=eff23a59ac"></script>
 <link rel="stylesheet" href="../assets/rule-demo.css?v=75afb04996">
 <script defer src="../assets/rule-demo.js?v=e74f84d616"></script>
@@ -101,14 +101,14 @@
 <p>Suppose three people use one Linux account, <code>train</code>. Open <strong>Users → Register folder</strong> and assign <code>/data/team/lin</code> to one person. Leave the name empty to use <code>lin</code>. A person can have several project folders.</p>
 <figure><a class="zoom" href="../assets/en-team.webp?v=26feeb1c83"><img src="../assets/en-team.webp?v=26feeb1c83" width="1360" height="876" loading="lazy" decoding="async" alt="Members with their resource usage, registered directories and processes. Names and paths are examples"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Members with their resource usage, registered directories and processes. Names and paths are examples</figcaption></figure>
 <ul>
-<li>The client uses the working directory to assign a job. For nested paths the closest match wins. Check ambiguous or unassigned entries before making a decision.</li>
+<li>The client uses the working directory to assign a job. Each connection can have up to 128 folders. The remote path is checked before registration. The app rejects duplicate, parent and child paths. If <code>/data/team/lin</code> is registered, leave <code>/data/team</code> and <code>/data/team/lin/run1</code> out. Check ambiguous or unassigned entries before making a decision.</li>
 <li><strong>Disk</strong> measures directory space. <strong>RSS</strong> is resident host memory. <strong>VRAM</strong> is GPU memory. Disk scans have their own slower schedule.</li>
 <li>Select a member to inspect processes and open history. These labels are local. Server accounts and permissions stay unchanged. A regular account and root may see different sets of processes.</li>
 </ul>
 <h2 id="history">Record and export process history</h2>
 <ol>
 <li>Enable recording under <a href="settings.html#sampling">Sampling &amp; storage</a> or use <strong>Record history</strong> for this server in <strong>Process history</strong>.</li>
-<li>Choose the last 24 hours, 7 days, 30 days or a custom range. Filter by start time to find new jobs. Choose <strong>Ran in range</strong> to include training that started before the range.</li>
+<li>Choose the last 24 hours, 7 days, 30 days, the current month or a custom range. Filter by start time to find new jobs. Choose <strong>Ran in range</strong> to include training that started before the range.</li>
 <li>Group by job or process, then filter by member, launch method or state. Inspect the time range, peaks and gaps in details.</li>
 <li>Select <strong>Export report</strong>. Choose XLSX for a report, CSV for a spreadsheet or JSON for further analysis. Review usernames, script names and paths before sharing.</li>
 </ol>

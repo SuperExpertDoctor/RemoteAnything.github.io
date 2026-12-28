@@ -82,7 +82,7 @@ After startup the desktop app locates Codex CLI, Claude Code, Gemini CLI and Ope
 
 1. Open **CLI & connection tests**. Rescan or use the gear for a trusted executable path and optional HTTPS test host. Your CLI provides its own account and model configuration.
 2. Select **Test connection**. The client checks HTTPS and requests a short fixed response. This can consume credits. If HTTPS works but the reply fails, check the CLI login, model permissions and usage limits. A successful check lasts five minutes.
-3. In **AI settings**, enable AI before requesting analysis from an incident. It starts off. Automatic analysis also requires enabling that option and allowing it in the rule. You can limit requests per hour and adjust the timeout.
+3. In **AI settings**, enable AI before requesting analysis from an incident. It starts off. Automatic analysis also requires enabling that option and allowing it in the rule. The default limit is 12 analyses per hour with a 45-second timeout. Adjust both here or clear **Show AI results in a pop-up** to check results at your convenience.
 4. **Incident alerts** controls rule, analysis and action failure messages. Alerts appear inside the open app and as system notifications when minimized to the tray. You can still check incidents and activity with pop-ups off.
 
 Analysis uses numeric evidence, thresholds and durations. Your optional instructions or rule draft requests may also reach the provider. Leave out personal data and secrets. Sampling, rules and manual review continue with AI off. On a phone, see [API setup](mobile.html#review).

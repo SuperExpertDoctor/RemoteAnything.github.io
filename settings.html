@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=baa0d26637"></script>
+<script defer src="search.js?v=cff9f34600"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
@@ -154,7 +154,7 @@
 <p>进入 <strong>管理规则 → 新建规则</strong>。下例适用于一台共享训练服务器。先用人工复核观察规则效果。</p>
 <ol>
 <li>选服务器和对象。选 <strong>训练任务</strong> 汇总主进程和工作进程，选 <strong>单个进程</strong> 检查一个 PID，选 <strong>成员汇总</strong> 评估个人配额。目录空间只用于成员。</li>
-<li>设 <strong>运行内存 &gt; 32 GiB</strong>、持续 <strong>120 秒</strong>、冷却 <strong>600 秒</strong>。一条规则可以有 1 至 8 个条件，用 <strong>全部满足</strong> 或 <strong>任一满足</strong> 组合。需要独立计时和通知时，请拆成不同规则。</li>
+<li>设 <strong>运行内存 &gt; 32 GiB</strong>、持续 <strong>120 秒</strong>、冷却 <strong>600 秒</strong>。一条规则可以有 1 至 8 个条件，用 <strong>全部满足</strong> 或 <strong>任意满足</strong> 组合。需要独立计时和通知时，请拆成不同规则。</li>
 <li>选择 <strong>人工复核</strong>。点 <strong>试算</strong> 查看近 24 小时可用历史中的命中对象，也可以先在<a href="processes.html#policies">交互示例</a>感受持续时间的影响。确认无误后再启用并保存。</li>
 <li>在 <strong>异常事件</strong> 查看触发时的读数、条件和处置进度。采样中断会重置连续超限计时。冷却用于限制重复提醒。</li>
 </ol>
@@ -166,7 +166,7 @@
 <ol>
 <li>在 <strong>CLI 与连接测试</strong> 看已安装的工具。缺少程序时可重新扫描，或点该行齿轮，指定可信程序路径和可选的 HTTPS 检测域名。账号与模型沿用工具自己的配置。</li>
 <li>点对应的 <strong>测试连接</strong>。客户端先验证 HTTPS 连接，再请求一次固定短回复。测试可能消耗额度。网络成功但回复失败时，检查所选工具的登录、模型权限与用量。成功结果缓存 5 分钟。</li>
-<li>在 <strong>AI 管理</strong> 开启总开关，再从事件中请求分析。默认关闭。要自动分析，另开 <strong>持续异常时自动分析</strong>，并在对应规则中允许 AI 辅助分析。可限制每小时次数和超时。</li>
+<li>在 <strong>AI 管理</strong> 开启总开关，再从事件中请求分析。默认关闭。要自动分析，另开 <strong>持续异常时自动分析</strong>，并在对应规则中允许 AI 辅助分析。默认每小时最多 12 次分析，单次超时 45 秒，可在此调整。需要建议但希望减少打扰时，关闭 <strong>弹出 AI 分析结果</strong>。</li>
 <li>打开 <strong>异常提醒</strong>，可分别调整资源规范异常、AI 分析完成、操作失败的提醒。应用打开时显示应用内消息，最小化至托盘后使用系统通知。关闭弹窗仍可查阅事件和处置记录。</li>
 </ol>
 <p>自动分析仅提供数值、阈值和持续时间等证据。自定义分析偏好与生成规则草案的文字也可能发给模型，请勿填写密钥或个人信息。AI 关闭时，数据采样、规则和人工复核仍可独立工作。手机端请看 <a href="mobile.html#review">API 配置</a>。</p>

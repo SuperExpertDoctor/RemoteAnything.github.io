@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=baa0d26637"></script>
+<script defer src="search.js?v=cff9f34600"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
@@ -146,7 +146,7 @@ open RemoteAnything.xcodeproj
 <p>使用终端查看训练日志或输入命令。点常用命令会立即发送，控制键包括 Esc、Tab、Ctrl+C 和方向键。离开设备前，请确认长时间运行的任务不依赖当前交互式终端。</p>
 <p>在 <strong>远程文件</strong> 中浏览目录。点文件下载，或点上传按钮从系统文件选择器选择文件。长按日志目录或点右侧菜单，选 <strong>用于训练看板</strong>，即可带入路径。服务器需要启用 SFTP。从系统「文件」中使用 RemoteAnything 打开文件时，先核对待上传的服务器和目录，再确认上传。上传遇到同名文件会停止。传输中断后请检查目标文件是否完整。</p>
 <h2 id="tools">更多工具与通知</h2>
-<p>从 <strong>更多 → 进程管理</strong> 可进入任务概览、成员与历史、规则和异常复核。iPhone 与 iPad 直接使用配置的 HTTPS 接口。参见<a href="mobile.html#review">复核流程和 API 配置</a>。</p>
+<p>连接真实 SSH 服务器后，从 <strong>更多 → 进程管理</strong> 可进入任务概览、成员与历史、规则和异常复核。<code>-demo</code> 模式仅提供示例检查项。iPhone 与 iPad 直接使用配置的 HTTPS 接口。参见<a href="mobile.html#review">复核流程和 API 配置</a>。</p>
 <ul>
 <li><strong>更多 → 进程管理</strong> 支持启动脚本、监视、核对 PID、停止任务和管理端口。<strong>Git Graph</strong> 打开仓库后默认只读，允许更改后可管理工作区。参见<a href="mobile.html#tools">手机端操作图示</a>。</li>
 <li>点铃铛打开 <strong>通知中心</strong>，点消息查看详情并标为已读，也可点 <strong>全部已读</strong>。通知中心最多保留本次使用期间的 80 条消息。需要系统提醒时，在 <strong>更多</strong> 打开 <strong>允许系统通知</strong> 并授予权限。后台暂停采样期间不会产生新读数或空闲提醒。</li>

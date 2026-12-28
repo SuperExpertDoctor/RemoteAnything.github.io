@@ -93,7 +93,7 @@ Opening a document from Files in RemoteAnything prompts you to confirm the serve
 
 ## More tools and notifications {#tools}
 
-Open **More → Process management** for jobs, members, history, rules and incident review. iPhone and iPad use the HTTPS endpoint you configure. See [review and API setup](mobile.html#review).
+After connecting to a real SSH server, open **More → Process management** for jobs, members, history, rules and incident review. The `-demo` workspace provides example inspectors only. iPhone and iPad use the HTTPS endpoint you configure. See [review and API setup](mobile.html#review).
 
 - In **更多 → 进程管理**, launch or watch scripts, check a PID, stop a process and inspect ports. **Git Graph** opens read-only. Allow changes to edit the working tree. See the [mobile layout](mobile.html#tools).
 - Tap the bell to open **通知中心**. Open a message to mark it read or choose **全部已读**. This list keeps up to 80 messages from the current session. To receive system notifications, enable **允许系统通知** under **更多** and grant permission. While background sampling is paused, the client has no new readings to trigger idle alerts.

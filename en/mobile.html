@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=5d00bf8c00"></script>
+<script defer src="search.js?v=af1ea6d05e"></script>
 <script defer src="../assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
@@ -124,9 +124,9 @@ done
 <p>On Android, HarmonyOS or iOS, open <strong>More → Process management</strong> (更多 → 进程管理). Swipe the tabs to see jobs, processes, watches, launches, ports, members, history, incidents and activity. Tablets can show the list and evidence side by side.</p>
 <figure data-frames="Jobs|Incidents|Evidence"><a class="zoom" href="../assets/lab-review.webp?v=8881a78896"><img src="../assets/lab-review.webp?v=8881a78896" width="1230" height="871" loading="lazy" decoding="async" alt="Mobile workspace with sample data. The overview, pending incidents and selected job's memory trend and analysis"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Mobile workspace with sample data. The overview, pending incidents and selected job's memory trend and analysis</figcaption></figure>
 <ol>
-<li>Register a folder in <strong>成员</strong>. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.</li>
-<li>In the gear menu open <strong>采样与存储</strong> to enable local history. Sampling needs a visible workspace and active connection. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.</li>
-<li>In <strong>管理规则</strong> choose one or more conditions, a duration and a cooldown. Open <strong>复核</strong> to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.</li>
+<li>Register up to 24 non-overlapping folders per connection in <strong>成员</strong>. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.</li>
+<li>In the gear menu open <strong>采样与存储</strong> to enable local history. Sampling needs a visible workspace and active connection. Choose a 5, 10, 15, 30 or 60 second interval. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.</li>
+<li>In <strong>管理规则</strong> add up to 12 rules per connection. Choose one or more conditions, a duration and a cooldown. Open <strong>复核</strong> to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.</li>
 <li>For advice, open the gear and <strong>AI 管理</strong>. Enter a trusted HTTPS URL, model and API key. Test the connection and apply the settings. For DeepSeek, try <code>https://api.deepseek.com</code> with a model available to your account. Use a <a href="https://api-docs.deepseek.com/">Chat Completions</a> compatible service. The test requests a short response and can use credits.</li>
 </ol>
 <p>Your phone contacts the configured service directly. The key lasts for the current workspace. Automatic analysis requires both the automation option and permission on the rule. AI can give advice only. The workspace retains up to 50 incidents and 80 actions and discards older history first under storage pressure. Sampling can pause if you leave the workspace or the system suspends the app.</p>

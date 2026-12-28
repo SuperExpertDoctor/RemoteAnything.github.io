@@ -61,9 +61,9 @@ On Android, HarmonyOS or iOS, open **More → Process management** (更多 → �
 
 ![Mobile workspace with sample data. The overview, pending incidents and selected job's memory trend and analysis](shot:lab-review)
 
-1. Register a folder in **成员**. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.
-2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
-3. In **管理规则** choose one or more conditions, a duration and a cooldown. Open **复核** to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.
+1. Register up to 24 non-overlapping folders per connection in **成员**. A blank name defaults to the last path component. In the overview search by member, PID or job to check launch methods and usage.
+2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Choose a 5, 10, 15, 30 or 60 second interval. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
+3. In **管理规则** add up to 12 rules per connection. Choose one or more conditions, a duration and a cooldown. Open **复核** to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.
 4. For advice, open the gear and **AI 管理**. Enter a trusted HTTPS URL, model and API key. Test the connection and apply the settings. For DeepSeek, try `https://api.deepseek.com` with a model available to your account. Use a [Chat Completions](https://api-docs.deepseek.com/) compatible service. The test requests a short response and can use credits.
 
 Your phone contacts the configured service directly. The key lasts for the current workspace. Automatic analysis requires both the automation option and permission on the rule. AI can give advice only. The workspace retains up to 50 incidents and 80 actions and discards older history first under storage pressure. Sampling can pause if you leave the workspace or the system suspends the app.

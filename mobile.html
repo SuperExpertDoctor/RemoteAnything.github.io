@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=3ee8886672">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=baa0d26637"></script>
+<script defer src="search.js?v=cff9f34600"></script>
 <script defer src="assets/app.js?v=eff23a59ac"></script>
 </head>
 <body>
@@ -124,9 +124,9 @@ done
 <p>在 Android、HarmonyOS 或 iOS 中打开 <strong>更多 → 进程管理</strong>。手机横滑顶部标签，可在概览、进程、监视、启动、端口、成员、历史、复核和记录之间切换。平板横屏可以并排查看列表与证据。</p>
 <figure data-frames="任务概览|异常列表|分析证据"><a class="zoom" href="assets/lab-review.webp?v=8881a78896"><img src="assets/lab-review.webp?v=8881a78896" width="1230" height="871" loading="lazy" decoding="async" alt="手机工作区的演示数据。概览、待复核事件与选中事件的内存趋势和分析"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>手机工作区的演示数据。概览、待复核事件与选中事件的内存趋势和分析</figcaption></figure>
 <ol>
-<li>在 <strong>成员</strong> 登记项目目录。成员名留空时取最后一级文件夹名。回到 <strong>概览</strong>，按使用者、PID 或任务搜索，查看启动方式和资源。</li>
-<li>点齿轮进入 <strong>采样与存储</strong>，按需开启本机历史摘要。工作区可见、服务器连接有效时才会采样。按 UTC 日汇总，最多 340 条、最长 30 天。单次读取最多 1,000 个进程，摘要优先记录 GPU 和内存占用靠前的 260 个进程。可以导出 JSON。</li>
-<li>在 <strong>管理规则</strong> 设置一个或多个条件、持续时间和冷却时间。点 <strong>复核</strong> 查看异常。确认是哪个任务后，检查命中的阈值、实测值、持续时间和处理过程。采样中断会重新计时。</li>
+<li>在 <strong>成员</strong> 登记项目目录。每个连接最多 24 个目录，不能相互包含。成员名留空时取最后一级文件夹名。回到 <strong>概览</strong>，按使用者、PID 或任务搜索，查看启动方式和资源。</li>
+<li>点齿轮进入 <strong>采样与存储</strong>，按需开启本机历史摘要。工作区可见、服务器连接有效时才会采样。可选 5、10、15、30 或 60 秒采样。按 UTC 日汇总，最多 340 条、最长 30 天。单次读取最多 1,000 个进程，摘要优先记录 GPU 和内存占用靠前的 260 个进程。可以导出 JSON。</li>
+<li>在 <strong>管理规则</strong> 为每个连接添加最多 12 条规则，设置一个或多个条件、持续时间和冷却时间。点 <strong>复核</strong> 查看异常。确认是哪个任务后，检查命中的阈值、实测值、持续时间和处理过程。采样中断会重新计时。</li>
 <li>要获取建议，打开 <strong>齿轮 → AI 管理</strong>。填写可信的 HTTPS 地址、模型名和 API Key，点 <strong>测试连接</strong> 后应用设置。以 DeepSeek 为例，可填写 <code>https://api.deepseek.com</code> 和账号可用的模型名。服务需兼容 <a href="https://api-docs.deepseek.com/zh-cn/">Chat Completions</a>。测试会请求简短回复，可能产生费用。</li>
 </ol>
 <p>手机直接调用所填服务，密钥只在本次工作区使用。仅开启 AI 不会自动分析所有异常，自动分析与规则授权需要单独打开。AI 仅给出建议，不能操作远端进程。设备中最多保留 50 条异常和 80 条操作，空间不足时优先移除较早的历史摘要。退出工作区或系统暂停应用时，不能保证持续采样。</p>
