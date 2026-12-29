@@ -138,7 +138,7 @@ for name, lr in [("baseline", 0.0003), ("trial", 0.001)]:
 
 ## 从训练代码写入日志 {#logging}
 
-**先试一组可复现的实验**　下载[示例脚本 training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.11.0/src/examples/training_log.py)，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。
+**先试一组可复现的实验**　下载[示例脚本 training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.12.0/src/examples/training_log.py)，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。
 
 ```sh
 python training_log.py ./demo/tf-logs
@@ -213,6 +213,8 @@ def write_replay(writer, gif_path, step):
 
 ## 点选指标树 {#filters}
 
+在 **实验** 中单击运行名称，聚焦这次运行，同时选择当前类型下的全部指标。勾选框用于叠加多个运行。点 **全选指标** 查看所选实验的所有 Tag，需要横向比较时可选择共有指标。点击 **恢复筛选** 回到之前的选择。大组分页绘制。
+
 假设一个训练过程写出了 `collect/rollout/env_return`、`collect/rollout/total_return` 和 `collect/progress`。看板会按每个斜杠拆分层级。
 
 <div id="tree-example"></div>
@@ -233,7 +235,9 @@ def write_replay(writer, gif_path, step):
 
 ## 多目录对比与导出 {#compare}
 
-在当前服务器的 **实例管理** 勾选 2 到 8 个已启动的日志目录，再点 **对比选中实验**。同名指标叠加，单个目录独有的指标也可查看。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。
+要比较不同服务器、不同 Tag 或已离线的数据，先[归档实验](experiments.html#archives)，然后在 [数据分析](experiments.html#analysis) 按图指定各实验的 Tag。
+
+在当前服务器的 **实例管理** 勾选 2 到 8 个已启动的日志目录，再点 **对比选中实验**。同名指标叠加，单个目录独有的指标也可查看。大组每页最多显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。
 
 ![实验对比页将原始统计与平滑曲线分开展示，使用演示数据](shot:compare)
 

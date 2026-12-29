@@ -2,6 +2,8 @@ Using an Apple device? See [iPhone and iPad](apple.html) for source builds and L
 
 ## Install and connect {#install}
 
+Save loaded results to this device during training. The [offline library](experiments.html#mobile) on the servers page lets you compare runs from different hosts and pick tags separately for each chart.
+
 [Download the Android debug APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 
 The Android debug APK requires Android 9 or later. Verify the source and SHA-256 checksum. Different builds may use different signing keys. Back up connection details before upgrading.

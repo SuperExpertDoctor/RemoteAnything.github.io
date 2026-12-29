@@ -2,6 +2,8 @@
 
 ## Download and run {#build}
 
+Save loaded results to this device during training. The [offline library](experiments.html#mobile) on the servers page lets you compare runs from different hosts and pick tags separately for each chart.
+
 Requires **iOS 17 or iPadOS 17 or later**. [Verify the SHA-256 checksum](release:SHA256SUMS-mobile.txt) after downloading.
 
 | Device | Download | How to use it |
@@ -18,7 +20,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## Build from source {#source}
 
-For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.11.0) and configure signing in Xcode.
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.12.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.

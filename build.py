@@ -1,6 +1,6 @@
 """Render and check the static site. Run with Python 3.10+."""
 from hashlib import sha256
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -13,12 +13,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.11.0"
+VERSION = "v1.12.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
-    3: ("服务器工作区", "Workspace"),
-    10: ("移动端", "Mobile"),
-    12: ("参考", "Reference"),
+    4: ("服务器工作区", "Workspace"),
+    11: ("移动端", "Mobile"),
+    13: ("参考", "Reference"),
 }
 PAGES = [
     ("index", "快速上手", "Quick start",
@@ -30,6 +30,9 @@ PAGES = [
     ("ssh", "SSH 与服务器管理", "SSH & servers",
      "配置三种登录方式，保存连接，批量打开服务器工作区。",
      "Sign in, save profiles and open several servers in separate tabs."),
+    ("experiments", "实验中心", "Experiments",
+     "把多台服务器和本机的训练结果收进实验库。按实验选择不同的 Tag，保存多组对比图。",
+     "Archive runs across servers and local folders. Map each experiment’s tags to charts and save multiple comparison views."),
     ("resources", "资源监视与 GPU 雷达", "Resources & GPU radar",
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
@@ -96,6 +99,19 @@ def revision(filename):
     return sha256((ROOT / "assets" / filename).read_bytes()).hexdigest()[:10]
 
 
+def label_metrics(match):
+    """Reuse column names in compact layouts without hard-coding experiment names."""
+    table = match.group()
+    names = re.findall(r"<th>([^<]+)</th>", table)
+    if len(names) <= 2:
+        return table
+    count = table.count("<td>")
+    headings = [escape(unescape(n), quote=True) for n in names]
+    labels = iter(headings * (count // len(headings)))
+    table = re.sub("<td>", lambda _: f'<td data-column="{next(labels)}">', table)
+    return table.replace('class="table"', 'class="table metric-map"', 1)
+
+
 def render(lang):
     zh = lang == "zh"
     out = ROOT if zh else ROOT / "en"
@@ -133,6 +149,8 @@ def render(lang):
         body = re.sub(r'<p><img alt="([^"]+)" src="shot:([\w-]+)" /></p>', figure, body)
         body = body.replace("<table>", '<div class="table"><table>').replace(
             "</table>", "</table></div>")
+        if page["id"] == "experiments":
+            body = re.sub(r'<div class="table"><table>.*?</table></div>', label_metrics, body, flags=re.S)
         if not i:
             body = body.replace('<p><a href="https://github.com/',
                                 '<p class="packages"><a href="https://github.com/', 1)

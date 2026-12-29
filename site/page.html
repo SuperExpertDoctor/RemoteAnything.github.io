@@ -26,6 +26,7 @@
 'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14',
 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
 'M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1',
+'M4 3h16v5H4z M5 8v12h14V8 M9 12h6',
 'M2 12h5l3-8 4 16 3-8h5',
 'M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6',
 'M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
@@ -75,20 +76,26 @@
 <div class="eyebrow">{{ group }} {{ chevron }} <a href="{{ repo }}/tree/main">{{ branch }} main</a></div>
 <h1>{{ page.title }}</h1>
 <p>{{ page.lead }}</p>
-{% if page.id == 'tensorboard' %}
+{% if page.id == 'experiments' %}
 <div class="actions">
-<a class="primary" href="#filters">{{ icon(icons[4]) }}{{ t('试用指标树','Try the metric tree') }}</a>
+<a class="primary" href="#analysis">{{ icon(icons[5]) }}{{ t('对比多组指标','Compare metrics') }}</a>
+<a href="#archives">{{ t('归档实验','Archive runs') }}</a>
+<a href="#storage">{{ t('本地存储','Local storage') }}</a>
+</div>
+{% elif page.id == 'tensorboard' %}
+<div class="actions">
+<a class="primary" href="#filters">{{ icon(icons[5]) }}{{ t('试用指标树','Try the metric tree') }}</a>
 <a href="#text">{{ t('对比文本','Compare text') }}</a>
 <a href="#related">{{ t('关联进程','Related processes') }}</a>
 </div>
 {% elif page.id == 'processes' %}
 <div class="actions">
-<a class="primary" href="#rule-example">{{ icon(icons[6]) }}{{ t('试算内存告警','Try a memory rule') }}</a>
+<a class="primary" href="#rule-example">{{ icon(icons[7]) }}{{ t('试算内存告警','Try a memory rule') }}</a>
 <a href="#launch">{{ t('启动脚本','Run a script') }}</a>
 </div>
 {% elif page.id == 'settings' %}
 <div class="actions">
-<a class="primary" href="#ai">{{ icon(icons[12]) }}{{ t('测试 AI 接口','Test AI connection') }}</a>
+<a class="primary" href="#ai">{{ icon(icons[13]) }}{{ t('测试 AI 接口','Test AI connection') }}</a>
 <a href="#disk-alerts">{{ t('选择磁盘','Select disks') }}</a>
 <a href="#sampling">{{ t('采样与存储','Sampling & storage') }}</a>
 </div>
@@ -100,7 +107,7 @@
 {% elif not i %}
 <div class="actions">
 <a class="primary" href="#download">{{ icon(icons[1]) }}{{ t('下载桌面端','Get desktop app') }}</a>
-<a href="apple.html">{{ icon(icons[10]) }}iPhone {{ t('与','&') }} iPad</a>
+<a href="apple.html">{{ icon(icons[12]) }}iPhone {{ t('与','&') }} iPad</a>
 </div>
 {% endif %}
 </div>
@@ -108,7 +115,7 @@
 </div>
 {% if not i %}
 <div class="shortcuts" role="navigation" aria-label="{{ t('常用功能','Popular topics') }}">
-{% for n in [2, 3, 4, 6] %}<a href="{{ pages[n].url }}">{{ icon(icons[n]) }}{{ [t('SSH 连接','SSH setup'), t('GPU 雷达','GPU radar'), 'TensorBoard', t('进程管理','Processes')][loop.index0] }}{{ chevron }}</a>{% endfor %}
+{% for n in [2, 3, 5, 7] %}<a href="{{ pages[n].url }}">{{ icon(icons[n]) }}{{ [t('SSH 连接','SSH setup'), t('实验中心','Experiments'), 'TensorBoard', t('进程管理','Processes')][loop.index0] }}{{ chevron }}</a>{% endfor %}
 </div>
 {% endif %}
 <aside>

@@ -1,4 +1,4 @@
-[v1.11.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0) 可[对比实验参数](tensorboard.html#text)、[复用正在运行的 TensorBoard](tensorboard.html#related)，并[为每台服务器选择告警磁盘](settings.html#disk-alerts)。如需 AI 复核，请重新配置 [URL 与 API Key](settings.html#ai)。桌面按 **F1** 查看当前页面说明。
+[v1.12.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0) 在顶部增加了[全局实验库](experiments.html#library)。可以从多台服务器[归档实验](experiments.html#archives)，把不同的指标名映射到同一张图，再[保存多组分析视图](experiments.html#analysis)。在桌面端按 **F1** 打开当前页面说明。
 
 ## 下载便携版 {#download}
 
@@ -37,6 +37,8 @@
 如果服务已在服务器上运行，可直接[转发现有实例](tensorboard.html#forward)。看不到曲线时，先检查[日志目录和事件文件](help.html#events)。
 
 ## 记录实验与安排训练 {#research}
+
+要跨服务器比较数据，在顶部进入 **实验中心**，勾选实验后点 [开始分析](experiments.html#analysis)。已归档的实验在离线时也能打开。
 
 在服务器侧边栏打开 [科研工具](research.html#workspace)，保存实验配置和指标，或[比较 Conda 环境](research.html#conda)。需要自动启动训练时，先核对[训练队列](research.html#queue)的资源条件，再确认启用。切换页面后调度仍会继续。
 

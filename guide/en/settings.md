@@ -50,6 +50,8 @@ Go to **Settings → Preferences → Archives**. Select **SSH profiles** or **Sn
 
 ## Sampling and storage {#sampling}
 
+To move profiles, logs, samples and experiment archives together, use **Preferences → [Storage](experiments.html#storage)**. The default root contains `archive/`, `logs/`, `samples/`, `tensorboard/`, `cache/` and `exports/`. The experiment quota is independent of per-server log limits.
+
 Open **Settings → Sampling & storage**. Leave recording off for live checks. For historical reports, enable recording by default on connection or turn it on for a single server. Check the recorded range in [Process history](processes.html#history).
 
 | Setting | Default | Tip |
@@ -85,7 +87,7 @@ AI starts off. Sampling, rules and manual review work independently. Starting wi
 1. Go to **Settings → AI settings** and enter your provider's URL and API key. Use the base URL, such as `https://api.example.com/v1`, or a full `/chat/completions` endpoint. Leave the model empty to query `/models`. If the service does not list models, enter a model available to your account.
 2. Select **Test connection** for a short model response. Tests and analysis requests may incur charges. For failures, check the URL, credentials, model access and quota. Retest after changing the URL, key or model. Results older than five minutes are rechecked before analysis.
 3. After a successful test, enable **AI management**. To keep the key only for this session, turn off **Save API key in system keyring**. If the system keyring is unavailable, the key stays in memory. See [mobile settings](mobile.html#review) on a phone.
-4. For automatic reviews, enable **Analyse persistent violations automatically** and allow AI analysis in the relevant [rule](#rules). **Show AI results in a pop-up** starts off. View results in [Incidents](processes.html#policies) at any time. With pop-ups enabled, the app shows an in-app message when open and a system notification when minimized to the tray.
+4. For automatic reviews, enable **Analyse persistent violations automatically** and allow AI analysis in the relevant [rule](#rules). **Show AI results in a pop-up** starts off. View results in [Incidents](processes.html#policies) at any time. With pop-ups enabled, the app shows an in-app message when open and a system notification when minimized to the taskbar or the tray.
 
 Analysis sends numeric evidence, thresholds and durations to your provider. Your optional instructions and rule draft requests may also be sent. Leave out credentials and personal information. The model can advise you but cannot run server commands.
 
@@ -128,7 +130,7 @@ Click the bell next to **Settings** at the lower left. [Git watches](git-graph.h
 - A red dot on the **bell** indicates unread messages. A red dot on the **app icon** means at least one server is online.
 - Opening the list preserves unread messages. Click a card to mark it as read, or choose **Mark all as read**. Click **×** to close the list.
 - The broom clears all read and unread messages after confirmation. Session logs are kept. The inbox holds the latest 100 messages until you quit.
-- When in-app alerts are enabled, a card appears at the bottom right for five seconds. Hover to pause or click **×** to dismiss it. The message stays in the inbox. Opening details takes you to the related view. When minimized to the tray, the operating system handles notification timing. Confirmation prompts still wait for your choice.
+- When in-app alerts are enabled, a card appears at the bottom right for five seconds. Hover to pause or click **×** to dismiss it. The message stays in the inbox. Opening details takes you to the related view. When minimized to the taskbar or the tray, the operating system handles notification timing. Confirmation prompts still wait for your choice.
 
 ![Disk notification with a countdown bar, shown with sample data](shot:disk-toast)
 

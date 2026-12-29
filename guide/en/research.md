@@ -1,5 +1,7 @@
 ## Open Research tools from the sidebar {#workspace}
 
+For cross-server archives, weights or comparisons with different tag names, open [Experiments](experiments.html#library) at the top. The following tools belong to the current server.
+
 [Connect over SSH](ssh.html#auth) and select **Research tools** just below **TensorBoard** in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard.
 
 When you switch pages or server tabs, return to the same server to continue editing. Click **Save snapshot** before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires `python3` on the server.

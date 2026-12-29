@@ -263,6 +263,14 @@ dialog::backdrop{background:#0817349c}
   #caption{font-size:13px}
 }
 @media(max-width:640px){
+  .metric-map table,.metric-map tbody,.metric-map tr{display:block;width:100%}
+  .metric-map thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .metric-map tr+tr{border-top:1px solid var(--line)}
+  .metric-map td{display:grid;grid-template-columns:minmax(80px,32%) minmax(0,1fr);align-items:baseline;gap:10px;min-width:0;border:0;padding:6px 12px}
+  .metric-map td:first-child{display:block;background:var(--tint);font-weight:650}
+  .metric-map td:not(:first-child)::before{content:attr(data-column);font-size:13px;overflow-wrap:anywhere}
+  .metric-map td code{padding:0;background:none}
+  .metric-map td:last-child{padding-bottom:10px}
   figure:has(.strip)>.zoom{display:none}
   .switcher{display:flex;padding:3px;background:var(--tint);border-radius:12px;gap:3px;margin-bottom:9px}
   .switcher button{-webkit-tap-highlight-color:transparent;flex:1;min-width:0;min-height:44px;font-size:14px;font-weight:600;border-radius:10px}

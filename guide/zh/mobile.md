@@ -2,6 +2,8 @@
 
 ## 安装与连接 {#install}
 
+训练过程中可将已读取的结果归档到本机。在服务器页点 **本机实验库 · 离线分析**，勾选来自多台主机的实验，[为每张图分别选择各实验的 Tag](experiments.html#mobile)。
+
 [下载 Android 调试 APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 
 Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-256。不同构建的调试签名可能不同，更新前请备份连接资料。

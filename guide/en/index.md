@@ -1,4 +1,4 @@
-[v1.11.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0) lets you [compare run settings](tensorboard.html#text), [reuse a running TensorBoard service](tensorboard.html#related) and [select disks per server](settings.html#disk-alerts). To use AI review after an upgrade, configure a [service URL and API key](settings.html#ai). Press **F1** on desktop for contextual help.
+[v1.12.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0) adds a [global experiment library](experiments.html#library). [Archive runs](experiments.html#archives) across hosts, compare differently named tags on one chart and [save groups of charts](experiments.html#analysis). Press **F1** in the desktop app for contextual help.
 
 ## Choose a download {#download}
 
@@ -37,6 +37,8 @@ Choose a commit and file to inspect a line diff. Git Graph starts in read-only m
 If the service is already running, [forward the existing instance](tensorboard.html#forward). If charts are empty, [check the event files](help.html#events).
 
 ## Record experiments and schedule training {#research}
+
+For cross-server comparisons, open **Experiments**, select rows and [analyze them](experiments.html#analysis). Saved experiments also work offline.
 
 Select [Research tools](research.html#workspace) in the server sidebar to save an experiment or [compare Conda environments](research.html#conda). To schedule training, review the GPU requirements in the [job queue](research.html#queue) before enabling it. Scheduling continues when you leave the page.
 

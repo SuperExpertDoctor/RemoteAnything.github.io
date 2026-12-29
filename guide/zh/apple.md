@@ -2,6 +2,8 @@
 
 ## 下载与运行 {#build}
 
+训练过程中可将已读取的结果归档到本机。在服务器页点 **本机实验库 · 离线分析**，勾选来自多台主机的实验，[为每张图分别选择各实验的 Tag](experiments.html#mobile)。
+
 适用于 **iOS 17 与 iPadOS 17 及以上版本**。下载后请先[核对 SHA-256](release:SHA256SUMS-mobile.txt)。
 
 | 设备 | 下载 | 使用方式 |
@@ -18,7 +20,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## 从源码构建 {#source}
 
-在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.11.0)，用自己的开发团队配置签名。
+在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.12.0)，用自己的开发团队配置签名。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。

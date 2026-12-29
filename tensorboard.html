@@ -6,9 +6,9 @@
 <title>TensorBoard · RemoteAnything 使用手册</title>
 <meta name="description" content="复用已有服务，核对写入日志的进程。用示例日志比较多组实验的参数、曲线与回放。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=2692c3abe3">
+<link rel="stylesheet" href="assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=5a5d3bc02d"></script>
+<script defer src="search.js?v=61e0031ff9"></script>
 <script defer src="assets/app.js?v=7bab8d962b"></script>
 <link rel="stylesheet" href="assets/metric-demo.css?v=9b2a3a0416">
 <script defer src="assets/metric-demo.js?v=b9dfac543e"></script>
@@ -31,6 +31,7 @@
 <h2>入门指南</h2><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"></path></svg>快速上手</a>
 <a href="install.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>下载与安装</a>
 <a href="ssh.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1"></path></svg>SSH 与服务器管理</a>
+<a href="experiments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v5H4z M5 8v12h14V8 M9 12h6"></path></svg>实验中心</a>
 <h2>服务器工作区</h2><a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"></path></svg>资源监视与 GPU 雷达</a>
 <a href="tensorboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>TensorBoard</a>
 <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"></path></svg>科研工具</a>
@@ -43,7 +44,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.12.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -236,7 +237,7 @@ for name, lr in [(&quot;baseline&quot;, 0.0003), (&quot;trial&quot;, 0.001)]:
 <li><strong>原版插件</strong>　要查看当前内置看板没有解析的插件，请在实例详情点 <strong>打开 TensorBoard</strong>。两种视图共享同一日志目录，无需复制数据。</li>
 </ul>
 <h2 id="logging">从训练代码写入日志</h2>
-<p><strong>先试一组可复现的实验</strong>　下载<a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.11.0/src/examples/training_log.py">示例脚本 training_log.py</a>，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。</p>
+<p><strong>先试一组可复现的实验</strong>　下载<a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.12.0/src/examples/training_log.py">示例脚本 training_log.py</a>，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。</p>
 <pre><code class="language-sh">python training_log.py ./demo/tf-logs
 </code></pre>
 <p>把输出的绝对路径填入 <strong>添加日志目录</strong>。本地电脑生成的数据可先用<a href="files.html#transfer">文件传输助手</a>上传到服务器。打开父目录即可同时看到三个实验。指标名如 <code>collect/rollout/env_return</code>，每个斜杠表示一级。</p>
@@ -332,6 +333,7 @@ def write_replay(writer, gif_path, step):
 <p>在 <strong>训练 → 综合看板</strong> 读取目录，选实验后从 <strong>指标树</strong> 进入某个分支。在窄屏中向左右滑动类型栏，点回放或超参数卡进入详细视图。要走原版服务，切换到 TensorBoard 链接，停止当前服务后选择直连或 tmux。详见 <a href="mobile.html#training">Android 与鸿蒙</a> 或 <a href="apple.html#link">iPhone 与 iPad</a>。</p>
 <figure data-frames="综合看板|同步回放|超参数"><a class="zoom" href="assets/lab-metrics.webp?v=22531a45d5"><img src="assets/lab-metrics.webp?v=22531a45d5" width="1755" height="1118" loading="lazy" decoding="async" alt="触屏布局中的综合看板、回放和超参数对比。图中使用示例日志和模拟触屏"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>触屏布局中的综合看板、回放和超参数对比。图中使用示例日志和模拟触屏</figcaption></figure>
 <h2 id="filters">点选指标树</h2>
+<p>在 <strong>实验</strong> 中单击运行名称，聚焦这次运行，同时选择当前类型下的全部指标。勾选框用于叠加多个运行。点 <strong>全选指标</strong> 查看所选实验的所有 Tag，需要横向比较时可选择共有指标。点击 <strong>恢复筛选</strong> 回到之前的选择。大组分页绘制。</p>
 <p>假设一个训练过程写出了 <code>collect/rollout/env_return</code>、<code>collect/rollout/total_return</code> 和 <code>collect/progress</code>。看板会按每个斜杠拆分层级。</p>
 <section class="metric-demo" hidden aria-label="交互式指标树示例">
   <div class="demo-bar">
@@ -428,7 +430,8 @@ def write_replay(writer, gif_path, step):
 <p>点 <strong>筛选</strong> 收起指标栏，点左上角 <strong>收起侧边栏</strong> 把主导航切换为图标。两处都可以单独恢复。 仅看标量时，双击实验可修改显示名与颜色，横轴可以切换 Step 和相对时间。曲线可叠加原始值，支持 EMA、滑动平均和 PCHIP 插值。</p>
 <figure><a class="zoom" href="assets/zh-collapsed.webp?v=fe9555b3f9"><img src="assets/zh-collapsed.webp?v=fe9555b3f9" width="1310" height="808" loading="lazy" decoding="async" alt="收起两处侧边栏后，图表填满窗口可用宽度"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>收起两处侧边栏后，图表填满窗口可用宽度</figcaption></figure>
 <h2 id="compare">多目录对比与导出</h2>
-<p>在当前服务器的 <strong>实例管理</strong> 勾选 2 到 8 个已启动的日志目录，再点 <strong>对比选中实验</strong>。同名指标叠加，单个目录独有的指标也可查看。一个看板最多同时显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
+<p>要比较不同服务器、不同 Tag 或已离线的数据，先<a href="experiments.html#archives">归档实验</a>，然后在 <a href="experiments.html#analysis">数据分析</a> 按图指定各实验的 Tag。</p>
+<p>在当前服务器的 <strong>实例管理</strong> 勾选 2 到 8 个已启动的日志目录，再点 <strong>对比选中实验</strong>。同名指标叠加，单个目录独有的指标也可查看。大组每页最多显示 16 项指标，每项最多显示 8 条曲线。点单图右上角进入对比，拖动联动读数，按住 Shift 框选范围，双击还原。若两次实验的采样步数不同，读数旁的 @ 指示最近的实际采样位置。</p>
 <figure><a class="zoom" href="assets/zh-compare.webp?v=e270915d92"><img src="assets/zh-compare.webp?v=e270915d92" width="1440" height="928" loading="lazy" decoding="async" alt="实验对比页将原始统计与平滑曲线分开展示，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>实验对比页将原始统计与平滑曲线分开展示，使用演示数据</figcaption></figure>
 <p>统计表给出最新值、最佳值与步数，均值和标准差仅使用最近 100 个有效点。启用目标阈值后会显示达标 Step 和耗时。图表菜单可以设置单位、倍率、优化方向、纵轴范围、线宽和导出字体。导出 CSV 或 XLSX 可取得本地保留的原始点，PNG、SVG 和 PDF 输出当前图形，LaTeX 输出统计表。曲线的平滑与降采样只影响显示。</p>
 <h2 id="cache">刷新、缓存与传输量</h2>

@@ -138,7 +138,7 @@ These screenshots use the same [example log](#logging). The dashboard compares t
 
 ## Log events from training code {#logging}
 
-**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.11.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
+**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.12.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
 
 ```sh
 python training_log.py ./demo/tf-logs
@@ -213,6 +213,8 @@ Open **Training → 综合看板**, select runs and navigate through **指标树
 
 ## Navigate the metric tree {#filters}
 
+Click a run name to focus that run and show all its tags of the current type. Use the checkboxes to overlay runs. Select all metrics for the union of the selected tags, or use shared metrics for their intersection. Restore the filter to go back to the previous selection. Large sets are paginated.
+
 Suppose a run logs `collect/rollout/env_return`, `collect/rollout/total_return` and `collect/progress`. Each slash adds a level to the metric tree.
 
 <div id="tree-example"></div>
@@ -233,7 +235,9 @@ Select **Filters** to hide the metric panel and **Collapse sidebar** for icon-on
 
 ## Comparing and exporting {#compare}
 
-Under **Instances** on the current server, select two to eight running log directories and click **Compare selected**. Matching tags share a chart. Tags present in just one directory are also available. The dashboard displays up to 16 metrics and eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
+For different servers, different tag names or offline data, [archive the experiments](experiments.html#archives), then [map tags for each chart](experiments.html#analysis).
+
+Under **Instances** on the current server, select two to eight running log directories and click **Compare selected**. Matching tags share a chart. Tags present in just one directory are also available. Each page displays up to 16 metrics with eight curves per metric. Expand a chart to compare runs. Drag for linked readouts, Shift-drag to zoom and double-click to reset. The @ annotation identifies the nearest actual observation when steps differ.
 
 ![Run comparison with raw statistics and smoothed curves using sample data](shot:compare)
 
