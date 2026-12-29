@@ -1,4 +1,4 @@
-[v1.13.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0) 在[训练监控](experiments.html#monitor)选择本次运行，核对训练曲线、进程占用与实时日志。打开[异常事件](experiments.html#incidents)回看触发时的参数和证据。桌面端可按 **F1** 查看当前页面的说明。
+[v1.14.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0) 在[指标统计](experiments.html#statistics)按任务、模型与超参数制表。点开单元格，核对这条曲线的采样点、均值和方差。[下载可复算示例](assets/statistics-example.zip)。桌面端按 **F1** 查看当前页的使用说明。
 
 ## 下载便携版 {#download}
 

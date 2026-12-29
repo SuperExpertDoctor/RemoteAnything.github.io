@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>实验中心 · RemoteAnything 使用手册</title>
-<meta name="description" content="选择一次运行，跟踪指标、进程和日志。回看异常时的参数，再跨服务器比较已归档的结果。">
+<meta name="description" content="跟踪一次训练的指标、资源与日志。选择跨服务器的实验，用自定义统计表比较模型和超参数。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=b5dd3a01b4"></script>
+<script defer src="search.js?v=8389500fa7"></script>
 <script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.13.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.14.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -51,7 +51,7 @@
 <div class="heading">
 <div class="eyebrow">入门指南 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>实验中心</h1>
-<p>选择一次运行，跟踪指标、进程和日志。回看异常时的参数，再跨服务器比较已归档的结果。</p>
+<p>跟踪一次训练的指标、资源与日志。选择跨服务器的实验，用自定义统计表比较模型和超参数。</p>
 <div class="actions">
 <a class="primary" href="#analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>对比多组指标</a>
 <a href="#archives">归档实验</a>
@@ -61,11 +61,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#library">打开全局实验库</a><a href="#archives">归档训练数据</a><a href="#analysis">一个视图对比一组指标</a><a href="#monitor">训练监控与回放</a><a href="#incidents">异常事件与通知</a><a href="#storage">管理本地存储</a><a href="#mobile">在手机和平板上使用</a></div>
+<div class="outline"><a href="#library">打开全局实验库</a><a href="#archives">归档训练数据</a><a href="#analysis">一个视图对比一组指标</a><a href="#statistics">自定义多维统计表</a><a href="#monitor">训练监控与回放</a><a href="#incidents">异常事件与通知</a><a href="#storage">管理本地存储</a><a href="#mobile">在手机和平板上使用</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">打开全局实验库</a><a href="#archives">归档训练数据</a><a href="#analysis">一个视图对比一组指标</a><a href="#monitor">训练监控与回放</a><a href="#incidents">异常事件与通知</a><a href="#storage">管理本地存储</a><a href="#mobile">在手机和平板上使用</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">打开全局实验库</a><a href="#archives">归档训练数据</a><a href="#analysis">一个视图对比一组指标</a><a href="#statistics">自定义多维统计表</a><a href="#monitor">训练监控与回放</a><a href="#incidents">异常事件与通知</a><a href="#storage">管理本地存储</a><a href="#mobile">在手机和平板上使用</a></details>
 <article>
 <h2 id="library">打开全局实验库</h2>
 <p>在窗口顶部点 <strong>服务器管理</strong> 旁边的 <strong>实验中心</strong>，无需先连接服务器。已登记的服务器实验、本地导入和独立快照出现在同一张表。左上角的铅笔可以修改实验中心的显示名称。</p>
@@ -152,6 +152,66 @@
 <li>先按运行求值，再汇总有效运行。至少两次有效运行才有样本标准差。开启 <strong>相对参照组</strong> 可查看与基线的差值。导出 <strong>逐运行明细</strong> CSV 可核对映射、目标 Step 和实际 Step。论文表格还可导出 LaTeX。</li>
 <li>点击 <strong>保存视图</strong>，再点 <strong>新建视图</strong> 配置下一组。也可用 <strong>另存为新视图</strong> 复用映射。每个视图独立保存实验、指标和统计方式，删除视图保留原始归档。桌面端每个视图可选 12 组实验、24 张指标图，每页显示至多 6 张。</li>
 </ul>
+<h2 id="statistics">自定义多维统计表</h2>
+<p>打开 <strong>实验中心 → 指标统计</strong>。想看一条曲线在某个阶段的均值和方差，或做一张论文表格时，可以把任务放在行上，把模型和超参数放在列上。每个结果都能点回一次运行的一个 Tag。</p>
+<p><strong>先复算一格</strong>　<a href="assets/statistics-example.zip">下载模拟数据与制表方案</a>，解压后点右上角 <strong>… → 打开方案</strong>，选择 <code>statistics.json</code>，按提示选择 <code>statistics.csv</code>。也可先导入长表再打开方案。示例还附有 <code>statistics.xlsx</code> 和 <code>statistics.pdf</code>，便于和结果对照。示例使用模拟数据，不用连接服务器。</p>
+<figure><a class="zoom" href="assets/zh-exp-statistics.webp?v=0dfd647843"><img src="assets/zh-exp-statistics.webp?v=0dfd647843" width="1570" height="958" loading="lazy" decoding="async" alt="胜率示例。8 个任务、3 个模型和 2 档学习率组成 48 格，47 格有唯一曲线，1 格缺失。绿色底纹标出同一行的最优均值"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>胜率示例。8 个任务、3 个模型和 2 档学习率组成 48 格，47 格有唯一曲线，1 格缺失。绿色底纹标出同一行的最优均值</figcaption></figure>
+<h3>用自己的实验制表</h3>
+<ol>
+<li>在实验库多选已归档的实验，点 <strong>指标统计</strong>，或在统计页点 <strong>选择实验</strong>。如果选中的是实时日志目录，请先完成归档。不同服务器的归档可以放在同一张表中。</li>
+<li>从字段库拖动字段，或点击字段名设置位置、顺序和取值。缺少任务名或超参数时，点字段库的铅笔进入 <strong>编辑运行维度</strong>，为选中的运行批量补充字段。标注随方案保存，原始事件文件保持不变。</li>
+<li>勾选曲线，在 <strong>曲线统计</strong> 中设置显示名、统计量、取值范围、精度、缩放及最优方向。可以分别映射各实验的原始 Tag。只有指标定义和单位一致时，横向比较才有意义。用 <strong>复制区间</strong> 分别计算一条曲线的早期和末期表现。</li>
+<li>点击 <strong>保存方案</strong> 保存当前布局。也可从 <strong>… → 导出方案</strong> 分享 JSON。方案关联数据来源，不包含原始曲线。使用外部长表重新打开时，请提供原文件。即使只改了行序或换行符，文件校验也会改变。</li>
+</ol>
+<div class="table metric-map"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>示例设置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="区域">行</td>
+<td data-column="示例设置">Benchmark → Env → Task</td>
+<td data-column="作用">展开到具体场景。同名任务可按环境区分</td>
+</tr>
+<tr>
+<td data-column="区域">列</td>
+<td data-column="示例设置">模型 → 学习率</td>
+<td data-column="作用">在模型名下并排比较多个配置</td>
+</tr>
+<tr>
+<td data-column="区域">分层</td>
+<td data-column="示例设置">Seed = 17</td>
+<td data-column="作用">每次固定一个取值。切换种子可沿用布局</td>
+</tr>
+<tr>
+<td data-column="区域">筛选</td>
+<td data-column="示例设置">辅助损失 = 开启</td>
+<td data-column="作用">同一字段可多选，同时满足不同字段的条件</td>
+</tr>
+</tbody>
+</table></div>
+<h3>从数值追溯到原始采样点</h3>
+<p>点示例左上角 <strong>89.60</strong>，可看到 Atlas 上的运行 <code>R001</code>，属于 SMAC / Terran / 3m、MAPPO、学习率 1e-4。<code>eval/win_rate</code> 原值为比例，在这里按百分比显示。Step 120000 到 200000 <strong>含两个端点</strong>，共纳入 5 个有效值，依次为 88.417、91.048、88.857、90.589、89.085。</p>
+<figure><a class="zoom" href="assets/zh-exp-statistics-trace.webp?v=4497df69b0"><img src="assets/zh-exp-statistics-trace.webp?v=4497df69b0" width="728" height="695" loading="lazy" decoding="async" alt="点击结果查看来源、有效点数、所选 Step 区间、逐点取值和计算过程。示例曲线共有 10 个点，后 5 个参与计算"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>点击结果查看来源、有效点数、所选 Step 区间、逐点取值和计算过程。示例曲线共有 10 个点，后 5 个参与计算</figcaption></figure>
+<ul>
+<li>均值为 447.996 ÷ 5 = <strong>89.5992%</strong>。样本方差为 5.2915848 ÷ 4 = <strong>1.3228962 平方百分点</strong>。按 2 位小数显示为 89.60 和 1.32。缩放 100 倍时，方差按 100² 缩放。</li>
+<li>统计可使用全部有效点、最后 N 个有效点，或指定 Step 区间。每个点权重相等。样本方差和样本标准差要求至少 2 个点，总体方差使用分母 N。还可以看中位数、最小值、最大值、首值、末值、首尾变化和有效点数。</li>
+<li>这里的方差描述 <strong>同一条曲线上各点的波动</strong>。若同一格有多个 Seed 或重复训练，程序会标为待选择。点击这格指定运行，或把 Seed、运行 ID 加入行列或分层。需要估计多次训练的差异时，请先分别算出各次运行的结果，再按种子比较。</li>
+<li>缺失、没有落在区间内的点和样本不足时，点格子可检查原因。数值导出留空，真实的零会保留。图形预览可以抽点，桌面统计使用所选范围内归档索引中的全部有效点。</li>
+</ul>
+<h3>导入自己的长表与导出</h3>
+<p>每行一个采样点。使用 UTF-8 CSV 或 TSV，四个必填列为 <code>run_id</code>、<code>tag</code>、<code>step</code>、<code>value</code>。可加 <code>source</code>、<code>archive_id</code> 和任意不含敏感信息的维度。一个来源内同一次运行的维度应保持一致。一条曲线内 Step 必须是唯一整数。训练重新从 0 开始时请拆分运行 ID。单次最多导入 24 MiB、25 万行。</p>
+<pre><code class="language-csv">run_id,source,benchmark,env,task,model,lr,seed,tag,step,value
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,120000,0.88417
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,140000,0.91048
+</code></pre>
+<p><strong>导出表格</strong> 中的 Excel 工作簿有三张工作表。<strong>指标统计</strong> 保留分组表头，<strong>数值矩阵</strong> 便于继续计算，<strong>统计明细</strong> 记录来源、Tag、区间、候选数量和实际参与统计的点数。需要每一个原始值时选择 <strong>原始曲线 CSV</strong>。同一条曲线用于多段区间只导出一份。需要排版时使用 <strong>论文表格 PDF</strong>。</p>
+<p><strong>手机与平板</strong>　从本机实验库打开 <strong>指标统计</strong>，点 <strong>字段布局</strong> 调整行列和分层。点按数值查看来源。支持保存方案和三种 CSV 导出，单次导出上限为 1 MiB。移动端使用设备保存的历史点，部分历史未加载时会标注。归档范围不一致时，请先核对有效点数和实际 Step。</p>
+<figure><a class="zoom" href="assets/lab-statistics-tablet.webp?v=2533882381"><img src="assets/lab-statistics-tablet.webp?v=2533882381" width="1112" height="760" loading="lazy" decoding="async" alt="平板横屏的指标统计，左侧设置行列和数据来源，右侧显示可点按的统计表。触屏模拟使用另一组演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>平板横屏的指标统计，左侧设置行列和数据来源，右侧显示可点按的统计表。触屏模拟使用另一组演示数据</figcaption></figure>
 <h2 id="monitor">训练监控与回放</h2>
 <p>从左侧进入 <strong>训练监控</strong>。先选服务器和实验对应的那一行，再在右侧选运行（Run）。同一目录下的不同随机种子、不同运行各自维护曲线、进程和异常记录。只有本地资料时，选择已归档的运行即可回放。</p>
 <figure><a class="zoom" href="assets/zh-exp-monitor.webp?v=f4176066b7"><img src="assets/zh-exp-monitor.webp?v=f4176066b7" width="1400" height="885" loading="lazy" decoding="async" alt="同一运行的成功率、损失、进程占用、日志与超参数。图中为演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>同一运行的成功率、损失、进程占用、日志与超参数。图中为演示数据</figcaption></figure>

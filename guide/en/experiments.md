@@ -47,6 +47,55 @@ Check definitions, units and sampling conditions before mapping tags to the same
 - Group statistics are calculated after evaluating each run. Sample standard deviation requires at least two valid runs. Enable the difference from a reference to compare against a baseline. Export the per-run CSV for the original tags, target steps and observed steps. LaTeX tables are also available.
 - Choose **Save view**, then **New view** to create another metric group. Save a copy to reuse a mapping. Each view keeps its experiments, tags and statistical settings. Removing a view preserves its source data. Desktop supports 12 experiments and 24 charts per view, with up to six charts per page.
 
+## Custom statistics tables {#statistics}
+
+Open **Experiments → Statistics** to compare tasks, models and hyperparameters. Each populated result comes from one scalar tag in one run. Click any result to inspect the source curve.
+
+**Reproduce the example**　[Download the sample bundle](../assets/statistics-example.zip) and extract it. Choose **… → Open layout**, select `statistics.json`, then locate `statistics.csv` when prompted. You can also import the CSV first. Compare your results with the included `statistics.xlsx` and `statistics.pdf`. The data is synthetic and works offline.
+
+![Eight tasks, three models and two learning rates form 48 cells. One has no matching curve. Shading marks the best mean in each row](shot:exp-statistics)
+
+### Build a table from your own experiments
+
+1. Select local TensorBoard archives in the library and click **Statistics**, or pick experiments from this page. Archive any live directories first. Archives can come from different servers.
+2. Drag fields or click a field to choose its position, order and values. Use **Edit run fields** to annotate several runs with missing task names or hyperparameters. The layout stores your labels and leaves the original events untouched.
+3. Select one or more tags. In **Curve statistics**, set the label, statistics, window, scaling, decimals and preferred direction. Map tags separately when experiments use different names for the same measurement. Check definitions and units before comparing. Use **Copy range** for an early and a late window of the same tag.
+4. Choose **Save layout**. Use **…** to export a reusable JSON file. Layouts reference the data and do not embed samples. When reopening a layout based on an external file, supply the original bytes. Reordering its rows or converting its line endings changes the checksum.
+
+| Placement | Example | Effect |
+| --- | --- | --- |
+| Rows | Benchmark → Env → Task | Distinguish tasks that share names across environments |
+| Columns | Model → Learning rate | Nest configurations under their model |
+| Layers | Seed = 17 | Hold one value fixed and switch seeds without rebuilding the layout |
+| Filters | Auxiliary loss enabled | Pick several values per field. All fields must match |
+
+### Check a number against its curve
+
+Click **89.60** in the upper left. Atlas run `R001` used MAPPO on SMAC / Terran / 3m at learning rate 1e-4. The winning fraction `eval/win_rate` is displayed as a percentage. The inclusive Step window from 120000 to 200000 contains 88.417, 91.048, 88.857, 90.589 and 89.085.
+
+![The run, sampling window, calculation and individual observations behind a result. Five of ten points contribute in this example](shot:exp-statistics-trace)
+
+- The mean is 447.996 ÷ 5 = **89.5992%**. Sample variance is 5.2915848 ÷ 4 = **1.3228962 squared percentage points**. The table displays 89.60 and 1.32. Scaling a fraction by 100 multiplies its variance by 100².
+- Choose all valid points, the last N valid points or an inclusive Step interval. Each point carries equal weight. Sample variance and sample standard deviation require two or more points. Population variance divides by N. Other choices include median, minimum, maximum, first, last, change and valid count.
+- Variance measures **fluctuation along one curve**. If several seeds or repeated jobs occupy the same cell, pick a run or move the seed or run ID to a row, column or layer. To compare variability across seeds, compute a result for each run first.
+- Inspect missing tags, empty windows and insufficient sample counts by clicking the cell. Numeric exports leave unavailable values blank and retain true zeros. Desktop statistics read all valid archived samples in range even when the preview chart reduces the number of points drawn.
+
+### Import and export
+
+Use one observation per row in a UTF-8 CSV or TSV file with `run_id`, `tag`, `step` and `value`. Add `source`, `archive_id` and any non-sensitive dimensions. Keep dimensions constant within each run of a given source. Each Step must be an integer and unique within its curve. Split restarts that reset Step into distinct runs. The desktop import limit is 24 MiB and 250,000 rows.
+
+```csv
+run_id,source,benchmark,env,task,model,lr,seed,tag,step,value
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,120000,0.88417
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,140000,0.91048
+```
+
+The Excel workbook includes a grouped **Statistics** sheet, a **Numeric matrix** for calculations and **Statistics details** with source IDs, tags, windows, candidate counts and valid sample counts. Choose **Raw curves CSV** separately to export individual samples. Reusing a curve in several intervals exports that curve once. Use the PDF option to print a paper table.
+
+**Phones and tablets**　Open **指标统计** from the local library and choose **字段布局** to edit the field arrangement. Tap cells to inspect them. Mobile clients save layouts and offer three CSV exports, each limited to 1 MiB. They use the history held on the device and flag partial data. Compare effective Step ranges and sample counts when archives differ.
+
+![Tablet layout with field controls and sources on the left and a scrollable matrix on the right. A separate sample dataset is shown in touch emulation](shot:lab-statistics-tablet)
+
 ## Monitor and replay a training run {#monitor}
 
 Open **Experiments → Training**. Select an experiment by name and source, then pick a run. Each run keeps its own metrics, workers and incidents. Select an archived run to replay saved evidence without SSH.

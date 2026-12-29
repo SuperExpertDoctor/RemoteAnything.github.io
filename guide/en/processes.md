@@ -23,6 +23,8 @@ Use **Managed** to find scripts started here. **External** includes detected tmu
 
 Suppose three people use one Linux account, `train`. Open **Users → Register folder** and assign `/data/team/lin` to one person. Leave the name empty to use `lin`. A person can have several project folders.
 
+On first use the panel shows instructions and a **Register folder** button. Enter a name or part of a registered path in the search box. Directory search also finds members with no running jobs. Clear the search to show all members again.
+
 ![Members with their resource usage, registered directories and processes. Names and paths are examples](shot:team)
 
 - The client uses the working directory to assign a job. Each connection can have up to 128 folders. The remote path is checked before registration. The app rejects duplicate, parent and child paths. If `/data/team/lin` is registered, leave `/data/team` and `/data/team/lin/run1` out. Check ambiguous or unassigned entries before making a decision.

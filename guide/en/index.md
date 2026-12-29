@@ -1,4 +1,4 @@
-[v1.13.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0) adds [monitoring for individual runs](experiments.html#monitor). View metrics, worker resources and live logs together, then open [Incidents](experiments.html#incidents) to review the evidence and parameters at the time. Press **F1** for desktop help.
+[v1.14.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0) adds [custom statistics tables](experiments.html#statistics). Organize tasks, models and hyperparameters, then trace a mean or variance back to its samples. [Download the worked example](../assets/statistics-example.zip). Press **F1** for desktop help.
 
 ## Choose a download {#download}
 

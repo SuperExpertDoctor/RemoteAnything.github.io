@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Experiments · RemoteAnything Docs</title>
-<meta name="description" content="Follow metrics, workers and logs for one run. Inspect incident evidence and compare results across servers.">
+<meta name="description" content="Track metrics, workers and logs for one run. Compare models and hyperparameters across servers in a custom statistics table.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=be1ac20e43"></script>
+<script defer src="search.js?v=794cf85b18"></script>
 <script defer src="../assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.13.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.14.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -51,7 +51,7 @@
 <div class="heading">
 <div class="eyebrow">Getting started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>Experiments</h1>
-<p>Follow metrics, workers and logs for one run. Inspect incident evidence and compare results across servers.</p>
+<p>Track metrics, workers and logs for one run. Compare models and hyperparameters across servers in a custom statistics table.</p>
 <div class="actions">
 <a class="primary" href="#analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>Compare metrics</a>
 <a href="#archives">Archive runs</a>
@@ -61,11 +61,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></div>
+<div class="outline"><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></details>
 <article>
 <h2 id="library">Open the global library</h2>
 <p>Choose <strong>Experiments</strong> next to <strong>Servers</strong> at the top of the window. You can open it before connecting over SSH. Registered server experiments, imported folders and independent snapshots share a single table. Use the pencil to rename the workspace.</p>
@@ -152,6 +152,66 @@
 <li>Group statistics are calculated after evaluating each run. Sample standard deviation requires at least two valid runs. Enable the difference from a reference to compare against a baseline. Export the per-run CSV for the original tags, target steps and observed steps. LaTeX tables are also available.</li>
 <li>Choose <strong>Save view</strong>, then <strong>New view</strong> to create another metric group. Save a copy to reuse a mapping. Each view keeps its experiments, tags and statistical settings. Removing a view preserves its source data. Desktop supports 12 experiments and 24 charts per view, with up to six charts per page.</li>
 </ul>
+<h2 id="statistics">Custom statistics tables</h2>
+<p>Open <strong>Experiments → Statistics</strong> to compare tasks, models and hyperparameters. Each populated result comes from one scalar tag in one run. Click any result to inspect the source curve.</p>
+<p><strong>Reproduce the example</strong>　<a href="../assets/statistics-example.zip">Download the sample bundle</a> and extract it. Choose <strong>… → Open layout</strong>, select <code>statistics.json</code>, then locate <code>statistics.csv</code> when prompted. You can also import the CSV first. Compare your results with the included <code>statistics.xlsx</code> and <code>statistics.pdf</code>. The data is synthetic and works offline.</p>
+<figure><a class="zoom" href="../assets/en-exp-statistics.webp?v=1bbe56119e"><img src="../assets/en-exp-statistics.webp?v=1bbe56119e" width="1570" height="958" loading="lazy" decoding="async" alt="Eight tasks, three models and two learning rates form 48 cells. One has no matching curve. Shading marks the best mean in each row"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Eight tasks, three models and two learning rates form 48 cells. One has no matching curve. Shading marks the best mean in each row</figcaption></figure>
+<h3>Build a table from your own experiments</h3>
+<ol>
+<li>Select local TensorBoard archives in the library and click <strong>Statistics</strong>, or pick experiments from this page. Archive any live directories first. Archives can come from different servers.</li>
+<li>Drag fields or click a field to choose its position, order and values. Use <strong>Edit run fields</strong> to annotate several runs with missing task names or hyperparameters. The layout stores your labels and leaves the original events untouched.</li>
+<li>Select one or more tags. In <strong>Curve statistics</strong>, set the label, statistics, window, scaling, decimals and preferred direction. Map tags separately when experiments use different names for the same measurement. Check definitions and units before comparing. Use <strong>Copy range</strong> for an early and a late window of the same tag.</li>
+<li>Choose <strong>Save layout</strong>. Use <strong>…</strong> to export a reusable JSON file. Layouts reference the data and do not embed samples. When reopening a layout based on an external file, supply the original bytes. Reordering its rows or converting its line endings changes the checksum.</li>
+</ol>
+<div class="table metric-map"><table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Placement">Rows</td>
+<td data-column="Example">Benchmark → Env → Task</td>
+<td data-column="Effect">Distinguish tasks that share names across environments</td>
+</tr>
+<tr>
+<td data-column="Placement">Columns</td>
+<td data-column="Example">Model → Learning rate</td>
+<td data-column="Effect">Nest configurations under their model</td>
+</tr>
+<tr>
+<td data-column="Placement">Layers</td>
+<td data-column="Example">Seed = 17</td>
+<td data-column="Effect">Hold one value fixed and switch seeds without rebuilding the layout</td>
+</tr>
+<tr>
+<td data-column="Placement">Filters</td>
+<td data-column="Example">Auxiliary loss enabled</td>
+<td data-column="Effect">Pick several values per field. All fields must match</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Check a number against its curve</h3>
+<p>Click <strong>89.60</strong> in the upper left. Atlas run <code>R001</code> used MAPPO on SMAC / Terran / 3m at learning rate 1e-4. The winning fraction <code>eval/win_rate</code> is displayed as a percentage. The inclusive Step window from 120000 to 200000 contains 88.417, 91.048, 88.857, 90.589 and 89.085.</p>
+<figure><a class="zoom" href="../assets/en-exp-statistics-trace.webp?v=50885f3c7d"><img src="../assets/en-exp-statistics-trace.webp?v=50885f3c7d" width="728" height="695" loading="lazy" decoding="async" alt="The run, sampling window, calculation and individual observations behind a result. Five of ten points contribute in this example"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The run, sampling window, calculation and individual observations behind a result. Five of ten points contribute in this example</figcaption></figure>
+<ul>
+<li>The mean is 447.996 ÷ 5 = <strong>89.5992%</strong>. Sample variance is 5.2915848 ÷ 4 = <strong>1.3228962 squared percentage points</strong>. The table displays 89.60 and 1.32. Scaling a fraction by 100 multiplies its variance by 100².</li>
+<li>Choose all valid points, the last N valid points or an inclusive Step interval. Each point carries equal weight. Sample variance and sample standard deviation require two or more points. Population variance divides by N. Other choices include median, minimum, maximum, first, last, change and valid count.</li>
+<li>Variance measures <strong>fluctuation along one curve</strong>. If several seeds or repeated jobs occupy the same cell, pick a run or move the seed or run ID to a row, column or layer. To compare variability across seeds, compute a result for each run first.</li>
+<li>Inspect missing tags, empty windows and insufficient sample counts by clicking the cell. Numeric exports leave unavailable values blank and retain true zeros. Desktop statistics read all valid archived samples in range even when the preview chart reduces the number of points drawn.</li>
+</ul>
+<h3>Import and export</h3>
+<p>Use one observation per row in a UTF-8 CSV or TSV file with <code>run_id</code>, <code>tag</code>, <code>step</code> and <code>value</code>. Add <code>source</code>, <code>archive_id</code> and any non-sensitive dimensions. Keep dimensions constant within each run of a given source. Each Step must be an integer and unique within its curve. Split restarts that reset Step into distinct runs. The desktop import limit is 24 MiB and 250,000 rows.</p>
+<pre><code class="language-csv">run_id,source,benchmark,env,task,model,lr,seed,tag,step,value
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,120000,0.88417
+R001,Atlas,SMAC,Terran,3m,MAPPO,1e-4,17,eval/win_rate,140000,0.91048
+</code></pre>
+<p>The Excel workbook includes a grouped <strong>Statistics</strong> sheet, a <strong>Numeric matrix</strong> for calculations and <strong>Statistics details</strong> with source IDs, tags, windows, candidate counts and valid sample counts. Choose <strong>Raw curves CSV</strong> separately to export individual samples. Reusing a curve in several intervals exports that curve once. Use the PDF option to print a paper table.</p>
+<p><strong>Phones and tablets</strong>　Open <strong>指标统计</strong> from the local library and choose <strong>字段布局</strong> to edit the field arrangement. Tap cells to inspect them. Mobile clients save layouts and offer three CSV exports, each limited to 1 MiB. They use the history held on the device and flag partial data. Compare effective Step ranges and sample counts when archives differ.</p>
+<figure><a class="zoom" href="../assets/lab-statistics-tablet.webp?v=2533882381"><img src="../assets/lab-statistics-tablet.webp?v=2533882381" width="1112" height="760" loading="lazy" decoding="async" alt="Tablet layout with field controls and sources on the left and a scrollable matrix on the right. A separate sample dataset is shown in touch emulation"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Tablet layout with field controls and sources on the left and a scrollable matrix on the right. A separate sample dataset is shown in touch emulation</figcaption></figure>
 <h2 id="monitor">Monitor and replay a training run</h2>
 <p>Open <strong>Experiments → Training</strong>. Select an experiment by name and source, then pick a run. Each run keeps its own metrics, workers and incidents. Select an archived run to replay saved evidence without SSH.</p>
 <figure><a class="zoom" href="../assets/en-exp-monitor.webp?v=3887e5a367"><img src="../assets/en-exp-monitor.webp?v=3887e5a367" width="1400" height="885" loading="lazy" decoding="async" alt="Success rate, loss, linked workers, logs and hyperparameters from one example run."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Success rate, loss, linked workers, logs and hyperparameters from one example run.</figcaption></figure>
