@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=12d5cf69d8"></script>
+<script defer src="search.js?v=be1ac20e43"></script>
 <script defer src="../assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.12.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.13.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -68,10 +68,10 @@
 <div class="prose">
 <details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#git">Explore remote code history</a><a href="#experiment">Open training charts</a><a href="#research">Record experiments and schedule training</a><a href="#finish">Finish a session</a></details>
 <article>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0">v1.12.0</a> adds a <a href="experiments.html#library">global experiment library</a>. <a href="experiments.html#archives">Archive runs</a> across hosts, compare differently named tags on one chart and <a href="experiments.html#analysis">save groups of charts</a>. Press <strong>F1</strong> in the desktop app for contextual help.</p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0">v1.13.0</a> adds <a href="experiments.html#monitor">monitoring for individual runs</a>. View metrics, worker resources and live logs together, then open <a href="experiments.html#incidents">Incidents</a> to review the evidence and parameters at the time. Press <strong>F1</strong> for desktop help.</p>
 <h2 id="download">Choose a download</h2>
 <p>For a first run, extract the portable archive into a writable folder and keep <code>_runtime</code> beside the executable. Double-click <code>RemoteAnything.exe</code> on Windows or run <code>./RemoteAnything</code> from the extracted directory on Linux.</p>
-<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.12.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.12.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.13.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.13.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>Prefer a Windows installer, DEB or AppImage? See <a href="install.html">installation options</a>.</p>
 <p>On a phone or tablet? See <a href="mobile.html">Android &amp; HarmonyOS</a> or <a href="apple.html#build">build the iPhone and iPad app</a>.</p>
 <h2 id="connect">Connect your first server</h2>
@@ -97,7 +97,7 @@
 <p>If the service is already running, <a href="tensorboard.html#forward">forward the existing instance</a>. If charts are empty, <a href="help.html#events">check the event files</a>.</p>
 <h2 id="research">Record experiments and schedule training</h2>
 <p>For cross-server comparisons, open <strong>Experiments</strong>, select rows and <a href="experiments.html#analysis">analyze them</a>. Saved experiments also work offline.</p>
-<p>Select <a href="research.html#workspace">Research tools</a> in the server sidebar to save an experiment or <a href="research.html#conda">compare Conda environments</a>. To schedule training, review the GPU requirements in the <a href="research.html#queue">job queue</a> before enabling it. Scheduling continues when you leave the page.</p>
+<p>Open the experiment library for saved snapshots. Use <strong>Research tools</strong> to <a href="research.html#conda">compare Conda environments</a> or inspect weights. In <strong>Process management</strong>, check the GPU requirements in the <a href="research.html#queue">training queue</a> before enabling it. Scheduling continues when you leave the page.</p>
 <h2 id="finish">Finish a session</h2>
 <p>Click <strong>×</strong> on the main window and choose <strong>Minimize to system tray</strong> to keep monitoring. To stop the app, choose <strong>Quit</strong> from the tray menu. Closing a server tab only hides that workspace.</p>
 </article>

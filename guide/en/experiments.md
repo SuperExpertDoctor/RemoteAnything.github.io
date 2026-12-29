@@ -12,7 +12,7 @@ Choose **Experiments** next to **Servers** at the top of the window. You can ope
 | Where are my project results? | Search by name, address, path or label. Filter by project, source and status or sort by a column heading. |
 | How do I compare them? | Tick several rows and click **Analyze**. Clicking a row changes the focus without replacing the checked set. |
 
-Open [Training](#monitor) for curves from one experiment and [Analysis](#analysis) to compare several experiments. The [research tools](research.html#workspace) in each server workspace remain available for environment checks and scheduling.
+The library also lists snapshots from saved servers. Choose a connected server to edit a record. Open [Training](#monitor) for a single run or [Analysis](#analysis) for comparisons. Inspect the environment and weights in [Research tools](research.html#workspace) or schedule work in [Process management](research.html#queue).
 
 ## Archive training data {#archives}
 
@@ -49,17 +49,49 @@ Check definitions, units and sampling conditions before mapping tags to the same
 
 ## Monitor and replay a training run {#monitor}
 
-Select an experiment, a run and two training metrics. Drag the step slider or start playback to examine GPU use, memory and other recorded samples from the same interval. Event timestamps align training steps with resource samples. Missing or distant samples leave gaps. Host totals may include other jobs.
+Open **Experiments → Training**. Select an experiment by name and source, then pick a run. Each run keeps its own metrics, workers and incidents. Select an archived run to replay saved evidence without SSH.
 
-![Success rate, policy loss, GPU use and host memory on a shared timeline with example data.](shot:exp-monitor)
+![Success rate, loss, linked workers, logs and hyperparameters from one example run.](shot:exp-monitor)
 
-After disconnecting, use **Offline board** to read archived event files. When reviewing incidents from the same interval, check the source server and time. Several jobs may have been active.
+### Set up a run
+
+1. Connect to the server and register the event directory in **TensorBoard**. Monitoring reads the event files independently of the TensorBoard web service.
+2. Return to **Training**, choose the online entry and open **Configure**. You can read startup logs and watch workers before a scalar arrives.
+3. In **Processes**, check the PID and working directory. A single confirmed writer can be linked automatically. When there are several candidates, select the relevant workers yourself. For distributed training, include all workers you want to measure, up to 32. Child processes are counted only if selected.
+4. In **Data sources**, browse for a readable remote text log. Choose a JSON, YAML or TOML file to capture supported parameters, or leave that field empty for TensorBoard HParams. Check the original file for complex structures.
+5. In **Health rules**, specify thresholds, duration, target tag and notification preferences. Save the profile. When reusing a folder, archive the previous run before starting a new batch.
+
+![Choose a remote log and configuration file. Permission to archive log excerpts is separate.](shot:run-config)
+
+### Read the timeline
+
+| Panel | What the values mean |
+|---|---|
+| Training metrics | Pick two scalar tags. The timeline uses event times and preserves recorded steps. Click a curve to inspect that time. Choose **Latest** to follow new points |
+| Process resources | Sampled every five seconds by default. One CPU core is 100%. Summed RSS can count shared pages twice. Open details for memory on each GPU. Use the server resource page for host totals |
+| Training log | Follow a text file, scroll back or pause, then expand to search the buffered text. Records use receipt times. Log lines do not need to be JSON |
+| Health checks | Review worker health, sustained limits, stalled steps, missing updates and non-finite values. Inspect parameter versions for values, source and time |
+
+The first read takes up to 200 lines or 256 KiB from the end of the file. Each subsequent read takes up to 64 KiB of appended bytes. The desktop preview holds at most 2,000 lines or 2 MiB. A separator marks replacement or truncation. The reader uses the connected account's permissions. Open binary event files in [TensorBoard](tensorboard.html#dashboard).
+
+### Offline review
+
+To keep text excerpts, enable **Allow archiving read excerpts** in **Configure**, then check **Include excerpts from selected files** in the archive dialog. Log text is excluded by default. Including training output files is a separate option. Check the text and configuration for sensitive information before sharing.
+
+Drag the replay slider or start playback in a saved run. Each stream retains its own clock. Later worker activity or log output can remain visible after the final scalar. Gaps stay empty. An old archive cannot supply observations it never recorded. **Past batches** keeps summaries for eight recent batches, up to 32 entries each. Archive first for a detailed replay.
 
 ## Incidents and notifications {#incidents}
 
-Select a server at the top of **Incidents**. If none is available, open **Servers** first. Check whether rules are enabled and whether samples are available. Open an event to inspect the job, conditions, duration and observations. Add a review note or choose an action. Adjust thresholds and durations under [management rules](processes.html#policies).
+Open **Incidents** from the run or select an experiment and run in the timeline. Pick an entry to see the trigger, duration, PIDs, parameter snapshot, trend and any retained logs. The compact layout switches from list to details with a back button.
 
-When enabled, alerts appear at the bottom right of the open desktop window. Minimizing to the taskbar or hiding in the system tray routes them to the operating system. Messages remain available in the notification center. Reading a message leaves the incident open for review.
+![An example incident on GPU 4, with the device threshold, parameter version and log context.](shot:run-incidents)
+
+- **Resource limits** require consecutive valid observations. Each GPU threshold compares the selected workers’ memory on that device with its capacity. A high percentage alone cannot establish an out-of-memory failure.
+- **Health** distinguishes worker exits, stalled steps, missing metric updates and non-finite values. A gap or SSH outage interrupts confirmation. Recheck the identity if the process changes. Missing samples alone do not establish an exit.
+- **Parameter changes** are versioned separately. **Mark reviewed** records a decision. Recovery requires new observations. The experiment monitor never terminates a worker automatically.
+- **Notifications** appear in the lower right of the active application. When minimized or in the system tray, enabled alerts use system notifications. Open the notification center to revisit an incident. Archive playback does not issue new alerts.
+
+Use [server policies](processes.html#policies) to manage users and host quotas. For missing metrics, logs or worker data, see [Troubleshooting training](help.html#training).
 
 ## Manage local storage {#storage}
 
@@ -68,6 +100,10 @@ Go to **Settings → Preferences → Storage** to see the data root. Choose a se
 The archive limit defaults to 100 GiB. Reaching the limit pauses new writes and preserves existing archives. Remove unneeded archives, increase the limit or move to a larger disk.
 
 ## Use the library on a phone or tablet {#mobile}
+
+Open the dashboard and tap **Training**. Choose the run, then use the gear to set workers, log paths and thresholds. Switch between metrics, resources, logs and health on a phone. Wider screens show panels side by side. Keep the page in the foreground while sampling.
+
+![Training monitor in a landscape tablet viewport with simulated touch input and sample data.](shot:lab-run-tablet)
 
 In the dashboard, archive the loaded data to this device. The offline library on the servers page lets you choose saved experiments across hosts. Phones use compact rows, while landscape tablets show a statistics table. Each device keeps its own data. There is no automatic synchronization with the desktop.
 

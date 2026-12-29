@@ -1,4 +1,4 @@
-[v1.12.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0) 在顶部增加了[全局实验库](experiments.html#library)。可以从多台服务器[归档实验](experiments.html#archives)，把不同的指标名映射到同一张图，再[保存多组分析视图](experiments.html#analysis)。在桌面端按 **F1** 打开当前页面说明。
+[v1.13.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0) 在[训练监控](experiments.html#monitor)选择本次运行，核对训练曲线、进程占用与实时日志。打开[异常事件](experiments.html#incidents)回看触发时的参数和证据。桌面端可按 **F1** 查看当前页面的说明。
 
 ## 下载便携版 {#download}
 
@@ -40,7 +40,7 @@
 
 要跨服务器比较数据，在顶部进入 **实验中心**，勾选实验后点 [开始分析](experiments.html#analysis)。已归档的实验在离线时也能打开。
 
-在服务器侧边栏打开 [科研工具](research.html#workspace)，保存实验配置和指标，或[比较 Conda 环境](research.html#conda)。需要自动启动训练时，先核对[训练队列](research.html#queue)的资源条件，再确认启用。切换页面后调度仍会继续。
+在 **实验库 → 实验记录** 查看快照。要[比较 Conda 环境](research.html#conda)或检查权重，请进入服务器的 **科研工具**。在 **进程管理** 打开[训练队列](research.html#queue)，核对资源条件后再启用。离开页面不会中断调度。
 
 ## 结束本次操作 {#finish}
 

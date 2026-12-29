@@ -2,6 +2,8 @@ Start with the job and the people sharing the server. Check resource history bef
 
 ## Task manager and launch methods {#tasks}
 
+Open [Job queue](research.html#queue) to schedule jobs by GPU memory and time, or [Distributed](research.html#distributed) to check ranks, GPUs and Slurm IDs. Use [Experiments → Training](experiments.html#monitor) for a run’s metrics and text log.
+
 Open **Process management → Task manager**. Expand a training job to see its workers and select it to inspect recent VRAM and RSS. Double-click for details. On compact screens open [Process monitor](#watch) for larger charts.
 
 ![Task manager groups jobs by their main process. Sample data shows GPU usage, memory and runtime.](shot:tasks)

@@ -39,6 +39,21 @@ If no files appear, check the training output path, permissions and event writer
 
 **If text does not become a table**, switch to the original. Plain notes, duplicate keys and incomplete JSON may stay as text. Load the full record when available and try the [configuration example](tensorboard.html#text).
 
+## Missing training data {#training}
+
+Check whether you selected a live run or a saved archive. An archive can only show evidence saved with it. For a live run, open [Configure](experiments.html#monitor) and check each source independently.
+
+| Symptom | What to check |
+|---|---|
+| No scalars yet | Verify the event directory and run. The worker may still be loading data. Link a text log or a worker first |
+| CPU empty at first | The calculation needs two valid readings. Wait one more interval |
+| Blank RSS or GPU memory | Check PID identity, account permissions and GPU process reporting. Host totals include unrelated activity |
+| Log stopped moving | Select the active plain text file and resume following it. Check output buffering, permissions, file rotation and SSH |
+| A new run reused a folder | Archive the previous batch and choose a new batch with the correct workers |
+| An event is reviewed but still active | Review records your action. Recovery needs new observations. See [server policies](processes.html#policies) for host rules |
+
+![Linked workers and their text log remain available before the first scalar. Demonstration data.](shot:run-waiting)
+
 ## AI connection test fails {#ai}
 
 Check that the HTTPS endpoint supports Chat Completions. If model discovery fails, enter the full model name. Check account quota and access, then retest before enabling [AI management](settings.html#ai). Remove API keys and credentials from screenshots and bug reports.

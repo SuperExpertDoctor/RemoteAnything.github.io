@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.12.0"
+VERSION = "v1.13.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     4: ("服务器工作区", "Workspace"),
@@ -31,8 +31,8 @@ PAGES = [
      "配置三种登录方式，保存连接，批量打开服务器工作区。",
      "Sign in, save profiles and open several servers in separate tabs."),
     ("experiments", "实验中心", "Experiments",
-     "把多台服务器和本机的训练结果收进实验库。按实验选择不同的 Tag，保存多组对比图。",
-     "Archive runs across servers and local folders. Map each experiment’s tags to charts and save multiple comparison views."),
+     "选择一次运行，跟踪指标、进程和日志。回看异常时的参数，再跨服务器比较已归档的结果。",
+     "Follow metrics, workers and logs for one run. Inspect incident evidence and compare results across servers."),
     ("resources", "资源监视与 GPU 雷达", "Resources & GPU radar",
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
@@ -40,8 +40,8 @@ PAGES = [
      "复用已有服务，核对写入日志的进程。用示例日志比较多组实验的参数、曲线与回放。",
      "Reuse a running service, identify event writers and compare settings, curves and replays across runs."),
     ("research", "科研工具", "Research tools",
-     "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
-     "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
+     "在科研工具中检查环境、权重与图像，在进程管理中调度训练，在实验库中查看记录。",
+     "Inspect environments, data and weights. Schedule training in Process management and find snapshots in the experiment library."),
     ("processes", "进程管理", "Process management",
      "找出谁在用 GPU，核对脚本启动方式，导出进程历史并复核异常。",
      "Identify GPU users, trace how a job started, export process history and review incidents."),
@@ -70,6 +70,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
+    "lab-watch": (("训练指标", "进程资源", "训练日志", "监控配置"), ("Metrics", "Workers", "Log", "Settings")),
     "lab-text": (("字段对比", "放大表格", "关联进程"), ("Compare", "Inspect", "Processes")),
     "lab-review": (("任务管理", "任务详情", "异常复核"), ("Tasks", "Job details", "Incident review")),
     "lab-metrics": (("综合看板", "同步回放", "超参数"), ("Dashboard", "Replay", "Parameters")),

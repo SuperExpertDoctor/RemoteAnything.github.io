@@ -138,7 +138,7 @@ for name, lr in [("baseline", 0.0003), ("trial", 0.001)]:
 
 ## 从训练代码写入日志 {#logging}
 
-**先试一组可复现的实验**　下载[示例脚本 training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.12.0/src/examples/training_log.py)，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。
+**先试一组可复现的实验**　下载[示例脚本 training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.13.0/src/examples/training_log.py)，在装有 PyTorch、TensorBoard、NumPy 和 Pillow 的环境中运行。示例生成三次实验，每次一个子目录，已有同名实验时会停止，避免把记录混在一起。无需 GPU。
 
 ```sh
 python training_log.py ./demo/tf-logs

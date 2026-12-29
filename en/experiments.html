@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Experiments · RemoteAnything Docs</title>
-<meta name="description" content="Archive runs across servers and local folders. Map each experiment’s tags to charts and save multiple comparison views.">
+<meta name="description" content="Follow metrics, workers and logs for one run. Inspect incident evidence and compare results across servers.">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=12d5cf69d8"></script>
+<script defer src="search.js?v=be1ac20e43"></script>
 <script defer src="../assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.12.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.13.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -51,7 +51,7 @@
 <div class="heading">
 <div class="eyebrow">Getting started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>Experiments</h1>
-<p>Archive runs across servers and local folders. Map each experiment’s tags to charts and save multiple comparison views.</p>
+<p>Follow metrics, workers and logs for one run. Inspect incident evidence and compare results across servers.</p>
 <div class="actions">
 <a class="primary" href="#analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>Compare metrics</a>
 <a href="#archives">Archive runs</a>
@@ -100,7 +100,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Open <a href="#monitor">Training</a> for curves from one experiment and <a href="#analysis">Analysis</a> to compare several experiments. The <a href="research.html#workspace">research tools</a> in each server workspace remain available for environment checks and scheduling.</p>
+<p>The library also lists snapshots from saved servers. Choose a connected server to edit a record. Open <a href="#monitor">Training</a> for a single run or <a href="#analysis">Analysis</a> for comparisons. Inspect the environment and weights in <a href="research.html#workspace">Research tools</a> or schedule work in <a href="research.html#queue">Process management</a>.</p>
 <h2 id="archives">Archive training data</h2>
 <ol>
 <li>Choose <strong>Library → Archive from servers</strong> to pick log folders on connected hosts. You can also select tasks in <a href="tensorboard.html#dashboard">TensorBoard</a>. For event files already on this machine, choose <strong>Import folder</strong>. Archiving reads files directly, so no TensorBoard web service is required.</li>
@@ -153,16 +153,64 @@
 <li>Choose <strong>Save view</strong>, then <strong>New view</strong> to create another metric group. Save a copy to reuse a mapping. Each view keeps its experiments, tags and statistical settings. Removing a view preserves its source data. Desktop supports 12 experiments and 24 charts per view, with up to six charts per page.</li>
 </ul>
 <h2 id="monitor">Monitor and replay a training run</h2>
-<p>Select an experiment, a run and two training metrics. Drag the step slider or start playback to examine GPU use, memory and other recorded samples from the same interval. Event timestamps align training steps with resource samples. Missing or distant samples leave gaps. Host totals may include other jobs.</p>
-<figure><a class="zoom" href="../assets/en-exp-monitor.webp?v=404c17cb11"><img src="../assets/en-exp-monitor.webp?v=404c17cb11" width="1390" height="884" loading="lazy" decoding="async" alt="Success rate, policy loss, GPU use and host memory on a shared timeline with example data."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Success rate, policy loss, GPU use and host memory on a shared timeline with example data.</figcaption></figure>
-<p>After disconnecting, use <strong>Offline board</strong> to read archived event files. When reviewing incidents from the same interval, check the source server and time. Several jobs may have been active.</p>
+<p>Open <strong>Experiments → Training</strong>. Select an experiment by name and source, then pick a run. Each run keeps its own metrics, workers and incidents. Select an archived run to replay saved evidence without SSH.</p>
+<figure><a class="zoom" href="../assets/en-exp-monitor.webp?v=3887e5a367"><img src="../assets/en-exp-monitor.webp?v=3887e5a367" width="1400" height="885" loading="lazy" decoding="async" alt="Success rate, loss, linked workers, logs and hyperparameters from one example run."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Success rate, loss, linked workers, logs and hyperparameters from one example run.</figcaption></figure>
+<h3>Set up a run</h3>
+<ol>
+<li>Connect to the server and register the event directory in <strong>TensorBoard</strong>. Monitoring reads the event files independently of the TensorBoard web service.</li>
+<li>Return to <strong>Training</strong>, choose the online entry and open <strong>Configure</strong>. You can read startup logs and watch workers before a scalar arrives.</li>
+<li>In <strong>Processes</strong>, check the PID and working directory. A single confirmed writer can be linked automatically. When there are several candidates, select the relevant workers yourself. For distributed training, include all workers you want to measure, up to 32. Child processes are counted only if selected.</li>
+<li>In <strong>Data sources</strong>, browse for a readable remote text log. Choose a JSON, YAML or TOML file to capture supported parameters, or leave that field empty for TensorBoard HParams. Check the original file for complex structures.</li>
+<li>In <strong>Health rules</strong>, specify thresholds, duration, target tag and notification preferences. Save the profile. When reusing a folder, archive the previous run before starting a new batch.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-run-config.webp?v=6c0e5dff92"><img src="../assets/en-run-config.webp?v=6c0e5dff92" width="760" height="542" loading="lazy" decoding="async" alt="Choose a remote log and configuration file. Permission to archive log excerpts is separate."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Choose a remote log and configuration file. Permission to archive log excerpts is separate.</figcaption></figure>
+<h3>Read the timeline</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>What the values mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training metrics</td>
+<td>Pick two scalar tags. The timeline uses event times and preserves recorded steps. Click a curve to inspect that time. Choose <strong>Latest</strong> to follow new points</td>
+</tr>
+<tr>
+<td>Process resources</td>
+<td>Sampled every five seconds by default. One CPU core is 100%. Summed RSS can count shared pages twice. Open details for memory on each GPU. Use the server resource page for host totals</td>
+</tr>
+<tr>
+<td>Training log</td>
+<td>Follow a text file, scroll back or pause, then expand to search the buffered text. Records use receipt times. Log lines do not need to be JSON</td>
+</tr>
+<tr>
+<td>Health checks</td>
+<td>Review worker health, sustained limits, stalled steps, missing updates and non-finite values. Inspect parameter versions for values, source and time</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first read takes up to 200 lines or 256 KiB from the end of the file. Each subsequent read takes up to 64 KiB of appended bytes. The desktop preview holds at most 2,000 lines or 2 MiB. A separator marks replacement or truncation. The reader uses the connected account's permissions. Open binary event files in <a href="tensorboard.html#dashboard">TensorBoard</a>.</p>
+<h3>Offline review</h3>
+<p>To keep text excerpts, enable <strong>Allow archiving read excerpts</strong> in <strong>Configure</strong>, then check <strong>Include excerpts from selected files</strong> in the archive dialog. Log text is excluded by default. Including training output files is a separate option. Check the text and configuration for sensitive information before sharing.</p>
+<p>Drag the replay slider or start playback in a saved run. Each stream retains its own clock. Later worker activity or log output can remain visible after the final scalar. Gaps stay empty. An old archive cannot supply observations it never recorded. <strong>Past batches</strong> keeps summaries for eight recent batches, up to 32 entries each. Archive first for a detailed replay.</p>
 <h2 id="incidents">Incidents and notifications</h2>
-<p>Select a server at the top of <strong>Incidents</strong>. If none is available, open <strong>Servers</strong> first. Check whether rules are enabled and whether samples are available. Open an event to inspect the job, conditions, duration and observations. Add a review note or choose an action. Adjust thresholds and durations under <a href="processes.html#policies">management rules</a>.</p>
-<p>When enabled, alerts appear at the bottom right of the open desktop window. Minimizing to the taskbar or hiding in the system tray routes them to the operating system. Messages remain available in the notification center. Reading a message leaves the incident open for review.</p>
+<p>Open <strong>Incidents</strong> from the run or select an experiment and run in the timeline. Pick an entry to see the trigger, duration, PIDs, parameter snapshot, trend and any retained logs. The compact layout switches from list to details with a back button.</p>
+<figure><a class="zoom" href="../assets/en-run-incidents.webp?v=b6e0da5566"><img src="../assets/en-run-incidents.webp?v=b6e0da5566" width="1400" height="885" loading="lazy" decoding="async" alt="An example incident on GPU 4, with the device threshold, parameter version and log context."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>An example incident on GPU 4, with the device threshold, parameter version and log context.</figcaption></figure>
+<ul>
+<li><strong>Resource limits</strong> require consecutive valid observations. Each GPU threshold compares the selected workers’ memory on that device with its capacity. A high percentage alone cannot establish an out-of-memory failure.</li>
+<li><strong>Health</strong> distinguishes worker exits, stalled steps, missing metric updates and non-finite values. A gap or SSH outage interrupts confirmation. Recheck the identity if the process changes. Missing samples alone do not establish an exit.</li>
+<li><strong>Parameter changes</strong> are versioned separately. <strong>Mark reviewed</strong> records a decision. Recovery requires new observations. The experiment monitor never terminates a worker automatically.</li>
+<li><strong>Notifications</strong> appear in the lower right of the active application. When minimized or in the system tray, enabled alerts use system notifications. Open the notification center to revisit an incident. Archive playback does not issue new alerts.</li>
+</ul>
+<p>Use <a href="processes.html#policies">server policies</a> to manage users and host quotas. For missing metrics, logs or worker data, see <a href="help.html#training">Troubleshooting training</a>.</p>
 <h2 id="storage">Manage local storage</h2>
 <p>Go to <strong>Settings → Preferences → Storage</strong> to see the data root. Choose a separate empty local folder and confirm the move. On the next launch, the app copies and checks the data and retains the original. Verify the new copy before cleaning up the old one. See <a href="settings.html#sampling">sampling and storage</a> and <a href="settings.html#logs">log limits</a>.</p>
 <p>The archive limit defaults to 100 GiB. Reaching the limit pauses new writes and preserves existing archives. Remove unneeded archives, increase the limit or move to a larger disk.</p>
 <h2 id="mobile">Use the library on a phone or tablet</h2>
+<p>Open the dashboard and tap <strong>Training</strong>. Choose the run, then use the gear to set workers, log paths and thresholds. Switch between metrics, resources, logs and health on a phone. Wider screens show panels side by side. Keep the page in the foreground while sampling.</p>
+<figure><a class="zoom" href="../assets/lab-run-tablet.webp?v=e0e9400a02"><img src="../assets/lab-run-tablet.webp?v=e0e9400a02" width="1120" height="810" loading="lazy" decoding="async" alt="Training monitor in a landscape tablet viewport with simulated touch input and sample data."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Training monitor in a landscape tablet viewport with simulated touch input and sample data.</figcaption></figure>
 <p>In the dashboard, archive the loaded data to this device. The offline library on the servers page lets you choose saved experiments across hosts. Phones use compact rows, while landscape tablets show a statistics table. Each device keeps its own data. There is no automatic synchronization with the desktop.</p>
 <figure><a class="zoom" href="../assets/lab-archive-tablet.webp?v=2efc7c3583"><img src="../assets/lab-archive-tablet.webp?v=2efc7c3583" width="1050" height="678" loading="lazy" decoding="async" alt="The landscape tablet library distinguishes live data from archives. Select rows and use the action at the bottom to compare them."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The landscape tablet library distinguishes live data from archives. Select rows and use the action at the bottom to compare them.</figcaption></figure>
 <p>A mobile archive keeps bounded scalar history, with optional parameters, recent host samples and weights. Each view supports eight experiments and eight charts. Tap a legend for raw tags and run records. Export CSV, LaTeX or JSON before clearing app data.</p>

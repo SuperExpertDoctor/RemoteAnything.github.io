@@ -1,4 +1,4 @@
-[v1.12.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0) adds a [global experiment library](experiments.html#library). [Archive runs](experiments.html#archives) across hosts, compare differently named tags on one chart and [save groups of charts](experiments.html#analysis). Press **F1** in the desktop app for contextual help.
+[v1.13.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0) adds [monitoring for individual runs](experiments.html#monitor). View metrics, worker resources and live logs together, then open [Incidents](experiments.html#incidents) to review the evidence and parameters at the time. Press **F1** for desktop help.
 
 ## Choose a download {#download}
 
@@ -40,7 +40,7 @@ If the service is already running, [forward the existing instance](tensorboard.h
 
 For cross-server comparisons, open **Experiments**, select rows and [analyze them](experiments.html#analysis). Saved experiments also work offline.
 
-Select [Research tools](research.html#workspace) in the server sidebar to save an experiment or [compare Conda environments](research.html#conda). To schedule training, review the GPU requirements in the [job queue](research.html#queue) before enabling it. Scheduling continues when you leave the page.
+Open the experiment library for saved snapshots. Use **Research tools** to [compare Conda environments](research.html#conda) or inspect weights. In **Process management**, check the GPU requirements in the [training queue](research.html#queue) before enabling it. Scheduling continues when you leave the page.
 
 ## Finish a session {#finish}
 

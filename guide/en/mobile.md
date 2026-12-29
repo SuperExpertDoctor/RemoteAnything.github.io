@@ -48,6 +48,12 @@ The default idle rule requires at most 5% GPU utilization and 1024 MiB of used G
 
 ## View training logs {#training}
 
+Open the dashboard, select **Training**, then choose a run. Tap the gear to link workers, select a text log and an optional configuration file, and set a confirmation period for thresholds. Worker data and logs remain available while a run is waiting for its first scalar.
+
+Phones switch between metrics, resources, logs and health. A wide tablet can show all four panels. Keep the monitor in the foreground. Backgrounding or disconnecting can interrupt collection. Previewed log text stays in memory unless you choose to archive an excerpt. Each run can retain 240 recent process samples. Offline replay uses saved evidence only.
+
+![Metrics, worker resources, log and settings in simulated touch viewports with example data.](shot:lab-watch)
+
 Open **Training (训练)** and enter the absolute path on the server, such as `/home/train/project/tf-logs`.
 
 - **Built-in charts (内置看板)** read new scalar events about every ten seconds. Open `collect` and then `rollout` to see that branch, select a leaf for a single metric, or tap **上一级** to return to the parent. Android supports comparing runs, dragging to inspect and pinching to zoom. On HarmonyOS, switch metrics within a branch. Statistics cover samples retained in memory.

@@ -20,7 +20,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## 从源码构建 {#source}
 
-在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.12.0)，用自己的开发团队配置签名。
+在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.13.0)，用自己的开发团队配置签名。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。

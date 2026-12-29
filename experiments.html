@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>实验中心 · RemoteAnything 使用手册</title>
-<meta name="description" content="把多台服务器和本机的训练结果收进实验库。按实验选择不同的 Tag，保存多组对比图。">
+<meta name="description" content="选择一次运行，跟踪指标、进程和日志。回看异常时的参数，再跨服务器比较已归档的结果。">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=180cc27bef">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=61e0031ff9"></script>
+<script defer src="search.js?v=b5dd3a01b4"></script>
 <script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.12.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.12.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.13.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.13.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -51,7 +51,7 @@
 <div class="heading">
 <div class="eyebrow">入门指南 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>实验中心</h1>
-<p>把多台服务器和本机的训练结果收进实验库。按实验选择不同的 Tag，保存多组对比图。</p>
+<p>选择一次运行，跟踪指标、进程和日志。回看异常时的参数，再跨服务器比较已归档的结果。</p>
 <div class="actions">
 <a class="primary" href="#analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>对比多组指标</a>
 <a href="#archives">归档实验</a>
@@ -100,7 +100,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>表格只展示清单和统计。查看一组训练的曲线请进入 <a href="#monitor">训练监控</a>，比较多组实验请进入 <a href="#analysis">数据分析</a>。服务器工作区下的 <a href="research.html#workspace">科研工具</a> 仍可用于检查环境和安排训练。</p>
+<p>从 <strong>实验记录</strong> 浏览本机各台服务器的实验快照，编辑时选择在线服务器。查看一次运行的曲线请进入 <a href="#monitor">训练监控</a>，比较多组实验请进入 <a href="#analysis">数据分析</a>。检查环境与权重请打开 <a href="research.html#workspace">科研工具</a>，安排训练请进入 <a href="research.html#queue">进程管理</a>。</p>
 <h2 id="archives">归档训练数据</h2>
 <ol>
 <li>从 <strong>实验库 → 从服务器归档</strong> 选择已连接服务器上的日志目录，也可从 <a href="tensorboard.html#dashboard">TensorBoard 实例管理</a> 选择要归档的任务。已有本机事件文件时点 <strong>导入目录</strong>。归档读取文件，无需先启动网页服务。</li>
@@ -153,16 +153,64 @@
 <li>点击 <strong>保存视图</strong>，再点 <strong>新建视图</strong> 配置下一组。也可用 <strong>另存为新视图</strong> 复用映射。每个视图独立保存实验、指标和统计方式，删除视图保留原始归档。桌面端每个视图可选 12 组实验、24 张指标图，每页显示至多 6 张。</li>
 </ul>
 <h2 id="monitor">训练监控与回放</h2>
-<p>选择实验和运行，分别选择两项训练指标。拖动 Step 滑块或点击 <strong>回放</strong>，核对同一时段的 GPU、内存等记录。训练步数通过事件时间与资源采样对齐。采样缺失或间隔过大时留空。主机总量可能包含其他训练任务。</p>
-<figure><a class="zoom" href="assets/zh-exp-monitor.webp?v=fee126ed34"><img src="assets/zh-exp-monitor.webp?v=fee126ed34" width="1390" height="884" loading="lazy" decoding="async" alt="同一时间轴上的成功率、策略损失、GPU 利用率和主机内存，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>同一时间轴上的成功率、策略损失、GPU 利用率和主机内存，使用演示数据</figcaption></figure>
-<p>断开 SSH 后可用 <strong>离线看板</strong> 查看已经保存的事件文件。打开 <strong>同期异常</strong> 时，请核对来源服务器和时间，多个任务可能在同一时段运行。</p>
+<p>从左侧进入 <strong>训练监控</strong>。先选服务器和实验对应的那一行，再在右侧选运行（Run）。同一目录下的不同随机种子、不同运行各自维护曲线、进程和异常记录。只有本地资料时，选择已归档的运行即可回放。</p>
+<figure><a class="zoom" href="assets/zh-exp-monitor.webp?v=f4176066b7"><img src="assets/zh-exp-monitor.webp?v=f4176066b7" width="1400" height="885" loading="lazy" decoding="async" alt="同一运行的成功率、损失、进程占用、日志与超参数。图中为演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>同一运行的成功率、损失、进程占用、日志与超参数。图中为演示数据</figcaption></figure>
+<h3>第一次配置</h3>
+<ol>
+<li>连接服务器，在 <strong>TensorBoard → 添加日志目录</strong> 登记训练的事件目录。训练监控可以直接读事件文件，启动或停止网页服务不会启停训练。</li>
+<li>回到 <strong>实验中心 → 训练监控</strong>，选择在线实验及运行，点击 <strong>监控配置</strong>。只要有一项数据源可用，就能开始观察。没有标量时可先查看初始化日志。</li>
+<li>在 <strong>关联进程</strong> 核对进程和工作目录。唯一可确认的事件写入者可自动关联。候选不明确时手动勾选。分布式训练要勾选所有需要统计的 worker，仅选择主进程会漏掉子进程。单次最多选择 32 个进程。</li>
+<li>在 <strong>数据来源</strong> 选择可读的远端训练日志，按需选择 JSON、YAML 或 TOML 参数文件。留空时读取已有的 TensorBoard HParams。只提取支持的字段，复杂对象请核对原始配置。</li>
+<li>在 <strong>健康规则</strong> 配置持续时间、阈值、需要监控的 Tag 和通知，保存。复用同一目录开始新一轮训练时，选择新批次，先将需要完整回放的上一轮归档。</li>
+</ol>
+<figure><a class="zoom" href="assets/zh-run-config.webp?v=263e10f09f"><img src="assets/zh-run-config.webp?v=263e10f09f" width="760" height="542" loading="lazy" decoding="async" alt="从远端选择训练日志和配置文件。日志预览和允许归档是两个独立选择"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>从远端选择训练日志和配置文件。日志预览和允许归档是两个独立选择</figcaption></figure>
+<h3>怎么读数</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>数据来源和口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练指标</td>
+<td>从运行实际写入的标量中选两项。按事件时间显示，Step 保留原值。点击曲线定位，点 <strong>回到最新</strong> 恢复跟随</td>
+</tr>
+<tr>
+<td>进程资源</td>
+<td>默认每 5 秒采样。CPU 单核为 100%，RSS 合计可能重复计算共享页。进程明细显示分卡显存，整机用量请看服务器资源监视</td>
+</tr>
+<tr>
+<td>训练日志</td>
+<td>选择一个远端文本文件。内容按读取时间与范围定位，不要求 JSON。暂停跟随、上滚或选中文本后可查看之前的输出。放大后可搜索已读部分</td>
+</tr>
+<tr>
+<td>训练健康</td>
+<td>检查进程状态、持续超限、指定指标停止更新、NaN 或 Inf。参数变化单独记版本，点 <strong>查看快照</strong> 核对来源和时间</td>
+</tr>
+</tbody>
+</table></div>
+<p>首次读取最近 200 行，至多 256 KiB。后续按偏移量增量读取，每批最多 64 KiB。桌面预览保留最近 2,000 行或 2 MiB，先达到的限制生效。文件被替换或截断后会标注分界。文本文件只使用当前 SSH 账号读取，二进制事件文件请在 <a href="tensorboard.html#dashboard">TensorBoard</a> 中查看。</p>
+<h3>离线核查</h3>
+<p>在 <strong>监控配置</strong> 勾选 <strong>归档时保存已读日志片段</strong>，点击 <strong>保存归档</strong> 后核对 <strong>保存已选文件的已读片段</strong>。日志原文默认不归档。附加训练输出文件是另一项选择。日志和配置可能带有路径、样本或凭据，分享前请检查。</p>
+<p>在已归档的运行中拖动时间轴或点 <strong>回放</strong>。资源、指标和日志分别按实际采样时间对齐，遇到大间隔留空。最后一条指标之后仍可查看已保存的资源与日志。旧档没有的历史无法补录。<strong>历史批次</strong> 仅保留最近 8 批、每批最多 32 条事件摘要。需要详细证据时请在新建批次前归档。</p>
 <h2 id="incidents">异常事件与通知</h2>
-<p>在 <strong>异常事件</strong> 顶部选服务器。没有已关联服务器时，从 <strong>服务器管理</strong> 选择来源。查看规则是否启用和是否有有效采样。点事件核对任务、触发条件、持续时间及实测曲线，再填写复核说明或选择处置方式。<a href="processes.html#policies">管理规则</a> 可调整阈值与持续时间。</p>
-<p>主窗口可见时，已启用的提醒在右下角显示。最小化到任务栏或收起到系统托盘，提醒转交系统。收到提醒后可回到通知中心查看。阅读消息与处置事件相互独立。</p>
+<p>从 <strong>训练监控 → 异常事件</strong> 打开本次运行的时间线，或在左侧 <strong>异常事件</strong> 中切换实验和运行。点击事件，查看触发值、持续时间、关联 PID、当时的参数版本、采样曲线和可用的日志片段。窄窗会进入详情页，点击返回可恢复列表。</p>
+<figure><a class="zoom" href="assets/zh-run-incidents.webp?v=087f33b19f"><img src="assets/zh-run-incidents.webp?v=087f33b19f" width="1400" height="885" loading="lazy" decoding="async" alt="示例中 GPU 4 的进程显存持续超过 90%。右侧显示该卡采样、参数版本和同期日志"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>示例中 GPU 4 的进程显存持续超过 90%。右侧显示该卡采样、参数版本和同期日志</figcaption></figure>
+<ul>
+<li><strong>资源超限</strong> 按连续有效样本确认。单卡显存比例使用这一张卡上所选进程的显存及该卡总容量。不要拿所有 GPU 的显存合计与单卡容量比较。达到阈值不等于发生显存溢出。</li>
+<li><strong>训练健康</strong> 分开记录进程退出、步数停止推进、指标停止写入和非有限值。SSH 中断或缺样会停止累计持续时间。进程身份变化需要重新核对。仅凭暂时读不到数据无法判断进程退出。</li>
+<li><strong>参数变更</strong> 保留版本和时间，正常变更不产生待复核告警。<strong>标记已复核</strong> 仅更新处理状态，恢复状态取决于后续有效采样，实验监控不会自动结束进程。</li>
+<li><strong>异常通知</strong> 启用时，主窗口可见会在右下角提醒，最小化或收起到托盘后使用系统通知。可从通知中心回到事件。归档回放不会重新触发告警。</li>
+</ul>
+<p>如需按成员或整机资源配额执行规则，请进入服务器工作区的 <a href="processes.html#policies">异常事件与管理规则</a>。遇到无指标、日志无法读取或采样缺口时，请参阅 <a href="help.html#training">训练监控排查</a>。</p>
 <h2 id="storage">管理本地存储</h2>
 <p>前往 <strong>设置 → 偏好设置 → 存储管理</strong> 查看统一数据根目录。选择一个独立的本机空目录并确认迁移，下次启动时复制和校验，原目录会保留。确认新目录可用后再处理原副本。<a href="settings.html#sampling">采样与存储</a> 和 <a href="settings.html#logs">日志管理</a> 可查看细项。</p>
 <p>归档默认上限为 100 GiB。达到上限时暂停新增写入，已有归档继续保留。可清理不再需要的本地归档、提高上限或迁移到容量更充足的磁盘。</p>
 <h2 id="mobile">在手机和平板上使用</h2>
+<p>进入 <strong>综合看板 → 训练监控</strong> 查看所选运行，点齿轮配置进程、日志和监控条件。手机可切换指标、资源、日志与健康，宽屏并排查看。采集时请保持页面在前台。</p>
+<figure><a class="zoom" href="assets/lab-run-tablet.webp?v=e0e9400a02"><img src="assets/lab-run-tablet.webp?v=e0e9400a02" width="1120" height="810" loading="lazy" decoding="async" alt="平板上的训练监控，使用触屏模拟和演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>平板上的训练监控，使用触屏模拟和演示数据</figcaption></figure>
 <p>在 <strong>综合看板</strong> 中将当前已读取的数据 <strong>归档到本机</strong>。返回服务器页点 <strong>本机实验库 · 离线分析</strong>，即可跨服务器选择已保存的实验。手机使用紧凑列表，平板横屏展示统计表。归档保存在当前设备，未在桌面与手机间自动同步。</p>
 <figure><a class="zoom" href="assets/lab-archive-tablet.webp?v=2efc7c3583"><img src="assets/lab-archive-tablet.webp?v=2efc7c3583" width="1050" height="678" loading="lazy" decoding="async" alt="平板横屏实验库。实时数据与已保存记录分别标注，底部可直接对比勾选的实验"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>平板横屏实验库。实时数据与已保存记录分别标注，底部可直接对比勾选的实验</figcaption></figure>
 <p>每组移动归档保存有限的标量历史，可选超参数、近期主机采样和权重。每个视图可选 8 组实验、8 张图。点图例核对原始 Tag 和运行记录，导出 CSV、LaTeX 或 JSON。清除应用数据前请先导出所需结果。</p>

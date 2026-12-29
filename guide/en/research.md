@@ -1,12 +1,15 @@
-## Open Research tools from the sidebar {#workspace}
+## Where to find research tools {#workspace}
 
-For cross-server archives, weights or comparisons with different tag names, open [Experiments](experiments.html#library) at the top. The following tools belong to the current server.
+| Goal | Location |
+|---|---|
+| Check dependencies, weights or files | [Connect over SSH](ssh.html#auth) and select **Research tools**. Choose Conda, weights or data and images |
+| Save an experiment | Open **Experiments → Library** and the experiment records list. Choose a connected server to edit a snapshot |
+| Wait for an available GPU or verify ranks | **Process management → Job queue** or **Distributed**. Use **Back to processes** to return |
+| Follow a training log | Pick a run and a text file in [Training](experiments.html#monitor). Use the [library](experiments.html#library) for cross-server comparisons |
 
-[Connect over SSH](ssh.html#auth) and select **Research tools** just below **TensorBoard** in the server sidebar. Check the server and SSH account at the top right, then choose a tool. You can start an independent experiment without adding a log directory or starting TensorBoard.
+![The server tools cover environments, checkpoints and data. A demonstration server is shown.](shot:run-tools)
 
-When you switch pages or server tabs, return to the same server to continue editing. Click **Save snapshot** before disconnecting or quitting to keep a record. Browsing folders and downloading files use SFTP. Reading experiment details requires `python3` on the server.
-
-> Since v1.5.1, **Research tools** has its own entry in the sidebar. In v1.5.0, open **TensorBoard → Research tools** in a separate window. Closing that window stops further launches in that version.
+Switching pages keeps the editor open. Save a snapshot before disconnecting or quitting. Browsing and downloads use SFTP. Reading experiment details requires remote `python3`.
 
 ## Record an experiment {#experiments}
 
@@ -39,6 +42,8 @@ Both export buttons use A. `environment.yml` lists Conda and pip packages with v
 ![Check package versions and sources for the selected Conda environment](shot:conda)
 
 ## Queue training by time and GPU availability {#queue}
+
+Open **Process management → Job queue**. Switch between **Experiments**, **Job queue** and **Distributed** at the top of the panel.
 
 Each server has its own queue. Scheduling starts disabled. Jobs run one at a time in the order added. Later jobs wait while the first job is ineligible.
 
