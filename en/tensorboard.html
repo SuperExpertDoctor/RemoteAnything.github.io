@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TensorBoard · RemoteAnything Docs</title>
-<meta name="description" content="Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard.">
+<meta name="description" content="Reuse a running service, identify event writers and compare settings, curves and replays across runs.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="../assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=fa637cb6f4"></script>
-<script defer src="../assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=ebe5bf2c78"></script>
+<script defer src="../assets/app.js?v=7bab8d962b"></script>
 <link rel="stylesheet" href="../assets/metric-demo.css?v=9b2a3a0416">
 <script defer src="../assets/metric-demo.js?v=b9dfac543e"></script>
 </head>
@@ -43,7 +43,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -52,20 +52,21 @@
 <div class="heading">
 <div class="eyebrow">Workspace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>TensorBoard</h1>
-<p>Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard.</p>
+<p>Reuse a running service, identify event writers and compare settings, curves and replays across runs.</p>
 <div class="actions">
 <a class="primary" href="#filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>Try the metric tree</a>
-<a href="#browser">Choose a browser</a>
+<a href="#text">Compare text</a>
+<a href="#related">Related processes</a>
 </div>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
+<div class="outline"><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#related">Inspect related processes</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#text">Compare text and run settings</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#mode">Choose a launch mode</a><a href="#instances">Manage multiple instances</a><a href="#related">Inspect related processes</a><a href="#recover">Recover after an interruption</a><a href="#browser">Choose a browser</a><a href="#dashboard">Dashboard</a><a href="#text">Compare text and run settings</a><a href="#gallery">Compare the two viewers</a><a href="#logging">Log events from training code</a><a href="#mobile">On phones and tablets</a><a href="#filters">Navigate the metric tree</a><a href="#compare">Comparing and exporting</a><a href="#cache">Refresh, cache and traffic</a><a href="#alerts">Metric alerts</a><a href="#launch">Start a new instance</a><a href="#forward">Forward an existing instance</a><a href="#ports">Change ports</a><a href="#guide">Use the connection guide</a></details>
 <article>
 <h2 id="mode">Choose a launch mode</h2>
 <p>On a server tab, open <strong>TensorBoard → Add log directory</strong>. Choose a launch mode for each directory based on how long you want the service to run.</p>
@@ -100,13 +101,40 @@
 <h2 id="instances">Manage multiple instances</h2>
 <ol>
 <li>Save a separate task for each log directory. Enter the Conda environment, then use <strong>Scan and preview</strong> to check the event files. Both ports can be automatic.</li>
-<li>Select <strong>Start</strong>, or check several tasks and click <strong>Start selected</strong>. Once the service and tunnel are ready, <strong>Open dashboard</strong> and <strong>Open TensorBoard</strong> become available. A forward-only task has no log directory, so it offers only the TensorBoard view.</li>
+<li>Select <strong>Start</strong>, or check several tasks and click <strong>Start selected</strong>. Once the service and tunnel are ready, <strong>Open dashboard</strong> and <strong>Open TensorBoard</strong> become available. A manually added port forward with no log directory offers only the TensorBoard view.</li>
 <li>Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use <strong>Recent</strong> to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action.</li>
 </ol>
 <figure><a class="zoom" href="../assets/en-board.webp?v=b914831073"><img src="../assets/en-board.webp?v=b914831073" width="1440" height="876" loading="lazy" decoding="async" alt="Three independent launch modes on one server. The selected row shows its real ports, directory and PID below"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Three independent launch modes on one server. The selected row shows its real ports, directory and PID below</figcaption></figure>
 <p>Each server has its own tabs and instance list. Open dashboards appear on the left. <strong>Instances</strong> stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select <strong>Stop</strong> under <strong>Instances</strong> to end the service. Training logs stay intact.</p>
+<h2 id="related">Inspect related processes</h2>
+<p>Open <strong>Instances → … → Related processes</strong>. To open an existing service, select <strong>Reuse</strong> on its row. Checkboxes select processes to stop. All start unchecked.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What the scan finds</th>
+<th>When you select Start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No existing service for this log directory</td>
+<td>Start a service using the selected mode</td>
+</tr>
+<tr>
+<td>One verified service with a matching port, or automatic port selection</td>
+<td>Forward its port. Stopping the tunnel leaves the original service running</td>
+</tr>
+<tr>
+<td>Several candidates, a different port or an unverified listener</td>
+<td>Pause startup. Choose a verified service in the instance details or rescan</td>
+</tr>
+</tbody>
+</table></div>
+<p>The related-process dialog is off by default. To review the list during startup when an existing service is found, enable it under <strong>Settings → Training dashboard</strong>. Manual inspection remains available from the instance menu.</p>
+<p>The list separates <strong>TensorBoard services</strong> for this directory from <strong>writers</strong> that hold an event file open for writing in this directory or a subdirectory. Results cover the current SSH user. Processes with closed files or restricted access may be absent. A dash means the launch method could not be verified.</p>
+<p><strong>Before stopping anything</strong>, check the PID, program and directory. Stopping a writer can interrupt training and lose unsaved progress. Writers require an extra confirmation. The client rechecks the process identity and directory and skips targets that changed. If a process remains after a graceful exit request, select it again and confirm a forced stop separately. Event files are preserved.</p>
 <h2 id="recover">Recover after an interruption</h2>
-<p>After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. If a different program owns the service, you can choose to forward it.</p>
+<p>After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. See <a href="#related">related processes</a> for services started outside the app.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -145,6 +173,52 @@
 <h2 id="dashboard">Dashboard</h2>
 <p>Choose <strong>Open dashboard</strong>. Switch between running log directories on this server using the top-left selector. Choose experiments and tags on the left. Logs with mixed data open in a combined view. Use the type bar to isolate scalars, histograms, distributions, images, video, text, hyperparameters or audio.</p>
 <p>Drag the bottom <strong>Step</strong> slider to align the cards. Each card uses its latest observation at or before the cursor. At 14,850 a curve may show step 14,800 and the nearest earlier replay may be from 12,000. Cards display their actual sample positions. If a series has no earlier observation the card stays empty. Run metadata remains available throughout. Select <strong>Latest</strong> to resume following new events.</p>
+<h2 id="text">Compare text and run settings</h2>
+<p><code>add_text</code> accepts notes, Markdown and JSON strings. In <strong>Dashboard → Text</strong>, select multiple runs and the same tag. Try <code>config/train/text_summary</code> in the <a href="#logging">example logs</a>. All three runs use the same optimizer but have different learning rates. Switch between the screenshots below.</p>
+<div class="metric-views text-views">
+<figure><a class="zoom" href="../assets/en-text-compare.webp?v=67c00f258a"><img src="../assets/en-text-compare.webp?v=67c00f258a" width="880" height="543" loading="lazy" decoding="async" alt="Fields align by path. Blue cells mark differences from the first run"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Fields align by path. Blue cells mark differences from the first run</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-text-diff.webp?v=4a7bfb73f9"><img src="../assets/en-text-diff.webp?v=4a7bfb73f9" width="880" height="543" loading="lazy" decoding="async" alt="Differences only hides shared values such as the optimizer name"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Differences only hides shared values such as the optimizer name</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-text-records.webp?v=3288e79b23"><img src="../assets/en-text-records.webp?v=3288e79b23" width="880" height="340" loading="lazy" decoding="async" alt="An array of objects becomes one row per record. At step 15,500 the latest evaluation was at 12,000"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>An array of objects becomes one row per record. At step 15,500 the latest evaluation was at 12,000</figcaption></figure>
+<figure><a class="zoom" href="../assets/en-text-raw.webp?v=7144260298"><img src="../assets/en-text-raw.webp?v=7144260298" width="880" height="543" loading="lazy" decoding="async" alt="Select a run to see its original text and recorded step"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Select a run to see its original text and recorded step</figcaption></figure>
+</div>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>Card menu</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto</strong></td>
+<td>The default. Compare JSON objects by field and arrays of objects by record. Regular matrices, text tensors, Markdown tables and simple key-value lists can also become tables</td>
+</tr>
+<tr>
+<td><strong>Table</strong></td>
+<td>Inspect structured text. Duplicate keys, inconsistent rows or truncated data keep the original text visible with an explanation</td>
+</tr>
+<tr>
+<td><strong>Original</strong></td>
+<td>Check the stored text and line breaks. Select a run in the expanded view</td>
+</tr>
+</tbody>
+</table></div>
+<p>Expand the card to search fields or values and collapse nested groups. With multiple configurations, enable <strong>Differences only</strong>. On desktop, copy the original text or export filtered rows to CSV. Each column shows the actual step of the most recent record at or before the slider position.</p>
+<h3>Try two configurations</h3>
+<pre><code class="language-python">import json
+from torch.utils.tensorboard import SummaryWriter
+
+for name, lr in [(&quot;baseline&quot;, 0.0003), (&quot;trial&quot;, 0.001)]:
+    with SummaryWriter(f&quot;runs/{name}&quot;) as writer:
+        config = {&quot;optimizer&quot;: {&quot;name&quot;: &quot;AdamW&quot;, &quot;lr&quot;: lr}, &quot;batch_size&quot;: 64}
+        writer.add_text(&quot;config/train&quot;, json.dumps(config, ensure_ascii=False), 0)
+        writer.add_text(&quot;eval/notes&quot;, &quot;First validation complete&quot;, 100)
+        results = [{&quot;metric&quot;: &quot;reward&quot;, &quot;value&quot;: 75.8}, {&quot;metric&quot;: &quot;loss&quot;, &quot;value&quot;: 0.1}]
+        writer.add_text(&quot;eval/results&quot;, json.dumps(results), 100)
+</code></pre>
+<p>Open <code>runs</code> and select <code>baseline</code> and <code>trial</code>. Enable <strong>Differences only</strong> for the configuration. Only <code>optimizer.lr</code> should remain. Move to step 100 for evaluation records and a plain note. The TensorBoard <strong>Text</strong> plugin shows the summary content. RemoteAnything builds its tables locally without calling AI or rewriting event files.</p>
+<p>Each preview reads up to 8 KiB per entry. Eligible entries up to 256 KiB can be loaded in full on demand. Split larger settings into several tags.</p>
 <h2 id="gallery">Compare the two viewers</h2>
 <p>These screenshots use the same <a href="#logging">example log</a>. The dashboard compares two selected runs. TensorBoard shows all three. Choose a view or select any screenshot to enlarge it.</p>
 <div class="metric-views">
@@ -162,7 +236,7 @@
 <li><strong>Other plugins.</strong> Select <strong>Open TensorBoard</strong> in the instance details to inspect plugins beyond the built-in dashboard. Both viewers use the same directory.</li>
 </ul>
 <h2 id="logging">Log events from training code</h2>
-<p><strong>Reproduce the screenshots.</strong> Download <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.10.0/src/examples/training_log.py">training_log.py</a> and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.</p>
+<p><strong>Reproduce the screenshots.</strong> Download <a href="https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.11.0/src/examples/training_log.py">training_log.py</a> and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.</p>
 <pre><code class="language-sh">python training_log.py ./demo/tf-logs
 </code></pre>
 <p>Paste the printed absolute path into <strong>Add log directory</strong>. If you generated the logs locally, <a href="files.html#transfer">upload the directory</a> before opening it on the server. Use the parent folder to see all three runs. A slash in a tag like <code>collect/rollout/env_return</code> defines a tree level.</p>
@@ -243,7 +317,7 @@ def write_replay(writer, gif_path, step):
 </tr>
 <tr>
 <td><code>add_text</code></td>
-<td>Plain text and notes</td>
+<td><a href="#text">Configuration comparison, records and original text</a></td>
 <td>Text</td>
 </tr>
 <tr>

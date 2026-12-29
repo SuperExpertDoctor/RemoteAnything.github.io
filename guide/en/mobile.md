@@ -53,6 +53,12 @@ Open **Training (训练)** and enter the absolute path on the server, such as `/
 - **TensorBoard 链接** starts TensorBoard on the server. Enter the Conda environment, choose SSH direct or persistent tmux and leave ports empty for automatic allocation. Once ready, open the phone's loopback URL in a browser. Other apps on the device may be able to reach that port.
 - Direct mode ends with the session. For tmux, reconnect to the same server, log directory and mode to recover the service. To change modes on mobile, stop the service first and then start it in the new mode.
 
+Under **综合看板 → 文本**, choose automatic detection, a table or the original text. Expand the card to search fields or values. Swipe to see more columns. [Generate two runs for comparison](tensorboard.html#text).
+
+![Compare fields, expand a table and inspect services and writers. Simulated touch screen with sample data](shot:lab-text)
+
+The related-process dialog on the **TensorBoard 链接** page starts off. A single verified match can be reused. When several services match, select one. Inspect event writers and services under **综合看板 → 关联进程**. Ending a tunnel leaves the reused service intact. [What to check before stopping a process](tensorboard.html#related).
+
 If the charts are empty, check directory permissions and event files. If the URL fails, check whether the noninteractive SSH environment can find `tensorboard` or `conda` and whether the remote port is available.
 
 ## Review incidents on a phone {#review}
@@ -61,14 +67,14 @@ On Android, HarmonyOS or iOS open **More → Process management** (更多 → �
 
 ![Filters, worker details and incident review with sample data](shot:lab-review)
 
-Use the gear to set the disk threshold and choose all monitored disks or a minimum count. Alerts require active workspace samples. Locking the device or backgrounding the app can interrupt sampling.
+Open the gear in the process workspace to select writable filesystems, a free-space threshold, a disk count and consecutive samples. See [disk alert examples](settings.html#disk-alerts). Alerts require active workspace samples. Locking the device or backgrounding the app can interrupt sampling.
 
 1. Register up to 24 non-overlapping folders per connection in **成员**. A blank name defaults to the last path component. In the task manager search by member, PID or job to check launch methods and usage.
-2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Choose a 5, 10, 15, 30 or 60 second interval. Summaries use UTC days, with up to 340 entries over 30 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
+2. In the gear menu open **采样与存储** to enable local history. Sampling needs a visible workspace and active connection. Choose a 5, 10, 15, 30 or 60 second interval. Summaries use UTC days. Keep up to 340 entries in private app storage for 1, 7, 30 or 90 days. Each sample covers up to 1,000 processes. Summaries prioritize the first 260 by GPU and memory usage. Export as JSON.
 3. In **管理规则** add up to 12 rules per connection. Choose one or more conditions, a duration and a cooldown. Open **复核** to check the job, threshold, observed values, duration and timeline. A sampling gap resets the timer.
-4. For advice, open the gear and **AI 管理**. Enter a trusted HTTPS URL, model and API key. Test the connection and apply the settings. For DeepSeek, try `https://api.deepseek.com` with a model available to your account. Use a [Chat Completions](https://api-docs.deepseek.com/) compatible service. The test requests a short response and can use credits.
+4. For advice, open the gear and **AI 管理**. Enter a trusted HTTPS URL and API key. Choose automatic detection or enter a model. Test the connection, enable AI and apply the settings. For DeepSeek, try `https://api.deepseek.com` with a model available to your account. Use a [Chat Completions](https://api-docs.deepseek.com/) compatible service. The test requests a short response and can use credits.
 
-Your phone contacts the configured service directly. The key lasts for the current workspace. Automatic analysis requires both the automation option and permission on the rule. AI can give advice only. The workspace retains up to 50 incidents and 80 actions and discards older history first under storage pressure. Sampling can pause if you leave the workspace or the system suspends the app.
+Your phone contacts the configured service directly. The key lasts for the current workspace. AI and result pop-ups both start off. Automatic analysis requires both the automation option and permission on the rule. AI can give advice only. The workspace retains up to 50 incidents and 80 actions and discards older history first under storage pressure. Sampling can pause if you leave the workspace or the system suspends the app.
 
 ## Terminal and files {#tools}
 

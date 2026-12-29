@@ -6,10 +6,10 @@
 <title>资源监视与 GPU 雷达 · RemoteAnything 使用手册</title>
 <meta name="description" content="查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=a825886fe2"></script>
-<script defer src="assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=5a5d3bc02d"></script>
+<script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -90,7 +90,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>安排检查点或数据集时，请参考磁盘的 <strong>可用</strong> 容量。默认仅在同一台服务器的所有受监测磁盘持续低于阈值时提醒。若训练任务依赖某一个盘，可将<a href="settings.html#disk-alerts">磁盘预警</a>设为至少 1 块。</p>
+<p>安排检查点或数据集时，请参考磁盘的 <strong>可用</strong> 容量。默认仅在同一台服务器的所有受监测磁盘持续低于阈值时提醒。若训练任务依赖某一个盘，在<a href="settings.html#disk-alerts">资源告警</a>中选择对应服务器，手动只勾选训练盘。</p>
 <h2 id="connection">查看上传速度和连接状态</h2>
 <p>在 <strong>网络</strong> 区域，右侧的发送曲线表示服务器上传的数据量。曲线上方的状态来自当前 SSH 会话，毫秒数是最近一次 SSH 探测耗时。这里不会额外访问外部网站，也不判断服务器能否访问公网。</p>
 <dl class="network-key">

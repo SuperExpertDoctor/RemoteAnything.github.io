@@ -78,7 +78,8 @@
 {% if page.id == 'tensorboard' %}
 <div class="actions">
 <a class="primary" href="#filters">{{ icon(icons[4]) }}{{ t('试用指标树','Try the metric tree') }}</a>
-<a href="#browser">{{ t('选择浏览器','Choose a browser') }}</a>
+<a href="#text">{{ t('对比文本','Compare text') }}</a>
+<a href="#related">{{ t('关联进程','Related processes') }}</a>
 </div>
 {% elif page.id == 'processes' %}
 <div class="actions">
@@ -87,7 +88,8 @@
 </div>
 {% elif page.id == 'settings' %}
 <div class="actions">
-<a class="primary" href="#ai">{{ icon(icons[12]) }}{{ t('测试 CLI','Test a CLI') }}</a>
+<a class="primary" href="#ai">{{ icon(icons[12]) }}{{ t('测试 AI 接口','Test AI connection') }}</a>
+<a href="#disk-alerts">{{ t('选择磁盘','Select disks') }}</a>
 <a href="#sampling">{{ t('采样与存储','Sampling & storage') }}</a>
 </div>
 {% elif page.id == 'apple' %}

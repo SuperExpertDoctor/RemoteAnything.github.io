@@ -6,10 +6,10 @@
 <title>Android 与鸿蒙 · RemoteAnything 使用手册</title>
 <meta name="description" content="连接手机上的 SSH 工作区，查看资源、训练曲线和小窗，使用终端和传输文件。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=a825886fe2"></script>
-<script defer src="assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=5a5d3bc02d"></script>
+<script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -63,11 +63,11 @@
 <article>
 <p>使用苹果设备？<a href="apple.html">前往 iPhone 与 iPad 指南</a>，了解如何从源码构建客户端和使用实时活动。</p>
 <h2 id="install">安装与连接</h2>
-<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-Android-debug.apk">下载 Android 调试 APK</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-Android-debug.apk.sha256">SHA-256</a></p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-Android-debug.apk">下载 Android 调试 APK</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-Android-debug.apk.sha256">SHA-256</a></p>
 <p>Android 调试版支持 Android 9 及以上版本。请先核对来源与 SHA-256。不同构建的调试签名可能不同，更新前请备份连接资料。</p>
-<p><strong>HarmonyOS ARM64</strong>　<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-HarmonyOS-arm64-unsigned.hap">未签名 HAP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-HarmonyOS-arm64-unsigned-APP.zip">未签名 APP（ZIP）</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/Harmony-RemoteAything.zip">DevEco 可签名工程与双包</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/SHA256SUMS-mobile.txt">校验值</a></p>
+<p><strong>HarmonyOS ARM64</strong>　<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-HarmonyOS-arm64-unsigned.hap">未签名 HAP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-HarmonyOS-arm64-unsigned-APP.zip">未签名 APP（ZIP）</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/Harmony-RemoteAything.zip">DevEco 可签名工程与双包</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/SHA256SUMS-mobile.txt">校验值</a></p>
 <p>面向 HarmonyOS 5.1 API 18。解压工程包，在 DevEco Studio 打开 <code>DevEcoProject</code>。按自己的应用标识和开发者账号配置签名，先用调试签名验证真机。发行前重新构建发布签名 APP，并按<a href="https://developer.huawei.com/consumer/cn/doc/doccenter-submission/agc-help-release-app-upload-pkg-0000002277983368">华为上传软件包指南</a>核对。此处下载的两个包均未签名，不能直接上架。</p>
-<p><strong>DevEco Studio 26</strong>　<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-HarmonyOS-DevEco26-project.zip">可签名工程</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned.hap">未签名 HAP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned-APP.zip">未签名 APP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/SHA256SUMS-HarmonyOS-DevEco26.txt">校验值</a>。这一组使用 API 26 编译，兼容版本从 6.1.0（API 23）起。</p>
+<p><strong>DevEco Studio 26</strong>　<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-HarmonyOS-DevEco26-project.zip">可签名工程</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned.hap">未签名 HAP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-HarmonyOS-DevEco26-arm64-unsigned-APP.zip">未签名 APP</a> · <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/SHA256SUMS-HarmonyOS-DevEco26.txt">校验值</a>。这一组使用 API 26 编译，兼容版本从 6.1.0（API 23）起。</p>
 <ol>
 <li>在 <strong>服务器</strong> 页点 <strong>＋</strong>，分别填写主机地址、端口和用户名。</li>
 <li>选择密码、密钥文件或粘贴密钥。选择本机私钥，保留完整的 BEGIN 和 END 行。加密私钥还需要填写口令。长按输入框可使用系统编辑菜单。</li>
@@ -119,18 +119,21 @@ done
 <li><strong>TensorBoard 链接</strong> 启动服务器上的原版服务。填写 Conda 环境，选择 <strong>SSH 直连</strong> 或 <strong>tmux 常驻</strong>。远端和本机端口可留空。启动成功后在浏览器打开手机上的 <code>http://127.0.0.1:端口/</code>。本机的其他应用也可能访问这个端口。</li>
 <li>直连随会话结束。tmux 断线后保留服务，重新连接同一服务器、目录与模式即可尝试恢复。手机上要换模式，先点 <strong>停止</strong>，再切换并启动。</li>
 </ul>
+<p>在 <strong>综合看板 → 文本</strong> 选择自动展示、表格或原文。点放大图标，搜索字段名或值，横向滑动查看多列。<a href="tensorboard.html#text">生成一组可对比的文本记录</a>。</p>
+<figure data-frames="字段对比|放大表格|关联进程"><a class="zoom" href="assets/lab-text.webp?v=b85f4a9980"><img src="assets/lab-text.webp?v=b85f4a9980" width="1170" height="788" loading="lazy" decoding="async" alt="手机上对比文本、放大查看字段以及核查服务与写入进程，使用模拟触屏和示例数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>手机上对比文本、放大查看字段以及核查服务与写入进程，使用模拟触屏和示例数据</figcaption></figure>
+<p><strong>TensorBoard 链接</strong> 页的关联进程弹窗默认关闭。检测结果明确时可复用已有实例，如遇到多个候选则先选择。随时可以在 <strong>综合看板 → 关联进程</strong> 检查同目录的服务和事件文件写入进程。停止本地转发会保留借用的服务。<a href="tensorboard.html#related">结束进程前应核对哪些信息</a>。</p>
 <p>没有曲线时先查远程日志目录权限及事件文件。链接打不开时，检查非交互 SSH 环境能否找到 <code>tensorboard</code> 或 <code>conda</code>，再核对端口是否冲突。</p>
 <h2 id="review">在手机上复核异常</h2>
 <p>在 Android、HarmonyOS 或 iOS 上打开 <strong>更多 → 进程管理</strong>。在 <strong>任务管理</strong> 按本软件、外部、历史筛选，点任务可查看工作进程。用 <strong>启动脚本</strong> 新建任务。每个工作区最多保留 32 条任务和监视记录。<strong>进程列表</strong> 可核对 PID 和父 PID，<strong>进程监视</strong> 跟踪存活状态。</p>
 <figure data-frames="任务管理|任务详情|异常复核"><a class="zoom" href="assets/lab-review.webp?v=9ef066c023"><img src="assets/lab-review.webp?v=9ef066c023" width="1170" height="788" loading="lazy" decoding="async" alt="任务筛选、工作进程详情和异常复核，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>任务筛选、工作进程详情和异常复核，使用演示数据</figcaption></figure>
-<p>在进程工作区的齿轮里设置磁盘阈值和触发数量。默认检查所有受监测磁盘，也可指定至少几块。仅在工作区采样时检测，锁屏或后台运行可能中断采样。</p>
+<p>在进程工作区点齿轮，可以监测全部可写盘或勾选挂载点。选择空间阈值、满足条件的盘数和连续次数，查看<a href="settings.html#disk-alerts">磁盘预警示例</a>。仅在工作区采样时检测，锁屏或后台运行可能中断采样。</p>
 <ol>
 <li>在 <strong>成员</strong> 登记项目目录。每个连接最多 24 个目录，不能相互包含。成员名留空时取最后一级文件夹名。回到 <strong>任务管理</strong>，按使用者、PID 或任务搜索，查看启动方式和资源。</li>
-<li>点齿轮进入 <strong>采样与存储</strong>，按需开启本机历史摘要。工作区可见、服务器连接有效时才会采样。可选 5、10、15、30 或 60 秒采样。按 UTC 日汇总，最多 340 条、最长 30 天。单次读取最多 1,000 个进程，摘要优先记录 GPU 和内存占用靠前的 260 个进程。可以导出 JSON。</li>
+<li>点齿轮进入 <strong>采样与存储</strong>，按需开启本机历史摘要。工作区可见、服务器连接有效时才会采样。可选 5、10、15、30 或 60 秒采样。按 UTC 日汇总，在应用私有目录中保留最近 340 条以内的摘要，期限可选 1、7、30 或 90 天。单次读取最多 1,000 个进程，摘要优先记录 GPU 和内存占用靠前的 260 个进程。可以导出 JSON。</li>
 <li>在 <strong>管理规则</strong> 为每个连接添加最多 12 条规则，设置一个或多个条件、持续时间和冷却时间。点 <strong>复核</strong> 查看异常。确认是哪个任务后，检查命中的阈值、实测值、持续时间和处理过程。采样中断会重新计时。</li>
-<li>要获取建议，打开 <strong>齿轮 → AI 管理</strong>。填写可信的 HTTPS 地址、模型名和 API Key，点 <strong>测试连接</strong> 后应用设置。以 DeepSeek 为例，可填写 <code>https://api.deepseek.com</code> 和账号可用的模型名。服务需兼容 <a href="https://api-docs.deepseek.com/zh-cn/">Chat Completions</a>。测试会请求简短回复，可能产生费用。</li>
+<li>要获取建议，打开 <strong>齿轮 → AI 管理</strong>。填写可信的 HTTPS 地址和 API Key，模型可自动获取或手动指定。点 <strong>测试连接</strong>，通过后开启 AI 并应用设置。以 DeepSeek 为例，可填写 <code>https://api.deepseek.com</code> 和账号可用的模型名。服务需兼容 <a href="https://api-docs.deepseek.com/zh-cn/">Chat Completions</a>。测试会请求简短回复，可能产生费用。</li>
 </ol>
-<p>手机直接调用所填服务，密钥只在本次工作区使用。仅开启 AI 不会自动分析所有异常，自动分析与规则授权需要单独打开。AI 仅给出建议，不能操作远端进程。设备中最多保留 50 条异常和 80 条操作，空间不足时优先移除较早的历史摘要。退出工作区或系统暂停应用时，不能保证持续采样。</p>
+<p>手机直接调用所填服务，密钥只在本次工作区使用。AI 总开关与结果弹窗均默认关闭。仅开启 AI 不会自动分析所有异常，自动分析与规则授权需要单独打开。AI 仅给出建议，不能操作远端进程。设备中最多保留 50 条异常和 80 条操作，空间不足时优先移除较早的历史摘要。退出工作区或系统暂停应用时，不能保证持续采样。</p>
 <h2 id="tools">终端与文件</h2>
 <p>终端支持逐行命令、方向键和 Ctrl+C，适合查看日志、运行短命令。全屏终端程序的显示可能不完整。</p>
 <ul>

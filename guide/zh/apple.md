@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## 从源码构建 {#source}
 
-在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.10.0)，用自己的开发团队配置签名。
+在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.11.0)，用自己的开发团队配置签名。
 
 1. 安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。
 2. 在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。
@@ -67,11 +67,14 @@ open RemoteAnything.xcodeproj
 
 ![iPad 模拟器中的标量曲线。训练损失和学习率并排，验证准确率使用整行。图中是演示数据](shot:apple-ipad)
 
+打开 **综合看板 → 文本**，选择相同 Tag 的实验，按字段查看配置差异。点击放大后，可在搜索框筛选字段或值。宽表支持横向滑动。[查看文本示例](tensorboard.html#text)。
+
 ## 打开原版 TensorBoard {#link}
 
 1. 选择 **TensorBoard 链接** 和 **SSH 直连** 或 **tmux 常驻**。填写远端 Conda 环境，或留空使用 SSH 环境中的 `tensorboard`。
 2. 远端和本地端口可以指定，也可留空自动分配。点 **启动并转发**，等待本地回环地址出现，再点 **在浏览器中打开**。
-3. 浏览期间将应用保持在前台。直连随会话结束，tmux 可在断线后通过同一目录重新连接。其他本机应用也可能访问该端口。要改模式或结束服务，点 **停止转发**。
+3. 启动时的[关联进程窗口](tensorboard.html#related)默认关闭。复用外部服务时，停止转发会保留该服务。可在 **综合看板 → 关联进程** 手动检查。
+4. 浏览期间将应用保持在前台。直连随会话结束，tmux 可在断线后通过同一目录重新连接。其他本机应用也可能访问该端口。要改模式或结束服务，点 **停止转发**。
 
 ## 锁屏与灵动岛 {#activity}
 

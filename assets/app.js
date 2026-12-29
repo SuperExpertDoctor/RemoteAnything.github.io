@@ -234,19 +234,23 @@ document.querySelectorAll('pre code').forEach(code => {
 // Figures stay readable in document order if scripting is unavailable.
 document.querySelectorAll('.metric-views').forEach(group => {
   const figures = Array.from(group.querySelectorAll('figure'));
-  if (figures.length !== 6) return;
+  const textViews = group.classList.contains('text-views');
+  if (figures.length !== (textViews ? 4 : 6)) return;
   const controls = document.createElement('div');
   controls.className = 'viewer-controls';
   const caption = document.createElement('span');
   caption.className = 'viewer-live';
   caption.setAttribute('role', 'status');
   const selected = [0, 0];
-  const entries = [
+  const entries = textViews ? [
+    [zh ? '文本示例' : 'Text examples',
+      zh ? ['配置对比', '仅看差异', '评估明细', '原文'] : ['Compare', 'Differences', 'Records', 'Original']]
+  ] : [
     [zh ? '查看内容' : 'Metric', zh ? ['综合指标', '同步回放', '超参数'] : ['Overview', 'Replay', 'HParams']],
     [zh ? '显示方式' : 'Viewer', zh ? ['内置看板', 'TensorBoard'] : ['Dashboard', 'TensorBoard']]
   ];
   function show() {
-    const target = selected[0] * 2 + selected[1];
+    const target = textViews ? selected[0] : selected[0] * 2 + selected[1];
     figures.forEach((fig, i) => { fig.hidden = i !== target; });
     caption.textContent = figures[target].querySelector('figcaption').textContent;
     Array.from(controls.children).forEach((row, i) => {

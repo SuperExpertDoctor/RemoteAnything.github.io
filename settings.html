@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>设置、托盘与日志 · RemoteAnything 使用手册</title>
-<meta name="description" content="设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。">
+<meta name="description" content="选择采样盘与告警范围，配置可选的 AI 接口，管理通知、存档与日志。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=a825886fe2"></script>
-<script defer src="assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=5a5d3bc02d"></script>
+<script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -50,20 +50,21 @@
 <div class="heading">
 <div class="eyebrow">参考 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>设置、托盘与日志</h1>
-<p>设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。</p>
+<p>选择采样盘与告警范围，配置可选的 AI 接口，管理通知、存档与日志。</p>
 <div class="actions">
-<a class="primary" href="#ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>测试 CLI</a>
+<a class="primary" href="#ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>测试 AI 接口</a>
+<a href="#disk-alerts">选择磁盘</a>
 <a href="#sampling">采样与存储</a>
 </div>
 </div>
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 管理、CLI 测试与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">按磁盘数量设置预警</a></div>
+<div class="outline"><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 管理、CLI 测试与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">按磁盘数量设置预警</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></details>
 <article>
 <h2 id="language">语言和布局</h2>
 <p>从 <strong>设置 → 界面语言 / Language</strong> 选择简体中文或 English。<strong>视图</strong> 菜单可切换主题和恢复默认布局。拖动分隔线可调整侧栏、终端、文件传输和服务器管理区的大小。</p>
@@ -76,6 +77,7 @@
 <h2 id="training">训练可视化</h2>
 <p>在 <strong>设置 → 偏好设置 → 训练可视化</strong> 打开 <strong>TensorBoard 打开方式</strong> 下拉框。选择软件内浏览器，原版 TensorBoard 就能和<a href="tensorboard.html#dashboard">内置看板</a>并排出现在标签栏。已打开的页面会保留，下次打开时使用新选项。</p>
 <figure><a class="zoom" href="assets/zh-browser.webp?v=b0da7d1dee"><img src="assets/zh-browser.webp?v=b0da7d1dee" width="880" height="592" loading="lazy" decoding="async" alt="浏览器选择菜单展开后可选系统默认浏览器、软件内浏览器、Google Chrome 和 Microsoft Edge"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>浏览器选择菜单展开后可选系统默认浏览器、软件内浏览器、Google Chrome 和 Microsoft Edge</figcaption></figure>
+<p>勾选 <strong>启动时弹出关联进程窗口</strong>，在发现已有服务时先查看列表。默认关闭，需要时从<a href="tensorboard.html#related">实例管理手动打开</a>。</p>
 <p>这里还可以调整默认刷新间隔、每条曲线的绘制上限、每行图表数和<a href="tensorboard.html#cache">缓存容量</a>。清空指标缓存后，再次查看可能需要重新扫描，远端训练文件会保留。</p>
 <h2 id="vault">密码库和存档</h2>
 <p><strong>设置 → 偏好设置</strong> 中默认允许密码库保存并自动使用凭据。新建连接时选择存档，且登录成功后，才会记住登录凭据。下次选择匹配的记录时，会一起填入已保存的连接参数和凭据。</p>
@@ -148,7 +150,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>在 <strong>保存位置</strong> 分别选择采样库和会话日志的本地目录。希望在新目录继续查询原数据时，保留 <strong>复制旧数据并校验后切换</strong>。关闭复制后新数据写入新目录，历史页可以只读查询原采样库。切换前检查目标位置能否写入。</p>
+<p>在 <strong>保存位置</strong> 选择本机磁盘，或分别浏览采样库和会话日志目录。切换目录后原文件保留。希望在新目录继续查询原数据时，保留 <strong>复制旧数据并校验后切换</strong>。关闭复制后新数据写入新目录，历史页可以只读查询原采样库。切换前检查目标位置能否写入。</p>
 <p>在 <strong>数据清理</strong> 选择范围与数据类型，点 <strong>预览并清理</strong>，确认数量后再继续。清理不可恢复，只涉及当前采样目录。会话日志、存档、通知和服务器上的训练文件独立管理。</p>
 <h2 id="rules">配置管理规则</h2>
 <p>进入 <strong>管理规则 → 新建规则</strong>。下例适用于一台共享训练服务器。先用人工复核观察规则效果。</p>
@@ -160,16 +162,16 @@
 </ol>
 <figure><a class="zoom" href="assets/zh-rules.webp?v=fb271a130e"><img src="assets/zh-rules.webp?v=fb271a130e" width="754" height="715" loading="lazy" decoding="async" alt="规则配置示例。名称、范围、条件、持续时间和处置方式一起保存"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>规则配置示例。名称、范围、条件、持续时间和处置方式一起保存</figcaption></figure>
 <p><strong>自动请求退出</strong> 只适用于客户端启动、明确授权给指定规则的训练任务。模型建议本身不会触发退出。宽限期内可以取消。进程身份变化、采样中断或授权不匹配时不会自动发送信号。整卡利用率或目录空间不能用来自动停止任务。客户端不会自动提权或强制结束。</p>
-<h2 id="ai">AI 管理、CLI 测试与异常提醒</h2>
-<p>桌面版启动后在后台识别 Codex CLI、Claude Code、Gemini CLI 和 OpenCode，检查位置与本地版本。<strong>识别成功</strong> 只说明程序可以启动。首次分析前还要验证网络和模型应答。</p>
-<figure><a class="zoom" href="assets/zh-cli.webp?v=1cd9d08748"><img src="assets/zh-cli.webp?v=1cd9d08748" width="772" height="630" loading="lazy" decoding="async" alt="连接测试页为每种工具单独显示检测结果、安装位置和测试按钮。路径和状态为示例"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>连接测试页为每种工具单独显示检测结果、安装位置和测试按钮。路径和状态为示例</figcaption></figure>
+<h2 id="ai">AI 接口与异常提醒</h2>
+<p>AI 管理默认关闭。采样、规则和人工复核可独立运行。升级到 v1.11.0 后，桌面与手机统一使用兼容 Chat Completions 的 HTTPS 服务。旧版桌面命令行工具的登录信息不会自动迁移，需重新配置接口。</p>
+<figure><a class="zoom" href="assets/zh-api.webp?v=f1ae09dbb5"><img src="assets/zh-api.webp?v=f1ae09dbb5" width="970" height="685" loading="lazy" decoding="async" alt="AI 管理中的服务地址、API Key、可选模型和测试连接。图中未填写真实密钥"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>AI 管理中的服务地址、API Key、可选模型和测试连接。图中未填写真实密钥</figcaption></figure>
 <ol>
-<li>在 <strong>CLI 与连接测试</strong> 看已安装的工具。缺少程序时可重新扫描，或点该行齿轮，指定可信程序路径和可选的 HTTPS 检测域名。账号与模型沿用工具自己的配置。</li>
-<li>点对应的 <strong>测试连接</strong>。客户端先验证 HTTPS 连接，再请求一次固定短回复。测试可能消耗额度。网络成功但回复失败时，检查所选工具的登录、模型权限与用量。成功结果缓存 5 分钟。</li>
-<li>在 <strong>AI 管理</strong> 开启总开关，再从事件中请求分析。默认关闭。要自动分析，另开 <strong>持续异常时自动分析</strong>，并在对应规则中允许 AI 辅助分析。默认每小时最多 12 次分析，单次超时 45 秒，可在此调整。需要建议但希望减少打扰时，关闭 <strong>弹出 AI 分析结果</strong>。</li>
-<li>打开 <strong>异常提醒</strong>，可分别调整资源规范异常、AI 分析完成、操作失败的提醒。应用打开时显示应用内消息，最小化至托盘后使用系统通知。关闭弹窗仍可查阅事件和处置记录。</li>
+<li>打开 <strong>设置 → AI 管理</strong>。填写可信服务的 URL 和 API Key。URL 可为服务根地址，如 <code>https://api.example.com/v1</code>，也可使用完整的 <code>/chat/completions</code> 地址。模型留空会尝试从 <code>/models</code> 获取。供应商未提供模型列表时，请手动填入账号可用的模型名。</li>
+<li>点击 <strong>测试连接</strong>。程序会请求一次简短回复，检查凭据与模型是否可用。测试和分析都可能计费。如果失败，先检查域名和路径，再核对密钥、模型权限与账户额度。更换地址、密钥或模型后重新测试。分析前会重新检查超过 5 分钟的测试结果。</li>
+<li>测试通过后打开 <strong>启用 AI 管理</strong>。选择是否使用系统凭据库存储密钥。仅本次使用时取消勾选。系统凭据库不可用时，密钥仅保留在当前会话。手机端另见<a href="mobile.html#review">工作区设置</a>。</li>
+<li>需要自动分析时，开启 <strong>持续异常时自动分析</strong>，并在相应的<a href="#rules">管理规则</a>中允许 AI 辅助分析。<strong>弹出 AI 分析结果</strong> 默认关闭，可以直接在<a href="processes.html#policies">异常事件</a>查看结果。打开提醒后，前台使用应用内通知，最小化到托盘时使用系统通知。</li>
 </ol>
-<p>自动分析仅提供数值、阈值和持续时间等证据。自定义分析偏好与生成规则草案的文字也可能发给模型，请勿填写密钥或个人信息。AI 关闭时，数据采样、规则和人工复核仍可独立工作。手机端请看 <a href="mobile.html#review">API 配置</a>。</p>
+<p>分析会向所选服务发送数值证据、阈值和持续时间。自定义分析偏好和规则草案的文字也可能发送，请勿填写密码、私钥或个人信息。模型只提供建议，不能执行服务器命令。</p>
 <h2 id="storage">查找本地数据</h2>
 <div class="table"><table>
 <thead>
@@ -196,7 +198,7 @@
 <p><code>archive/profiles</code> 包含连接配置、已确认的主机指纹及偏好设置。配置可能包含主机地址、账户和目录。不要把整个数据目录发到公开讨论区。</p>
 <h2 id="logs">限制日志大小</h2>
 <p>在 <strong>设置 → 日志管理</strong> 中选择服务器，设置容量。每组主机、用户、SSH 端口共用一个 <code>logs/server-*.log</code>，记录连接、转发、告警、终端和传输事件。终端输入输出正文不会写入会话日志。</p>
-<p>默认每个文件 <strong>1024 KiB</strong>，可调范围 <strong>64 至 4096 KiB</strong>。新记录追加到文件末尾，超过上限时移除最早的完整记录。<code>logs/session.log</code> 用于应用事件和旧版日志。手动快照和远端训练事件文件需分别管理。</p>
+<p>默认每个文件 <strong>1 MiB</strong>，可以选择常用容量或按 KiB 输入，范围 <strong>64 KiB 至 1 GiB</strong>。新记录追加到文件末尾，超过上限时移除最早的完整记录。<code>logs/session.log</code> 用于应用事件和旧版日志。手动快照和远端训练事件文件需分别管理。</p>
 <figure><a class="zoom" href="assets/zh-logs.webp?v=7579d48a3a"><img src="assets/zh-logs.webp?v=7579d48a3a" width="960" height="630" loading="lazy" decoding="async" alt="日志管理显示当前日志来源、容量占用、上限和近期记录"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>日志管理显示当前日志来源、容量占用、上限和近期记录</figcaption></figure>
 <p>日志在后台追加，到达上限时按完整行移除较早的内容，预留下一批写入空间。磁盘持续不可写时，离线会话的待写缓存有数量和容量限制，请及时处理写入错误。</p>
 <p>修改 <strong>容量上限</strong> 后点击 <strong>应用</strong>。仅需清理当前来源时使用右上角的 <strong>清空日志</strong>。右下角的 <strong>清空日志缓存</strong> 会影响所有本地日志。</p>
@@ -255,9 +257,14 @@
 <h2 id="events">消息类型与静音</h2>
 <p>远端操作完成后，先查看当前面板显示的成功或失败状态。进程管理、端口操作或 Git 命令失败时也会进入通知中心。可以点铃铛回看原因。取消确认不会执行操作。</p>
 <p>打开 <strong>设置 → 偏好设置 → 消息通知</strong>，可分别控制 SSH、Git、GPU 空闲、进程退出、训练指标、传输完成、存储和显存提醒。夜间静音按本机时间 22:00 至次日 08:00 生效，消息仍进入通知中心。打开严重异常例外后，SSH 失败、进程退出、非法指标或显存不足可继续触发系统通知。清除通知不会中断监视。</p>
-<h2 id="disk-alerts">按磁盘数量设置预警</h2>
-<p>打开 <strong>设置 → 资源告警</strong>。按每台服务器独立判断，重复挂载只计一次。普通用户可用空间不包括系统预留空间。</p>
-<figure><a class="zoom" href="assets/zh-disk-alerts.webp?v=53a12f6959"><img src="assets/zh-disk-alerts.webp?v=53a12f6959" width="772" height="630" loading="lazy" decoding="async" alt="设置可用空间阈值、磁盘数量和连续样本数"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>设置可用空间阈值、磁盘数量和连续样本数</figcaption></figure>
+<h2 id="disk-alerts">选择要监测的磁盘</h2>
+<p>在 <strong>设置 → 资源告警</strong> 选择全局默认或某台服务器。这里显示远端挂载点和可用空间。要修改电脑上保存日志的盘，请前往<a href="#sampling">采样与存储</a>。</p>
+<figure><a class="zoom" href="assets/zh-disk-alerts.webp?v=0354ea6783"><img src="assets/zh-disk-alerts.webp?v=0354ea6783" width="970" height="685" loading="lazy" decoding="async" alt="三块盘中两块低于阈值。规则要求全部选中盘同时满足，因此尚未触发提醒"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>三块盘中两块低于阈值。规则要求全部选中盘同时满足，因此尚未触发提醒</figcaption></figure>
+<ol>
+<li><strong>全部可写盘</strong> 自动纳入新增的可写挂载点。只关心训练数据时，改成手动选择，勾选数据和检查点所在盘。重复挂载的文件系统只计算一次。可用空间按当前用户能使用的容量计算。</li>
+<li>设定每块盘的空间阈值，选择 <strong>全部选中盘</strong> 或指定至少几块，再设置需要连续满足的采样次数。单台服务器可以恢复为全局设置。</li>
+<li>查看下方预览，核对纳入的磁盘和触发数量。服务器之间分别计数。</li>
+</ol>
 <div class="table"><table>
 <thead>
 <tr>
@@ -267,20 +274,24 @@
 </thead>
 <tbody>
 <tr>
-<td>所有受监测的可写磁盘都紧张</td>
-<td>默认选择 <strong>所有磁盘</strong>，可用空间低于 5 GiB，连续 3 次</td>
+<td>所有纳入的可写磁盘都紧张</td>
+<td>保持默认，所有盘可用空间连续 3 次低于 5 GiB</td>
+</tr>
+<tr>
+<td>只要训练所在盘不足 10 GiB</td>
+<td>手动只勾选训练盘，阈值设为 10 GiB</td>
 </tr>
 <tr>
 <td>4 块盘中至少 2 块不足 10 GiB</td>
-<td>选择 <strong>至少指定数量</strong>，填 2，阈值设为 10 GiB</td>
+<td>选择至少 2 块，阈值设为 10 GiB</td>
 </tr>
 <tr>
-<td>所有盘都已用尽</td>
-<td>选择 <strong>所有磁盘</strong>，阈值设为 0，即只计算剩余 0 B 的盘</td>
+<td>所有选中盘都已用尽</td>
+<td>选择全部选中盘，阈值设为 0，只计算剩余 0 B 的盘</td>
 </tr>
 </tbody>
 </table></div>
-<p>正阈值按严格小于判断。采样缺失不会当作满盘，未取得完整数据时不会认定所有盘都已满。预警触发后持续不足不会重复提醒，恢复后重新计数。桌面显存占用告警默认 98%，与磁盘容量分别判断。<a href="tensorboard.html#alerts">指标提醒</a>按实验与指标设置。</p>
+<p>正阈值按严格小于判断。缺失样本不会当作满盘，数据不完整时不会认定所有盘都已满。持续不足只提醒一次，恢复后再重新计数。桌面显存占用告警默认 98%，与磁盘容量分别判断。<a href="tensorboard.html#alerts">指标提醒</a>按实验与指标设置。</p>
 </article>
 <footer>
 <a href="apple.html"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"></path></svg> 上一篇</small>iPhone 与 iPad</a><a class="next" href="help.html"><small>下一篇 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></small>常见问题</a></footer>

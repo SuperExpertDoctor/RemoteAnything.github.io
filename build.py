@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.10.0"
+VERSION = "v1.11.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     3: ("服务器工作区", "Workspace"),
@@ -34,8 +34,8 @@ PAGES = [
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),
     ("tensorboard", "TensorBoard", "TensorBoard",
-     "选择 tmux 或 SSH 直连。用一组示例日志，对照综合看板和原版 TensorBoard 的实际效果。",
-     "Choose tmux or direct SSH, write example events and compare the same logs in the dashboard and in TensorBoard."),
+     "复用已有服务，核对写入日志的进程。用示例日志比较多组实验的参数、曲线与回放。",
+     "Reuse a running service, identify event writers and compare settings, curves and replays across runs."),
     ("research", "科研工具", "Research tools",
      "保存实验快照，预览数据，核查检查点并按 GPU 资源调度脚本。",
      "Capture experiments, inspect data and checkpoints, and queue jobs with GPU limits."),
@@ -58,8 +58,8 @@ PAGES = [
      "用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。",
      "Connect over SSH, compare training runs and follow a metric on the Lock Screen with the SwiftUI client."),
     ("settings", "设置、托盘与日志", "Settings, tray & logs",
-     "设置采样位置、资源规则和 AI 工具，管理通知、存档与日志。",
-     "Configure sampling, resource rules, AI tools, alerts, archives and logs."),
+     "选择采样盘与告警范围，配置可选的 AI 接口，管理通知、存档与日志。",
+     "Choose storage locations, configure disk alerts and optional AI analysis, and manage notifications and logs."),
     ("help", "常见问题", "Troubleshooting",
      "从连接、采样和事件文件入手，定位工作区中常见的问题。",
      "Check the connection, resource samples and event files to narrow down problems."),
@@ -67,6 +67,7 @@ PAGES = [
 # Each row uses equal-width frames in a single WebP. The browser reuses that
 # image as individually labelled, swipeable crops on small screens.
 FRAME_LABELS = {
+    "lab-text": (("字段对比", "放大表格", "关联进程"), ("Compare", "Inspect", "Processes")),
     "lab-review": (("任务管理", "任务详情", "异常复核"), ("Tasks", "Job details", "Incident review")),
     "lab-metrics": (("综合看板", "同步回放", "超参数"), ("Dashboard", "Replay", "Parameters")),
     "lab-tools": (("启动脚本", "检测端口", "Git Graph"), ("Run script", "Check port", "Git Graph")),
@@ -156,6 +157,9 @@ def render(lang):
             assert body.count('<!-- metric-views -->') == 1
             body = body.replace('<!-- metric-views -->', '<div class="metric-views">')
             body = body.replace('<!-- /metric-views -->', '</div>')
+            assert body.count('<!-- text-views -->') == body.count('<!-- /text-views -->') == 1
+            body = body.replace('<!-- text-views -->', '<div class="metric-views text-views">')
+            body = body.replace('<!-- /text-views -->', '</div>')
             demo = DEMO.render(t=lambda a, b: a if zh else b)
             demo = "\n".join(x.rstrip() for x in demo.splitlines() if x.strip())
             body = body.replace('<div id="tree-example"></div>', demo)

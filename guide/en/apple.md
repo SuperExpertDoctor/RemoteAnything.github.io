@@ -18,7 +18,7 @@ xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 
 ## Build from source {#source}
 
-For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.10.0) and configure signing in Xcode.
+For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.11.0) and configure signing in Xcode.
 
 1. Install Xcode 16 or later, CMake and XcodeGen. Keep the repository layout intact. The app uses shared sampling code and a TensorBoard event reader from adjacent directories.
 2. From the repository root, run these commands. The preparation script downloads and verifies native SSH dependencies and builds a library for devices and simulators.
@@ -67,11 +67,14 @@ Scroll through metrics on iPhone. On a sufficiently wide iPad, use the sidebar t
 
 ![Training dashboard in iPad Simulator with demo data](shot:apple-ipad)
 
+Under **综合看板 → 文本**, pick the same tag for several runs to compare their settings. Expand the card to search by field or value. Swipe wide tables horizontally. [Try a text example](tensorboard.html#text).
+
 ## Open TensorBoard in the browser {#link}
 
 1. Select **TensorBoard 链接** and choose SSH direct or persistent tmux. Specify the Conda environment or leave it empty to use `tensorboard` from the SSH session.
 2. Specify the remote and local ports, or leave them blank for automatic selection. Tap **启动并转发**, wait for the loopback URL and tap **在浏览器中打开**.
-3. Keep the app active while browsing. Direct mode ends with the session. Reconnect to the same directory to recover a tmux service after a disconnect. Other apps may reach the local port. Tap **停止转发** before changing modes or to stop the service.
+3. The [related-process dialog](tensorboard.html#related) starts off. Use **综合看板 → 关联进程** for a manual check. Ending a tunnel to an existing external service keeps that service running.
+4. Keep the app active while browsing. Direct mode ends with the session. Reconnect to the same directory to recover a tmux service after a disconnect. Other apps may reach the local port. Tap **停止转发** before changing modes or to stop the service.
 
 ## Lock Screen and Dynamic Island {#activity}
 

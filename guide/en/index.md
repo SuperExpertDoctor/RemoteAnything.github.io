@@ -1,4 +1,4 @@
-[v1.10.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0) brings live jobs and launch history together in [Task manager](processes.html#tasks). Inspect workers, view output, restart a script or [choose how many disks trigger an alert](settings.html#disk-alerts). Press **F1** on desktop for contextual help.
+[v1.11.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0) lets you [compare run settings](tensorboard.html#text), [reuse a running TensorBoard service](tensorboard.html#related) and [select disks per server](settings.html#disk-alerts). To use AI review after an upgrade, configure a [service URL and API key](settings.html#ai). Press **F1** on desktop for contextual help.
 
 ## Choose a download {#download}
 

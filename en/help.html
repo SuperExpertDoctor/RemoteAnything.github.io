@@ -6,10 +6,10 @@
 <title>Troubleshooting · RemoteAnything Docs</title>
 <meta name="description" content="Check the connection, resource samples and event files to narrow down problems.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="../assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=fa637cb6f4"></script>
-<script defer src="../assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=ebe5bf2c78"></script>
+<script defer src="../assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -41,7 +41,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -55,11 +55,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#ssh">SSH fails to connect</a><a href="#metrics">Missing GPU data or charts</a><a href="#events">TensorBoard shows no curves</a><a href="#git">Git Graph cannot find the repository</a><a href="#transfer">File transfer fails</a><a href="#window">The window disappeared</a><a href="#report">Report a problem</a></div>
+<div class="outline"><a href="#ssh">SSH fails to connect</a><a href="#metrics">Missing GPU data or charts</a><a href="#events">TensorBoard shows no curves</a><a href="#ai">AI connection test fails</a><a href="#git">Git Graph cannot find the repository</a><a href="#transfer">File transfer fails</a><a href="#window">The window disappeared</a><a href="#report">Report a problem</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#ssh">SSH fails to connect</a><a href="#metrics">Missing GPU data or charts</a><a href="#events">TensorBoard shows no curves</a><a href="#git">Git Graph cannot find the repository</a><a href="#transfer">File transfer fails</a><a href="#window">The window disappeared</a><a href="#report">Report a problem</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#ssh">SSH fails to connect</a><a href="#metrics">Missing GPU data or charts</a><a href="#events">TensorBoard shows no curves</a><a href="#ai">AI connection test fails</a><a href="#git">Git Graph cannot find the repository</a><a href="#transfer">File transfer fails</a><a href="#window">The window disappeared</a><a href="#report">Report a problem</a></details>
 <article>
 <h2 id="ssh">SSH fails to connect</h2>
 <p>Check the address, user and SSH port first. For authentication failures, check the sign-in method and key path. Encrypted keys require the key passphrase. If a host fingerprint changes, ask the administrator to confirm the host identity before proceeding.</p>
@@ -75,7 +75,7 @@ nvidia-smi
 <li>When Upload reads <code>0 B/s</code>, check the <a href="resources.html#connection">SSH badge</a>. A healthy connection can be idle. If you see a dash, wait for another sample or check the host environment.</li>
 </ul>
 <h2 id="events">TensorBoard shows no curves</h2>
-<p><strong>If the open buttons are disabled</strong>, start the instance and wait for the service and the tunnel to become ready. Forward-only tasks have no dashboard. Add a log directory for a dashboard view.</p>
+<p><strong>If the open buttons are disabled</strong>, start the instance and wait for the service and the tunnel to become ready. Port forwards without a log directory have no dashboard. Add a log directory for a dashboard view.</p>
 <p><strong>If tmux fails to start</strong>, inspect the details. Version 1.7.0 addresses the older <code>unknown option -- e</code> error. Use <a href="tensorboard.html#mode">Direct SSH</a> if the server lacks tmux. For an existing service, refresh and <a href="tensorboard.html#recover">restore the connection</a>.</p>
 <p><strong>If the page does not open</strong>, check the SSH connection and task status. Open the URL again from the task card. Automatic reconnection can change the local port. For conflicts, <a href="processes.html#ports">inspect the listener</a>.</p>
 <p><strong>If the page opens without runs</strong>, verify the environment and log directory on the server. Replace the sample values below.</p>
@@ -84,6 +84,10 @@ python -m tensorboard.main --version
 find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print | head
 </code></pre>
 <p>If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events.</p>
+<p><strong>If a choice of services appears</strong>, check the directory, PID and port in the instance details. <a href="tensorboard.html#related">Inspect related processes</a> to identify event writers. Leave training running if you only need the browser view.</p>
+<p><strong>If text does not become a table</strong>, switch to the original. Plain notes, duplicate keys and incomplete JSON may stay as text. Load the full record when available and try the <a href="tensorboard.html#text">configuration example</a>.</p>
+<h2 id="ai">AI connection test fails</h2>
+<p>Check that the HTTPS endpoint supports Chat Completions. If model discovery fails, enter the full model name. Check account quota and access, then retest before enabling <a href="settings.html#ai">AI management</a>. Remove API keys and credentials from screenshots and bug reports.</p>
 <h2 id="git">Git Graph cannot find the repository</h2>
 <p>Check the active server tab and remote path. For <strong>Path not found</strong>, use <strong>Browse</strong> to check the folder and capitalization. For <strong>Git repository not found</strong>, choose the project root containing <code>.git</code> or open the parent repository when prompted. See <a href="git-graph.html#errors">Git Graph troubleshooting</a>.</p>
 <h2 id="transfer">File transfer fails</h2>

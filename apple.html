@@ -6,10 +6,10 @@
 <title>iPhone 与 iPad · RemoteAnything 使用手册</title>
 <meta name="description" content="用 SwiftUI 客户端连接服务器，查看 GPU 和训练指标，在锁屏上关注一项实验。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=a825886fe2"></script>
-<script defer src="assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=5a5d3bc02d"></script>
+<script defer src="assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -41,7 +41,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -67,7 +67,7 @@
 <article>
 <figure data-frames="资源监视|训练看板|深色模式"><a class="zoom" href="assets/apple-iphone.webp?v=1b750f3823"><img src="assets/apple-iphone.webp?v=1b750f3823" width="1962" height="1421" loading="lazy" decoding="async" alt="iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据</figcaption></figure>
 <h2 id="build">下载与运行</h2>
-<p>适用于 <strong>iOS 17 与 iPadOS 17 及以上版本</strong>。下载后请先<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/SHA256SUMS-mobile.txt">核对 SHA-256</a>。</p>
+<p>适用于 <strong>iOS 17 与 iPadOS 17 及以上版本</strong>。下载后请先<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/SHA256SUMS-mobile.txt">核对 SHA-256</a>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -79,12 +79,12 @@
 <tbody>
 <tr>
 <td>Mac 上的 iPhone 或 iPad 模拟器</td>
-<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-iOS-Simulator-universal.zip">通用模拟器 ZIP</a></td>
+<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-iOS-Simulator-universal.zip">通用模拟器 ZIP</a></td>
 <td>支持 Apple 芯片和 Intel 处理器，解压后使用 <code>RemoteAnything.app</code></td>
 </tr>
 <tr>
 <td>iPhone 或 iPad 真机</td>
-<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-iOS-arm64-unsigned.ipa">ARM64 未签名 IPA</a></td>
+<td><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-iOS-arm64-unsigned.ipa">ARM64 未签名 IPA</a></td>
 <td>主应用与 Monitor 扩展均需签名，未签名的 IPA 无法直接安装</td>
 </tr>
 </tbody>
@@ -94,7 +94,7 @@
 xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 </code></pre>
 <h2 id="source">从源码构建</h2>
-<p>在真机上使用时，建议下载<a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.10.0">完整工程</a>，用自己的开发团队配置签名。</p>
+<p>在真机上使用时，建议下载<a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.11.0">完整工程</a>，用自己的开发团队配置签名。</p>
 <ol>
 <li>安装 Xcode 16 或更高版本、CMake 和 XcodeGen。保留仓库目录结构，客户端会使用相邻的共享采样代码和 TensorBoard 事件读取器。</li>
 <li>在仓库根目录运行以下命令。首次准备会下载并校验原生 SSH 依赖，生成供设备和模拟器使用的库。</li>
@@ -131,10 +131,12 @@ open RemoteAnything.xcodeproj
 <p>点曲线下方的画笔图标，固定当前图表和读数。用手指或 Apple Pencil 标注后点 <strong>导出图片</strong>，选择系统分享目标。标注不会写入原始日志。</p>
 <p>在 iPhone 上纵向滑动查看各组指标。在 iPad 上，点左上角的侧边栏按钮可以切换功能。空间充足时，同组指标并排显示。组内只有一条指标时，图表会占满一行。</p>
 <figure><a class="zoom" href="assets/apple-ipad.webp?v=756ee299d8"><img src="assets/apple-ipad.webp?v=756ee299d8" width="1440" height="1920" loading="lazy" decoding="async" alt="iPad 模拟器中的标量曲线。训练损失和学习率并排，验证准确率使用整行。图中是演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPad 模拟器中的标量曲线。训练损失和学习率并排，验证准确率使用整行。图中是演示数据</figcaption></figure>
+<p>打开 <strong>综合看板 → 文本</strong>，选择相同 Tag 的实验，按字段查看配置差异。点击放大后，可在搜索框筛选字段或值。宽表支持横向滑动。<a href="tensorboard.html#text">查看文本示例</a>。</p>
 <h2 id="link">打开原版 TensorBoard</h2>
 <ol>
 <li>选择 <strong>TensorBoard 链接</strong> 和 <strong>SSH 直连</strong> 或 <strong>tmux 常驻</strong>。填写远端 Conda 环境，或留空使用 SSH 环境中的 <code>tensorboard</code>。</li>
 <li>远端和本地端口可以指定，也可留空自动分配。点 <strong>启动并转发</strong>，等待本地回环地址出现，再点 <strong>在浏览器中打开</strong>。</li>
+<li>启动时的<a href="tensorboard.html#related">关联进程窗口</a>默认关闭。复用外部服务时，停止转发会保留该服务。可在 <strong>综合看板 → 关联进程</strong> 手动检查。</li>
 <li>浏览期间将应用保持在前台。直连随会话结束，tmux 可在断线后通过同一目录重新连接。其他本机应用也可能访问该端口。要改模式或结束服务，点 <strong>停止转发</strong>。</li>
 </ol>
 <h2 id="activity">锁屏与灵动岛</h2>

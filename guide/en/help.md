@@ -19,7 +19,7 @@ nvidia-smi
 
 ## TensorBoard shows no curves {#events}
 
-**If the open buttons are disabled**, start the instance and wait for the service and the tunnel to become ready. Forward-only tasks have no dashboard. Add a log directory for a dashboard view.
+**If the open buttons are disabled**, start the instance and wait for the service and the tunnel to become ready. Port forwards without a log directory have no dashboard. Add a log directory for a dashboard view.
 
 **If tmux fails to start**, inspect the details. Version 1.7.0 addresses the older `unknown option -- e` error. Use [Direct SSH](tensorboard.html#mode) if the server lacks tmux. For an existing service, refresh and [restore the connection](tensorboard.html#recover).
 
@@ -34,6 +34,14 @@ find /home/train/projects/GeoOPSD/tf-logs -name 'events.out.tfevents.*' -print |
 ```
 
 If no files appear, check the training output path, permissions and event writer. Otherwise confirm that the task points to a directory containing these files and the training code writes the expected metrics. Local session log limits do not affect training events.
+
+**If a choice of services appears**, check the directory, PID and port in the instance details. [Inspect related processes](tensorboard.html#related) to identify event writers. Leave training running if you only need the browser view.
+
+**If text does not become a table**, switch to the original. Plain notes, duplicate keys and incomplete JSON may stay as text. Load the full record when available and try the [configuration example](tensorboard.html#text).
+
+## AI connection test fails {#ai}
+
+Check that the HTTPS endpoint supports Chat Completions. If model discovery fails, enter the full model name. Check account quota and access, then retest before enabling [AI management](settings.html#ai). Remove API keys and credentials from screenshots and bug reports.
 
 ## Git Graph cannot find the repository {#git}
 

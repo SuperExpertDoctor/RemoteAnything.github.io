@@ -6,10 +6,10 @@
 <title>Quick start · RemoteAnything Docs</title>
 <meta name="description" content="Start a training script over SSH, compare curves and replays at the same step, and inspect code changes.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=3ee8886672">
+<link rel="stylesheet" href="../assets/style.css?v=2692c3abe3">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=fa637cb6f4"></script>
-<script defer src="../assets/app.js?v=eff23a59ac"></script>
+<script defer src="search.js?v=ebe5bf2c78"></script>
+<script defer src="../assets/app.js?v=7bab8d962b"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -41,7 +41,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.10.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.11.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -67,10 +67,10 @@
 <div class="prose">
 <details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#download">Choose a download</a><a href="#connect">Connect your first server</a><a href="#git">Explore remote code history</a><a href="#experiment">Open training charts</a><a href="#research">Record experiments and schedule training</a><a href="#finish">Finish a session</a></details>
 <article>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0">v1.10.0</a> brings live jobs and launch history together in <a href="processes.html#tasks">Task manager</a>. Inspect workers, view output, restart a script or <a href="settings.html#disk-alerts">choose how many disks trigger an alert</a>. Press <strong>F1</strong> on desktop for contextual help.</p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0">v1.11.0</a> lets you <a href="tensorboard.html#text">compare run settings</a>, <a href="tensorboard.html#related">reuse a running TensorBoard service</a> and <a href="settings.html#disk-alerts">select disks per server</a>. To use AI review after an upgrade, configure a <a href="settings.html#ai">service URL and API key</a>. Press <strong>F1</strong> on desktop for contextual help.</p>
 <h2 id="download">Choose a download</h2>
 <p>For a first run, extract the portable archive into a writable folder and keep <code>_runtime</code> beside the executable. Double-click <code>RemoteAnything.exe</code> on Windows or run <code>./RemoteAnything</code> from the extracted directory on Linux.</p>
-<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.10.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.11.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>Prefer a Windows installer, DEB or AppImage? See <a href="install.html">installation options</a>.</p>
 <p>On a phone or tablet? See <a href="mobile.html">Android &amp; HarmonyOS</a> or <a href="apple.html#build">build the iPhone and iPad app</a>.</p>
 <h2 id="connect">Connect your first server</h2>

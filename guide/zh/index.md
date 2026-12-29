@@ -1,4 +1,4 @@
-[v1.10.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.10.0) 把启动记录和实时任务放进[任务管理](processes.html#tasks)。可以查看工作进程、跟踪日志、重启脚本，或[按磁盘数量设置预警](settings.html#disk-alerts)。桌面按 **F1** 查看当前页面说明。
+[v1.11.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.11.0) 可[对比实验参数](tensorboard.html#text)、[复用正在运行的 TensorBoard](tensorboard.html#related)，并[为每台服务器选择告警磁盘](settings.html#disk-alerts)。如需 AI 复核，请重新配置 [URL 与 API Key](settings.html#ai)。桌面按 **F1** 查看当前页面说明。
 
 ## 下载便携版 {#download}
 

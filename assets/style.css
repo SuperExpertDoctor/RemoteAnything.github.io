@@ -321,6 +321,13 @@ dialog::backdrop{background:#0817349c}
 .viewer-controls button:hover{background:var(--tint);color:var(--blue)}
 .viewer-controls button[aria-pressed=true]{background:var(--soft);color:var(--blue)}
 .viewer-controls div:last-child button[aria-pressed=true]{background:#2151c2;color:#fff}
+.text-views figure .zoom img{display:block;width:100%}
+.text-views figure .zoom span{top:calc(100% + 7px);right:0;width:32px;height:32px;background:var(--soft);color:var(--blue);border-color:var(--line);box-shadow:none}
+.text-views figure .zoom:hover span,.text-views figure .zoom:focus-visible span{background:#2151c2;color:white}
+.text-views figure figcaption{min-height:34px;display:grid;align-items:center;margin:7px 40px 0;max-width:none;padding:0}
+@container(max-width:360px){
+  .text-views .viewer-controls div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .viewer-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 @container(max-width:540px){
   .viewer-controls div{flex:1 0 100%;justify-content:center}

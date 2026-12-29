@@ -15,16 +15,32 @@ A restart interrupts this instance’s local link briefly. Training, event files
 ## Manage multiple instances {#instances}
 
 1. Save a separate task for each log directory. Enter the Conda environment, then use **Scan and preview** to check the event files. Both ports can be automatic.
-2. Select **Start**, or check several tasks and click **Start selected**. Once the service and tunnel are ready, **Open dashboard** and **Open TensorBoard** become available. A forward-only task has no log directory, so it offers only the TensorBoard view.
+2. Select **Start**, or check several tasks and click **Start selected**. Once the service and tunnel are ready, **Open dashboard** and **Open TensorBoard** become available. A manually added port forward with no log directory offers only the TensorBoard view.
 3. Select a task name to check its path, local URL, launch mode and PID. Search by name, path or port. Use **Recent** to find a previous task. Filters retain checked rows even when hidden, so check the selection count before a batch action.
 
 ![Three independent launch modes on one server. The selected row shows its real ports, directory and PID below](shot:board)
 
 Each server has its own tabs and instance list. Open dashboards appear on the left. **Instances** stays on the right. Opening the same directory again returns to its existing tab. Closing a tab keeps the service and tunnel running. Select **Stop** under **Instances** to end the service. Training logs stay intact.
 
+## Inspect related processes {#related}
+
+Open **Instances → … → Related processes**. To open an existing service, select **Reuse** on its row. Checkboxes select processes to stop. All start unchecked.
+
+| What the scan finds | When you select Start |
+|---|---|
+| No existing service for this log directory | Start a service using the selected mode |
+| One verified service with a matching port, or automatic port selection | Forward its port. Stopping the tunnel leaves the original service running |
+| Several candidates, a different port or an unverified listener | Pause startup. Choose a verified service in the instance details or rescan |
+
+The related-process dialog is off by default. To review the list during startup when an existing service is found, enable it under **Settings → Training dashboard**. Manual inspection remains available from the instance menu.
+
+The list separates **TensorBoard services** for this directory from **writers** that hold an event file open for writing in this directory or a subdirectory. Results cover the current SSH user. Processes with closed files or restricted access may be absent. A dash means the launch method could not be verified.
+
+**Before stopping anything**, check the PID, program and directory. Stopping a writer can interrupt training and lose unsaved progress. Writers require an extra confirmation. The client rechecks the process identity and directory and skips targets that changed. If a process remains after a graceful exit request, select it again and confirm a forced stop separately. Event files are preserved.
+
 ## Recover after an interruption {#recover}
 
-After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. If a different program owns the service, you can choose to forward it.
+After reconnecting, RemoteAnything checks the directory, tmux session, process identity and listening port for the current user. It reuses a running instance. See [related processes](#related) for services started outside the app.
 
 | Status | Next step |
 |---|---|
@@ -57,6 +73,47 @@ Choose **Open dashboard**. Switch between running log directories on this server
 
 Drag the bottom **Step** slider to align the cards. Each card uses its latest observation at or before the cursor. At 14,850 a curve may show step 14,800 and the nearest earlier replay may be from 12,000. Cards display their actual sample positions. If a series has no earlier observation the card stays empty. Run metadata remains available throughout. Select **Latest** to resume following new events.
 
+## Compare text and run settings {#text}
+
+`add_text` accepts notes, Markdown and JSON strings. In **Dashboard → Text**, select multiple runs and the same tag. Try `config/train/text_summary` in the [example logs](#logging). All three runs use the same optimizer but have different learning rates. Switch between the screenshots below.
+
+<!-- text-views -->
+![Fields align by path. Blue cells mark differences from the first run](shot:text-compare)
+
+![Differences only hides shared values such as the optimizer name](shot:text-diff)
+
+![An array of objects becomes one row per record. At step 15,500 the latest evaluation was at 12,000](shot:text-records)
+
+![Select a run to see its original text and recorded step](shot:text-raw)
+<!-- /text-views -->
+
+| Card menu | When to use it |
+|---|---|
+| **Auto** | The default. Compare JSON objects by field and arrays of objects by record. Regular matrices, text tensors, Markdown tables and simple key-value lists can also become tables |
+| **Table** | Inspect structured text. Duplicate keys, inconsistent rows or truncated data keep the original text visible with an explanation |
+| **Original** | Check the stored text and line breaks. Select a run in the expanded view |
+
+Expand the card to search fields or values and collapse nested groups. With multiple configurations, enable **Differences only**. On desktop, copy the original text or export filtered rows to CSV. Each column shows the actual step of the most recent record at or before the slider position.
+
+### Try two configurations
+
+```python
+import json
+from torch.utils.tensorboard import SummaryWriter
+
+for name, lr in [("baseline", 0.0003), ("trial", 0.001)]:
+    with SummaryWriter(f"runs/{name}") as writer:
+        config = {"optimizer": {"name": "AdamW", "lr": lr}, "batch_size": 64}
+        writer.add_text("config/train", json.dumps(config, ensure_ascii=False), 0)
+        writer.add_text("eval/notes", "First validation complete", 100)
+        results = [{"metric": "reward", "value": 75.8}, {"metric": "loss", "value": 0.1}]
+        writer.add_text("eval/results", json.dumps(results), 100)
+```
+
+Open `runs` and select `baseline` and `trial`. Enable **Differences only** for the configuration. Only `optimizer.lr` should remain. Move to step 100 for evaluation records and a plain note. The TensorBoard **Text** plugin shows the summary content. RemoteAnything builds its tables locally without calling AI or rewriting event files.
+
+Each preview reads up to 8 KiB per entry. Eligible entries up to 256 KiB can be loaded in full on demand. Split larger settings into several tags.
+
 ## Compare the two viewers {#gallery}
 
 These screenshots use the same [example log](#logging). The dashboard compares two selected runs. TensorBoard shows all three. Choose a view or select any screenshot to enlarge it.
@@ -81,7 +138,7 @@ These screenshots use the same [example log](#logging). The dashboard compares t
 
 ## Log events from training code {#logging}
 
-**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.10.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
+**Reproduce the screenshots.** Download [training_log.py](https://github.com/SuperExpertDoctor/RemoteAnything/blob/v1.11.0/src/examples/training_log.py) and run it in an environment with PyTorch, TensorBoard, NumPy and Pillow. It writes three runs into separate subdirectories. The script stops if any of those run directories already exists. No GPU is required.
 
 ```sh
 python training_log.py ./demo/tf-logs
@@ -143,7 +200,7 @@ def write_replay(writer, gif_path, step):
 | `add_image` | Compare images by step. The example uses CHW floats in the range 0–1 | Images |
 | Animated GIF summary | Replay and synchronized comparison | Images |
 | `add_audio` | WAV preview, here at 16 kHz mono | Audio |
-| `add_text` | Plain text and notes | Text |
+| `add_text` | [Configuration comparison, records and original text](#text) | Text |
 | `add_hparams` | Parameter table, metric, parallel coordinates and CSV | HParams |
 
 `run_name="."` writes parameters into the same run folder as the metrics. Flush the writer regularly and close it when training finishes. Images and clips typically have a lower logging frequency than scalars.

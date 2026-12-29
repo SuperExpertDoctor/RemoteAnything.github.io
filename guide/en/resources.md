@@ -11,7 +11,7 @@ Open **Resources** on a server tab. Select the last 1, 5, 15 or 60 minutes and h
 | Receive and send | Combined rates across non-loopback interfaces, including other processes and virtual interfaces |
 | Storage | One bar per filesystem, split into used, available and reserved space |
 
-Plan dataset and checkpoint storage around **Available** space. The default checks all monitored disks on the same server. If a job depends on one disk, set [disk alerts](settings.html#disk-alerts) to trigger on at least one low disk.
+Plan dataset and checkpoint storage around **Available** space. The default checks all monitored disks on the same server. If a job depends on one disk, open [Resource alerts](settings.html#disk-alerts), choose that server and manually select just that disk.
 
 ## Check upload speed and SSH status {#connection}
 

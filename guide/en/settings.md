@@ -20,6 +20,8 @@ Open **Settings → Preferences → Training dashboard → Open TensorBoard in**
 
 ![Choose the system default browser, the in-app browser, Google Chrome or Microsoft Edge](shot:browser)
 
+The related-process dialog on startup is off by default. Enable it here to review existing services before connecting or [inspect them manually](tensorboard.html#related).
+
 You can also adjust the refresh interval, points per curve, charts per row and [cache size](tensorboard.html#cache). Clearing local metrics can require a fresh scan. Your remote training files remain in place.
 
 ## Vault and profiles {#vault}
@@ -57,7 +59,7 @@ Open **Settings → Sampling & storage**. Leave recording off for live checks. F
 | Sampling capacity per server and overall | 512 MiB and 2048 MiB | Leave space for writes. Oldest samples are removed first at capacity |
 | Incidents and activity log | 180 days | Adjust in advance if you need to keep records across terms |
 
-Select separate local paths for sampling and session logs. To keep old data in the new location, leave **Copy and verify** selected. With that option off, new writes start at the new location and the previous sampling database stays available for read-only queries in history. Verify that the destination is writable.
+Pick a local drive or browse for separate sample and session log directories. Original files stay in place. To keep old data in the new location, leave **Copy and verify** selected. With that option off, new writes start at the new location and the previous sampling database stays available for read-only queries in history. Verify that the destination is writable.
 
 Under cleanup, choose a scope and record type. Preview the count before confirming. Cleanup is irreversible and applies to the active sampling directory. Manage session logs, archives, notifications and training files separately.
 
@@ -74,18 +76,18 @@ Choose **Rules → New rule**. Start with manual review to check the effect on y
 
 **Automatic exit requests** apply only to jobs launched by this client with explicit authorization for the specific rule. AI recommendations cannot trigger a stop. Cancel during the grace period if needed. A changed process identity, an interrupted sample stream or invalid authorization blocks the automatic signal. Whole-GPU utilization and disk usage cannot authorize an automatic stop. The client cannot automatically escalate privileges or force a stop.
 
-## AI settings, CLI tests and incident alerts {#ai}
+## AI connection and incident alerts {#ai}
 
-After startup the desktop app locates Codex CLI, Claude Code, Gemini CLI and OpenCode in the background and checks their local versions. Detection shows that a program can start. A separate check validates the network and a model response before analysis.
+AI starts off. Sampling, rules and manual review work independently. Starting with v1.11.0, desktop and mobile use an HTTPS service compatible with Chat Completions. After upgrading, enter your API settings even if your previous desktop command-line tool is already signed in.
 
-![One path, status and connection test per CLI. The paths and states are examples](shot:cli)
+![AI settings with service URL, API key, optional model and connection test. No credentials are shown](shot:api)
 
-1. Open **CLI & connection tests**. Rescan or use the gear for a trusted executable path and optional HTTPS test host. Your CLI provides its own account and model configuration.
-2. Select **Test connection**. The client checks HTTPS and requests a short fixed response. This can consume credits. If HTTPS works but the reply fails, check the CLI login, model permissions and usage limits. A successful check lasts five minutes.
-3. In **AI settings**, enable AI before requesting analysis from an incident. It starts off. Automatic analysis also requires enabling that option and allowing it in the rule. The default limit is 12 analyses per hour with a 45-second timeout. Adjust both here or clear **Show AI results in a pop-up** to check results at your convenience.
-4. **Incident alerts** controls rule, analysis and action failure messages. Alerts appear inside the open app and as system notifications when minimized to the tray. You can still check incidents and activity with pop-ups off.
+1. Go to **Settings → AI settings** and enter your provider's URL and API key. Use the base URL, such as `https://api.example.com/v1`, or a full `/chat/completions` endpoint. Leave the model empty to query `/models`. If the service does not list models, enter a model available to your account.
+2. Select **Test connection** for a short model response. Tests and analysis requests may incur charges. For failures, check the URL, credentials, model access and quota. Retest after changing the URL, key or model. Results older than five minutes are rechecked before analysis.
+3. After a successful test, enable **AI management**. To keep the key only for this session, turn off **Save API key in system keyring**. If the system keyring is unavailable, the key stays in memory. See [mobile settings](mobile.html#review) on a phone.
+4. For automatic reviews, enable **Analyse persistent violations automatically** and allow AI analysis in the relevant [rule](#rules). **Show AI results in a pop-up** starts off. View results in [Incidents](processes.html#policies) at any time. With pop-ups enabled, the app shows an in-app message when open and a system notification when minimized to the tray.
 
-Analysis uses numeric evidence, thresholds and durations. Your optional instructions or rule draft requests may also reach the provider. Leave out personal data and secrets. Sampling, rules and manual review continue with AI off. On a phone, see [API setup](mobile.html#review).
+Analysis sends numeric evidence, thresholds and durations to your provider. Your optional instructions and rule draft requests may also be sent. Leave out credentials and personal information. The model can advise you but cannot run server commands.
 
 ## Locate local data {#storage}
 
@@ -101,7 +103,7 @@ Analysis uses numeric evidence, thresholds and durations. Your optional instruct
 
 Choose a server under **Settings → Logs**. Each host, user and SSH port combination has one `logs/server-*.log` covering connections, forwarding, alerts, terminal events and transfers. Session logs exclude terminal input and output text.
 
-The default is **1024 KiB per file**, adjustable from **64 to 4096 KiB**. New entries are appended and the oldest complete entries are trimmed to stay in bounds. `logs/session.log` contains application events and legacy logs. Manage manual snapshots and remote training event files separately.
+The default is **1 MiB per file**. Choose a preset or enter a size in KiB between **64 KiB and 1 GiB**. New entries are appended and the oldest complete entries are trimmed to stay in bounds. `logs/session.log` contains application events and legacy logs. Manage manual snapshots and remote training event files separately.
 
 The app appends logs in the background. At the size limit it removes the oldest complete lines to make room. Pending buffers for inactive sessions are bounded. Resolve write failures promptly to avoid losing entries.
 
@@ -161,16 +163,21 @@ After a remote operation, check its success or failure on the current panel. Fai
 
 In **Settings → Preferences → Notifications**, choose SSH, Git, GPU idle, process exit, training, transfer, storage and GPU memory alerts separately. Quiet hours run from 22:00 until 08:00 local time and retain inbox messages. Allow critical alerts to keep system notifications for failed SSH, exited processes, invalid metrics and CUDA OOM. Clearing alerts keeps watches running.
 
-## Set how many disks trigger an alert {#disk-alerts}
+## Select disks for alerts {#disk-alerts}
 
-Open **Settings → Resource alerts**. Counts are per server. Repeated mounts count once, and available space excludes reserved blocks.
+Open **Settings → Resource alerts**. Choose global defaults or a specific server. This list shows remote mounts. To change the local drive for logs, use [Sampling and storage](#sampling).
 
-![Choose the free-space threshold, disk count and consecutive samples](shot:disk-alerts)
+![Two of three disks are low. Requiring all selected disks means no alert yet](shot:disk-alerts)
 
-| When to notify | Settings |
-| --- | --- |
-| All monitored writable disks are low | The default is **All disks**, below 5 GiB for 3 consecutive samples |
-| At least two of four disks have under 10 GiB | Choose **At least**, enter 2 and set 10 GiB |
-| All monitored disks have no space left | Choose **All disks** and set 0 to count only 0 B free |
+1. **All writable disks** includes newly mounted writable filesystems. To track only training data, switch to manual selection and check the data and checkpoint drives. Repeated mounts count once. Available space excludes blocks reserved by the system.
+2. Set the free-space threshold per disk. Require all selected disks or a minimum count, then set the number of consecutive samples. You can restore global settings for a server.
+3. Check the preview against the drives you intended to monitor. Each server counts separately.
 
-Positive thresholds are strict. Incomplete data cannot establish that every disk is low. A continuing incident triggers once and rearms after recovery. GPU memory alerts use a separate threshold of 98% by default. Configure [metric alerts](tensorboard.html#alerts) by run and tag.
+| When to alert | What to choose |
+|---|---|
+| Every monitored disk is low | Keep the default. All writable disks below 5 GiB for 3 consecutive samples |
+| Training drive below 10 GiB | Manually select only this drive and enter 10 GiB |
+| At least two of four disks under 10 GiB | Set the minimum to 2 and enter 10 GiB |
+| Every selected disk is full | Require all selected disks and enter 0 to count only 0 B free |
+
+Positive thresholds use a strict less-than comparison. Missing samples never count as full. Incomplete data cannot establish that all disks are low. A continuing incident triggers once and rearms after recovery. The desktop GPU memory alert uses a separate threshold of 98%. Set [metric alerts](tensorboard.html#alerts) per run and tag.
