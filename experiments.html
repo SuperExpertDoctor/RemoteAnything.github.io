@@ -112,7 +112,7 @@
 <p>在 <strong>实验归档</strong> 查看已存内容。远端实验更新后，可在对应行的 <strong>…</strong> 菜单更新归档。删除本地归档前请核对名称和时间。删除不会清理远端日志，也不会删除其他独立快照。事件文件和可选的原始日志可能带有私有文本，共享前请检查内容。</p>
 <h2 id="evaluation">模型评估</h2>
 <p>在 <strong>实验中心 → 模型评估</strong> 选择一个实验和一次运行。想看一条曲线随时间怎样变化，用 <a href="tensorboard.html">TensorBoard</a>。想比较多个实验，用 <a href="#analysis">数据分析</a>。这里每一行是一处检查点，同一行的各项读数共同描述模型在此时的表现。</p>
-<figure><a class="zoom" href="assets/zh-exp-evaluation.webp?v=4f8d7c184a"><img src="assets/zh-exp-evaluation.webp?v=4f8d7c184a" width="1450" height="998" loading="lazy" decoding="async" alt="购物任务示例。Step 7 为当前选择，第 5 步保留了数据中的最佳验证标记。两张表同时高亮第 7 步"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>购物任务示例。Step 7 为当前选择，第 5 步保留了数据中的最佳验证标记。两张表同时高亮第 7 步</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-exp-evaluation.webp?v=25a3811cc2"><img src="assets/zh-exp-evaluation.webp?v=25a3811cc2" width="1450" height="998" loading="lazy" decoding="async" alt="购物任务示例。Step 7 为当前选择，第 5 步保留了数据中的最佳验证标记。两张表同时高亮第 7 步"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>购物任务示例。Step 7 为当前选择，第 5 步保留了数据中的最佳验证标记。两张表同时高亮第 7 步</figcaption></figure>
 <h3>跟着示例读一行</h3>
 <p>从顶部的实验下拉框选择 <strong>示例数据 · 购物任务</strong>。这些是演示用的合成数据，不会写入实验库。选中 Step 7，100 个任务中有 46 个到达指定位置，35 个下了单，最终有 21 个成功。</p>
 <div class="table metric-map"><table>
@@ -150,7 +150,7 @@
 <li>打开 <strong>顶部摘要</strong>，最多固定三个读数。要拆解成功率，点 <strong>新增路径</strong>，依次选择总任务数、达到中间条件的任务数和最终成功数。可增加多个路径。比如依次选择 <code>task/total</code>、<code>task/reach</code>、<code>task/success</code>。</li>
 <li>点击 <strong>应用到报告</strong>。选择 Step 会同步更新所有分组。检查点较多时可输入已有的 Step，使用前后箭头或点击 <strong>最新</strong>。用数据源旁的 <strong>… → 设置 Step 范围</strong> 截取一段，再点 <strong>全部检查点</strong> 恢复。</li>
 </ol>
-<figure><a class="zoom" href="assets/zh-exp-arrange.webp?v=289a5fe081"><img src="assets/zh-exp-arrange.webp?v=289a5fe081" width="1024" height="712" loading="lazy" decoding="async" alt="组装窗口，左侧搜索原始 Tag，右侧调整列顺序和数值格式，下方实时预览"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>组装窗口，左侧搜索原始 Tag，右侧调整列顺序和数值格式，下方实时预览</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-exp-arrange.webp?v=3a2e8b363a"><img src="assets/zh-exp-arrange.webp?v=3a2e8b363a" width="1024" height="712" loading="lazy" decoding="async" alt="组装窗口，左侧搜索原始 Tag，右侧调整列顺序和数值格式，下方实时预览"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>组装窗口，左侧搜索原始 Tag，右侧调整列顺序和数值格式，下方实时预览</figcaption></figure>
 <h3>表格格式、模板与导出</h3>
 <p><a href="assets/model-evaluation.csv">下载示例 CSV</a> · <a href="assets/model-evaluation.pdf">查看示例 PDF</a> · <a href="assets/model-evaluation.xlsx">下载 Excel 报告</a></p>
 <p>打开 <strong>导入 → 导入评估日志</strong> 选择 UTF-8 文件，或从 Excel 复制表头和数据，选择 <strong>粘贴表格</strong>。宽表首列填 <code>Step</code>，其他数值列为 Tag。长表使用 <code>run_id,tag,step,value</code>。两种格式都可用 <code>model</code>、<code>run_id</code> 和 <code>eval_set</code> 区分模型、运行与评估集。<code>step_label</code> 用来标注基线或最佳验证，客户端不会根据最后一步推断最优。JSON 数组和 JSONL 也可使用 <code>metrics</code> 内的嵌套数值。</p>
