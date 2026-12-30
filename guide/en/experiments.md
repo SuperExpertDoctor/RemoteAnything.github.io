@@ -25,6 +25,53 @@ The default weights option saves a file list only. To keep model files, choose t
 
 Open **Archives** to inspect saved data. Use the row menu to update a local archive when its source changes. Check the name and date before deleting a local copy. Other snapshots and remote logs are preserved. Inspect event files and optional raw logs for private text before sharing them.
 
+## Model evaluation {#evaluation}
+
+Open **Experiments → Evaluation** and select one experiment and one run. A report puts the measurements for one checkpoint on the same row. For a single time series, use [TensorBoard](tensorboard.html). For a comparison across runs, open [Analysis](#analysis).
+
+![The shopping example at step 7. Both task performance and purchase decisions highlight the same checkpoint. The source label for best validation stays at step 5.](shot:exp-evaluation)
+
+### Read a checkpoint
+
+Choose **Example data · Shopping tasks**. This synthetic run stays outside your experiment library. At step 7, 46 of 100 tasks reached the target, 35 placed an order and 21 succeeded.
+
+| Question | Counts | Step 7 |
+| --- | --- | --- |
+| What share of all tasks succeeded? | 21 / 100 | 21.00% |
+| What share succeeded after reaching the target? | 21 / 46 | 45.65% |
+| What share succeeded after placing an order? | 21 / 35 | 60.00% |
+
+Switch the condition in **Success breakdown** from qualified arrival to orders. The overall rate stays at 21% while the conditional rate changes. Click a value for the raw tags, counts and trend. Select step 5 to see that more tasks reached the target at step 7, yet the number of successes fell from 24 to 21. These observations alone do not establish the cause.
+
+### Assemble a report
+
+1. Open **Model evaluation** from a library row or select a source on the evaluation page. The live source contains points retained by the dashboard. To work with the full archived records, [create an archive](#archives) and select the archived run.
+2. Choose **Arrange metrics** and **Add group** to separate task outcomes, purchase decisions and other topics. Search for tags and check them to preview the table. Drag columns or use the arrows to reorder them. Double-click to edit the title. Each group can switch between table and trend views.
+3. Choose **New ratio** to display counts, percentages or both. Check that the numerator is a subset of the denominator for the same cohort. Equal totals alone cannot establish membership.
+4. In **Summary**, pin up to three readings. For a success breakdown, choose **Add path** and select a total, an intermediate count and a final success count. For example, use `task/total`, `task/reach` and `task/success`. Add another path to examine a different condition.
+5. Choose **Apply to report**. All groups follow the selected step. For longer runs, enter an existing step, use the arrows or return to the latest checkpoint. Open **… → Step range** next to the data source to limit the interval, then choose **All checkpoints** to restore the full range.
+
+![Search the original tags on the left. Arrange columns on the right and inspect the live preview below.](shot:exp-arrange)
+
+### Data, templates and export
+
+[Example CSV](../assets/model-evaluation.csv) · [Sample PDF](../assets/model-evaluation.pdf) · [Excel report](../assets/model-evaluation.xlsx)
+
+Open **Import → Import evaluation logs** for a UTF-8 file, or copy headers and rows from Excel and choose **Paste table**. Use `Step` followed by numeric tags in wide tables. Use `run_id,tag,step,value` for long tables. Optional fields `model`, `run_id` and `eval_set` isolate different models, runs and datasets. Add `step_label` to identify a baseline or a validation checkpoint. The app never assumes the last step is best. JSON records and JSONL can also contain nested numbers under `metrics`.
+
+```csv
+Step,step_label,model,run_id,eval_set,task/total,task/reach,task/success
+5,Best validation,Shopping,demo,validation,100,38,24
+7,,Shopping,demo,validation,100,46,21
+```
+
+- Readings align at the exact step within one run. A dash indicates missing data or a zero denominator. Resolve duplicate observations before importing and keep raw values and percentages in separate columns.
+- **Templates → Save layout as template** keeps field names, formulas and layout. Choose a run with the required tags to reuse it. The initial layout groups tags by prefix. Additional fields are available in the editor. A report supports up to 16 groups and 12 columns per group.
+- Desktop exports include CSV, Excel and PDF. The Definitions worksheet lists group, title, raw tag, denominator and format. PDF supports up to 400 checkpoints. Imports are limited to 16 MiB and 400,000 scalar readings.
+- On phones and tablets open **实验库 → 模型评估**. Use the current dashboard snapshot, a saved archive or pasted values. Small screens open on the current step and wide windows default to a table. Choose the view separately for each group. Pasted data is released when you leave the page. Each CSV or PDF export is limited to 1 MiB.
+
+![Touch simulation on a tablet. Both metric groups highlight the selected step from the same synthetic run.](shot:lab-evaluation-tablet)
+
 ## Compare a group of metrics in one view {#analysis}
 
 Use **Analysis → Experiments** to add sources. Click **Map metrics** and name the view, for example *Performance*. **Each row creates one chart. Each column represents one experiment.** Choose the original tag separately in every cell.

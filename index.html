@@ -6,10 +6,10 @@
 <title>快速上手 · RemoteAnything 使用手册</title>
 <meta name="description" content="连接 Linux 服务器，启动训练脚本，在同一 Step 比较曲线和回放，查看代码变动。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=180cc27bef">
+<link rel="stylesheet" href="assets/style.css?v=efce3b65fe">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=8389500fa7"></script>
-<script defer src="assets/app.js?v=7bab8d962b"></script>
+<script defer src="search.js?v=199593259c"></script>
+<script defer src="assets/app.js?v=da9a03b71f"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -42,7 +42,7 @@
 <h2>参考</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.14.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.15.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -68,10 +68,10 @@
 <div class="prose">
 <details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#download">下载便携版</a><a href="#connect">连接第一台服务器</a><a href="#git">查看远端代码历史</a><a href="#experiment">打开训练曲线</a><a href="#research">记录实验与安排训练</a><a href="#finish">结束本次操作</a></details>
 <article>
-<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0">v1.14.0</a> 在<a href="experiments.html#statistics">指标统计</a>按任务、模型与超参数制表。点开单元格，核对这条曲线的采样点、均值和方差。<a href="assets/statistics-example.zip">下载可复算示例</a>。桌面端按 <strong>F1</strong> 查看当前页的使用说明。</p>
+<p class="packages"><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0">v1.15.0</a> 在<a href="experiments.html#evaluation">模型评估</a>按检查点组装指标，查看成功数、到达数和下单数之间的关系。<a href="assets/model-evaluation.csv">下载练习数据</a>。需要跨实验比较时，打开<a href="experiments.html#statistics">指标统计</a>。桌面按 <strong>F1</strong> 查看当前页的使用说明。</p>
 <h2 id="download">下载便携版</h2>
 <p>第一次使用，建议下载便携压缩包。解压到可写目录，保留 <code>_runtime</code> 文件夹。Windows 双击 <code>RemoteAnything.exe</code>，Linux 在解压目录运行 <code>./RemoteAnything</code>。</p>
-<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.14.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.14.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
+<p><a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.15.0/RemoteAnything-Portable-x64.zip">Windows x64 · ZIP</a> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/download/v1.15.0/RemoteAnything-Portable-x64.tar.gz">Linux x64 · tar.gz</a></p>
 <p>需要安装程序、DEB 或 AppImage？查看<a href="install.html">各版本区别和安装方法</a>。</p>
 <p>使用手机或平板？查看 <a href="mobile.html">Android 与鸿蒙</a> 或 <a href="apple.html#build">iPhone 与 iPad 的源码构建步骤</a>。</p>
 <h2 id="connect">连接第一台服务器</h2>

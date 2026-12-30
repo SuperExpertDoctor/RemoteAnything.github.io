@@ -6,6 +6,14 @@ Click **Collapse sidebar** above the navigation list to show icons only. **Expan
 
 Use **Preferences → Remote development** to check [VS Code and PyCharm paths](files.html#editors). In [Git Graph](git-graph.html#diff) you can also resize the history, file list and diff panes independently.
 
+## GPU rendering and wallpaper {#rendering}
+
+Choose GPU rendering under **Settings → General**. Restart the desktop app and check the window composition status. Switch back to compatibility mode if the display flickers or the driver has trouble.
+
+Try **Aurora** or **Tides**, or add a local animated GIF or WebP. PNG and JPEG work as still images. Adjust intensity from 10% to 90%. Removing a wallpaper from the app keeps the original file on disk.
+
+![GPU rendering takes effect after restart. The live wallpaper preview shows Aurora at 45% intensity.](shot:rendering)
+
 ## Fonts and online indicator {#fonts}
 
 Open **Settings → Preferences → Display & language**. Pick a **Chinese font** and an **English font** independently. The menus list compatible fonts installed on the local Windows or Linux computer. Check the mixed-language preview. Choices apply immediately and survive restarts. **Reset fonts** restores both defaults. Restart after installing new fonts. Unavailable faces fall back automatically. Terminal and code diffs keep their fixed-width layout.
@@ -76,20 +84,28 @@ Choose **Rules → New rule**. Start with manual review to check the effect on y
 
 ![Sample rules for a training job and its resources. Check the conditions, duration and action before enabling a rule](shot:rules)
 
-**Automatic exit requests** apply only to jobs launched by this client with explicit authorization for the specific rule. AI recommendations cannot trigger a stop. Cancel during the grace period if needed. A changed process identity, an interrupted sample stream or invalid authorization blocks the automatic signal. Whole-GPU utilization and disk usage cannot authorize an automatic stop. The client cannot automatically escalate privileges or force a stop.
+**Automatic exit requests** apply only to jobs launched by this client with explicit authorization for the specific rule. This requires autonomous mode and a fresh local recheck. A model recommendation alone is insufficient. Cancel during the grace period if needed. A changed process identity, an interrupted sample stream or invalid authorization blocks the automatic signal. Whole-GPU utilization and disk usage cannot authorize an automatic stop. The client cannot automatically escalate privileges or force a stop.
 
 ## AI connection and incident alerts {#ai}
 
 AI starts off. Sampling, rules and manual review work independently. Starting with v1.11.0, desktop and mobile use an HTTPS service compatible with Chat Completions. After upgrading, enter your API settings even if your previous desktop command-line tool is already signed in.
 
-![AI settings with service URL, API key, optional model and connection test. No credentials are shown](shot:api)
+![AI settings with the service connection and three review modes. Manual review is selected. No credentials are shown.](shot:api)
 
 1. Go to **Settings → AI settings** and enter your provider's URL and API key. Use the base URL, such as `https://api.example.com/v1`, or a full `/chat/completions` endpoint. Leave the model empty to query `/models`. If the service does not list models, enter a model available to your account.
-2. Select **Test connection** for a short model response. Tests and analysis requests may incur charges. For failures, check the URL, credentials, model access and quota. Retest after changing the URL, key or model. Results older than five minutes are rechecked before analysis.
-3. After a successful test, enable **AI management**. To keep the key only for this session, turn off **Save API key in system keyring**. If the system keyring is unavailable, the key stays in memory. See [mobile settings](mobile.html#review) on a phone.
-4. For automatic reviews, enable **Analyse persistent violations automatically** and allow AI analysis in the relevant [rule](#rules). **Show AI results in a pop-up** starts off. View results in [Incidents](processes.html#policies) at any time. With pop-ups enabled, the app shows an in-app message when open and a system notification when minimized to the taskbar or the tray.
+2. Choose whether to **Save API key in system keyring**. Clear the checkbox for this session only. Select **Test and save** for a short model response. Tests and analysis requests may incur charges. For failures, check the URL, credentials, model access and quota. Retest after changing the URL, key or model. Results older than five minutes are rechecked before analysis.
+3. After a successful test, select **Enable AI management**. If the system keyring is unavailable, the key stays in memory. See [mobile settings](mobile.html#review) on a phone.
+4. Select the desktop review mode and grant access per [rule](#rules). Check the evidence in manual mode before enabling automation.
 
-Analysis sends numeric evidence, thresholds and durations to your provider. Your optional instructions and rule draft requests may also be sent. Leave out credentials and personal information. The model can advise you but cannot run server commands.
+| Desktop review mode | Who decides |
+| --- | --- |
+| Manual | You review each incident. Only **Analyze incident** requests a model assessment. |
+| AI-assisted | Low-risk events can be reviewed automatically. Higher risk, insufficient evidence, exit requests and rules requiring a person come to you. |
+| Autonomous | Automatic review covers low and medium risk. A sustained high-risk event can start a grace period only if both the rule and the managed task at launch have explicit permission and the model recommends exit. The app rechecks the task identity and rule before requesting a graceful exit. |
+
+**More options** sets the request timeout, hourly analysis limit and optional instructions. If the service is unavailable or evidence or output validation fails, the incident stays with the human reviewer. Changing mode cancels pending automatic actions. **Show AI results in a pop-up** starts off. See [Incidents](processes.html#policies) at any time. With pop-ups enabled the app uses an in-app message when open and a system notification when minimized to the taskbar or tray.
+
+Analysis sends numeric evidence, thresholds and durations to your provider. Your optional instructions and rule draft requests may also be sent. Leave out credentials and personal information. The app validates the response against a fixed set of fields. The model cannot directly run commands, elevate privileges or force a process to quit.
 
 ## Locate local data {#storage}
 

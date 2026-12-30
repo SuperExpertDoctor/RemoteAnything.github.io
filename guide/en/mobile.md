@@ -2,7 +2,7 @@ Using an Apple device? See [iPhone and iPad](apple.html) for source builds and L
 
 ## Install and connect {#install}
 
-Save loaded results to this device during training. The [offline library](experiments.html#mobile) on the servers page lets you compare runs from different hosts and pick tags separately for each chart.
+Save loaded results to this device during training. The [offline library](experiments.html#mobile) on the servers page lets you compare runs from different hosts and pick tags separately for each chart. Open [model evaluation](experiments.html#evaluation) to combine counts, rates and other readings for one run at a time.
 
 [Download the Android debug APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 

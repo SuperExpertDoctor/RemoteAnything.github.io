@@ -6,10 +6,10 @@
 <title>设置、托盘与日志 · RemoteAnything 使用手册</title>
 <meta name="description" content="选择采样盘与告警范围，配置可选的 AI 接口，管理通知、存档与日志。">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/style.css?v=180cc27bef">
+<link rel="stylesheet" href="assets/style.css?v=efce3b65fe">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=8389500fa7"></script>
-<script defer src="assets/app.js?v=7bab8d962b"></script>
+<script defer src="search.js?v=199593259c"></script>
+<script defer src="assets/app.js?v=da9a03b71f"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
@@ -42,7 +42,7 @@
 <h2>参考</h2><a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>设置、托盘与日志</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>常见问题</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.14.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.15.0 · 发行说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -61,16 +61,20 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></div>
+<div class="outline"><a href="#language">语言和布局</a><a href="#rendering">GPU 渲染与动态壁纸</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#language">语言和布局</a><a href="#rendering">GPU 渲染与动态壁纸</a><a href="#fonts">字体与在线红点</a><a href="#training">训练可视化</a><a href="#vault">密码库和存档</a><a href="#archives">管理存档和快照</a><a href="#sampling">采样与存储</a><a href="#rules">配置管理规则</a><a href="#ai">AI 接口与异常提醒</a><a href="#storage">查找本地数据</a><a href="#logs">限制日志大小</a><a href="#tray">托盘和退出</a><a href="#notifications">SSH 中断与通知中心</a><a href="#cleanup">清理日志、存档或重置配置</a><a href="#cache">预览缓存</a><a href="#events">消息类型与静音</a><a href="#disk-alerts">选择要监测的磁盘</a></details>
 <article>
 <h2 id="language">语言和布局</h2>
 <p>从 <strong>设置 → 界面语言 / Language</strong> 选择简体中文或 English。<strong>视图</strong> 菜单可切换主题和恢复默认布局。拖动分隔线可调整侧栏、终端、文件传输和服务器管理区的大小。</p>
 <p>点击主导航上方的 <strong>收起侧边栏</strong> 可切换到图标导航。点击同一位置的 <strong>展开侧边栏</strong> 恢复宽度。TensorBoard 的<a href="tensorboard.html#filters">筛选栏</a>可以单独折叠。两处折叠设置都会保留到下次启动。</p>
 <p>在 <strong>偏好设置 → 远程开发</strong> 可检查 <a href="files.html#editors">VS Code 和 PyCharm 的路径</a>。在 <a href="git-graph.html#diff">Git Graph</a> 中还可单独调整提交图、文件列表和差异区域的大小。</p>
+<h2 id="rendering">GPU 渲染与动态壁纸</h2>
+<p>在 <strong>设置 → 常规设置</strong> 调整 GPU 渲染，重启桌面客户端后检查窗口合成状态。如果窗口出现闪烁或驱动不兼容，切回兼容模式。</p>
+<p>下拉选择 <strong>极光</strong> 或 <strong>潮汐</strong>，也可点 <strong>添加壁纸</strong> 使用本机 GIF、动态 WebP 或静态 PNG、JPEG。强度可调范围为 10% 至 90%。点击 <strong>移除</strong> 后原图保留在本机。</p>
+<figure><a class="zoom" href="assets/zh-rendering.webp?v=df93db35f7"><img src="assets/zh-rendering.webp?v=df93db35f7" width="697" height="190" loading="lazy" decoding="async" alt="勾选 GPU 渲染后提示重启生效。下方预览极光壁纸，强度为 45%"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>勾选 GPU 渲染后提示重启生效。下方预览极光壁纸，强度为 45%</figcaption></figure>
 <h2 id="fonts">字体与在线红点</h2>
 <p>在 <strong>设置 → 偏好设置 → 外观与语言</strong> 分别选择 <strong>中文字体</strong> 和 <strong>英文字体</strong>。下拉菜单按字形支持列出本机 Windows 或 Linux 已安装的字体。查看混排示例，选择会即时生效并在下次启动时保留。点击 <strong>恢复默认字体</strong> 可一起重置。新安装字体后可重启客户端刷新列表。字体缺失时自动回退。终端和代码差异保留等宽排版。</p>
 <figure><a class="zoom" href="assets/zh-appearance.webp?v=9da054eab9"><img src="assets/zh-appearance.webp?v=9da054eab9" width="920" height="650" loading="lazy" decoding="async" alt="中文和英文字体选择、混排预览以及在线红点四角选项"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>中文和英文字体选择、混排预览以及在线红点四角选项</figcaption></figure>
@@ -163,17 +167,40 @@
 <li>在 <strong>异常事件</strong> 查看触发时的读数、条件和处置进度。采样中断会重置连续超限计时。冷却用于限制重复提醒。</li>
 </ol>
 <figure><a class="zoom" href="assets/zh-rules.webp?v=fb271a130e"><img src="assets/zh-rules.webp?v=fb271a130e" width="754" height="715" loading="lazy" decoding="async" alt="规则配置示例。名称、范围、条件、持续时间和处置方式一起保存"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>规则配置示例。名称、范围、条件、持续时间和处置方式一起保存</figcaption></figure>
-<p><strong>自动请求退出</strong> 只适用于客户端启动、明确授权给指定规则的训练任务。模型建议本身不会触发退出。宽限期内可以取消。进程身份变化、采样中断或授权不匹配时不会自动发送信号。整卡利用率或目录空间不能用来自动停止任务。客户端不会自动提权或强制结束。</p>
+<p><strong>自动请求退出</strong> 只适用于客户端启动、明确授权给指定规则的训练任务。还须启用完全自主运行并通过本地复验。仅有模型建议无法触发退出。宽限期内可以取消。进程身份变化、采样中断或授权不匹配时不会自动发送信号。整卡利用率或目录空间不能用来自动停止任务。客户端不会自动提权或强制结束。</p>
 <h2 id="ai">AI 接口与异常提醒</h2>
 <p>AI 管理默认关闭。采样、规则和人工复核可独立运行。升级到 v1.11.0 后，桌面与手机统一使用兼容 Chat Completions 的 HTTPS 服务。旧版桌面命令行工具的登录信息不会自动迁移，需重新配置接口。</p>
-<figure><a class="zoom" href="assets/zh-api.webp?v=f1ae09dbb5"><img src="assets/zh-api.webp?v=f1ae09dbb5" width="970" height="685" loading="lazy" decoding="async" alt="AI 管理中的服务地址、API Key、可选模型和测试连接。图中未填写真实密钥"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>AI 管理中的服务地址、API Key、可选模型和测试连接。图中未填写真实密钥</figcaption></figure>
+<figure><a class="zoom" href="assets/zh-api.webp?v=e6d1545de3"><img src="assets/zh-api.webp?v=e6d1545de3" width="960" height="640" loading="lazy" decoding="async" alt="AI 管理中的服务连接和三种审核模式。图中选择人工审核，未填写密钥"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>AI 管理中的服务连接和三种审核模式。图中选择人工审核，未填写密钥</figcaption></figure>
 <ol>
 <li>打开 <strong>设置 → AI 管理</strong>。填写可信服务的 URL 和 API Key。URL 可为服务根地址，如 <code>https://api.example.com/v1</code>，也可使用完整的 <code>/chat/completions</code> 地址。模型留空会尝试从 <code>/models</code> 获取。供应商未提供模型列表时，请手动填入账号可用的模型名。</li>
-<li>点击 <strong>测试连接</strong>。程序会请求一次简短回复，检查凭据与模型是否可用。测试和分析都可能计费。如果失败，先检查域名和路径，再核对密钥、模型权限与账户额度。更换地址、密钥或模型后重新测试。分析前会重新检查超过 5 分钟的测试结果。</li>
-<li>测试通过后打开 <strong>启用 AI 管理</strong>。选择是否使用系统凭据库存储密钥。仅本次使用时取消勾选。系统凭据库不可用时，密钥仅保留在当前会话。手机端另见<a href="mobile.html#review">工作区设置</a>。</li>
-<li>需要自动分析时，开启 <strong>持续异常时自动分析</strong>，并在相应的<a href="#rules">管理规则</a>中允许 AI 辅助分析。<strong>弹出 AI 分析结果</strong> 默认关闭，可以直接在<a href="processes.html#policies">异常事件</a>查看结果。打开提醒后，前台使用应用内通知，最小化至任务栏或系统托盘时使用系统通知。</li>
+<li>选择是否使用系统凭据库保存密钥。仅本次使用时取消勾选。点 <strong>测试并保存</strong>，程序会请求一次简短回复，检查凭据与模型是否可用。测试和分析都可能计费。如果失败，先检查域名和路径，再核对密钥、模型权限与账户额度。更换地址、密钥或模型后重新测试。分析前会重新检查超过 5 分钟的测试结果。</li>
+<li>测试通过后打开 <strong>启用 AI 管理</strong>。系统凭据库不可用时，密钥仅保留在当前会话。手机端另见<a href="mobile.html#review">工作区设置</a>。</li>
+<li>桌面端选择审核模式，在<a href="#rules">管理规则</a>中逐条授权。先用人工审核核对触发条件与数值，再考虑自动处理。</li>
 </ol>
-<p>分析会向所选服务发送数值证据、阈值和持续时间。自定义分析偏好和规则草案的文字也可能发送，请勿填写密码、私钥或个人信息。模型只提供建议，不能执行服务器命令。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>桌面审核模式</th>
+<th>处置流程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工审核</td>
+<td>每次由你决定。点击「分析事件」才请求模型。</td>
+</tr>
+<tr>
+<td>AI 辅助审核</td>
+<td>自动复核低风险事件。风险上升、证据不足、需要退出或规则要求人工确认时，交给你处理。</td>
+</tr>
+<tr>
+<td>完全自主运行</td>
+<td>自动复核低、中风险事件。持续高风险时，只有启动时已授权的受管任务命中已授权规则，且模型建议退出，才进入宽限期。身份与规则复验通过后才请求正常退出。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <strong>更多设置</strong> 调整单次调用超时、每小时分析上限和提示词偏好。服务离线、证据不完整或输出校验失败时，事件保留给人工复核。切换审核模式会撤销待执行的自动处置。<strong>弹出 AI 分析结果</strong> 默认关闭，结果保留在<a href="processes.html#policies">异常事件</a>。打开后，前台使用应用内通知，最小化至任务栏或系统托盘时使用系统通知。</p>
+<p>分析会向所选服务发送数值证据、阈值和持续时间。自定义分析偏好和规则草案的文字也可能发送，请勿填写密码、私钥或个人信息。模型输出按限定字段校验，不能直接执行命令、提权或强制结束进程。</p>
 <h2 id="storage">查找本地数据</h2>
 <div class="table"><table>
 <thead>

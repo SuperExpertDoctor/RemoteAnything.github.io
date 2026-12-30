@@ -1,4 +1,4 @@
-[v1.14.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0) 在[指标统计](experiments.html#statistics)按任务、模型与超参数制表。点开单元格，核对这条曲线的采样点、均值和方差。[下载可复算示例](assets/statistics-example.zip)。桌面端按 **F1** 查看当前页的使用说明。
+[v1.15.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0) 在[模型评估](experiments.html#evaluation)按检查点组装指标，查看成功数、到达数和下单数之间的关系。[下载练习数据](assets/model-evaluation.csv)。需要跨实验比较时，打开[指标统计](experiments.html#statistics)。桌面按 **F1** 查看当前页的使用说明。
 
 ## 下载便携版 {#download}
 

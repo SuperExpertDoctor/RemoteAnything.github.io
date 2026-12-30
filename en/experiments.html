@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Experiments · RemoteAnything Docs</title>
-<meta name="description" content="Track metrics, workers and logs for one run. Compare models and hyperparameters across servers in a custom statistics table.">
+<meta name="description" content="Inspect a model checkpoint by checkpoint. Monitor training, revisit archives and compare models and hyperparameters in a statistics table.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/style.css?v=180cc27bef">
+<link rel="stylesheet" href="../assets/style.css?v=efce3b65fe">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=794cf85b18"></script>
-<script defer src="../assets/app.js?v=7bab8d962b"></script>
+<script defer src="search.js?v=27a11a10b8"></script>
+<script defer src="../assets/app.js?v=da9a03b71f"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -42,7 +42,7 @@
 <h2>Reference</h2><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z"></path></svg>Settings, tray &amp; logs</a>
 <a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"></path></svg>Troubleshooting</a>
 <div class="links">
-<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.14.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+<a href="https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10l8 8-10 10-8-8zM8 8h.01"></path></svg>v1.15.0 · Release notes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </div>
 </nav>
@@ -51,7 +51,7 @@
 <div class="heading">
 <div class="eyebrow">Getting started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg> <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 9q0 6-12 6"></path></svg> main</a></div>
 <h1>Experiments</h1>
-<p>Track metrics, workers and logs for one run. Compare models and hyperparameters across servers in a custom statistics table.</p>
+<p>Inspect a model checkpoint by checkpoint. Monitor training, revisit archives and compare models and hyperparameters in a statistics table.</p>
 <div class="actions">
 <a class="primary" href="#analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-3m4 3V8m4 8v-6"></path></svg>Compare metrics</a>
 <a href="#archives">Archive runs</a>
@@ -61,11 +61,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></div>
+<div class="outline"><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#evaluation">Model evaluation</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#library">Open the global library</a><a href="#archives">Archive training data</a><a href="#evaluation">Model evaluation</a><a href="#analysis">Compare a group of metrics in one view</a><a href="#statistics">Custom statistics tables</a><a href="#monitor">Monitor and replay a training run</a><a href="#incidents">Incidents and notifications</a><a href="#storage">Manage local storage</a><a href="#mobile">Use the library on a phone or tablet</a></details>
 <article>
 <h2 id="library">Open the global library</h2>
 <p>Choose <strong>Experiments</strong> next to <strong>Servers</strong> at the top of the window. You can open it before connecting over SSH. Registered server experiments, imported folders and independent snapshots share a single table. Use the pencil to rename the workspace.</p>
@@ -110,6 +110,61 @@
 </ol>
 <p>The default weights option saves a file list only. To keep model files, choose the latest file in each folder, names containing <code>best</code> or all weights. A filename match does not validate the model score. Keep every required shard and configuration file for a sharded checkpoint.</p>
 <p>Open <strong>Archives</strong> to inspect saved data. Use the row menu to update a local archive when its source changes. Check the name and date before deleting a local copy. Other snapshots and remote logs are preserved. Inspect event files and optional raw logs for private text before sharing them.</p>
+<h2 id="evaluation">Model evaluation</h2>
+<p>Open <strong>Experiments → Evaluation</strong> and select one experiment and one run. A report puts the measurements for one checkpoint on the same row. For a single time series, use <a href="tensorboard.html">TensorBoard</a>. For a comparison across runs, open <a href="#analysis">Analysis</a>.</p>
+<figure><a class="zoom" href="../assets/en-exp-evaluation.webp?v=cec29e7ea2"><img src="../assets/en-exp-evaluation.webp?v=cec29e7ea2" width="1450" height="998" loading="lazy" decoding="async" alt="The shopping example at step 7. Both task performance and purchase decisions highlight the same checkpoint. The source label for best validation stays at step 5."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>The shopping example at step 7. Both task performance and purchase decisions highlight the same checkpoint. The source label for best validation stays at step 5.</figcaption></figure>
+<h3>Read a checkpoint</h3>
+<p>Choose <strong>Example data · Shopping tasks</strong>. This synthetic run stays outside your experiment library. At step 7, 46 of 100 tasks reached the target, 35 placed an order and 21 succeeded.</p>
+<div class="table metric-map"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Counts</th>
+<th>Step 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-column="Question">What share of all tasks succeeded?</td>
+<td data-column="Counts">21 / 100</td>
+<td data-column="Step 7">21.00%</td>
+</tr>
+<tr>
+<td data-column="Question">What share succeeded after reaching the target?</td>
+<td data-column="Counts">21 / 46</td>
+<td data-column="Step 7">45.65%</td>
+</tr>
+<tr>
+<td data-column="Question">What share succeeded after placing an order?</td>
+<td data-column="Counts">21 / 35</td>
+<td data-column="Step 7">60.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Switch the condition in <strong>Success breakdown</strong> from qualified arrival to orders. The overall rate stays at 21% while the conditional rate changes. Click a value for the raw tags, counts and trend. Select step 5 to see that more tasks reached the target at step 7, yet the number of successes fell from 24 to 21. These observations alone do not establish the cause.</p>
+<h3>Assemble a report</h3>
+<ol>
+<li>Open <strong>Model evaluation</strong> from a library row or select a source on the evaluation page. The live source contains points retained by the dashboard. To work with the full archived records, <a href="#archives">create an archive</a> and select the archived run.</li>
+<li>Choose <strong>Arrange metrics</strong> and <strong>Add group</strong> to separate task outcomes, purchase decisions and other topics. Search for tags and check them to preview the table. Drag columns or use the arrows to reorder them. Double-click to edit the title. Each group can switch between table and trend views.</li>
+<li>Choose <strong>New ratio</strong> to display counts, percentages or both. Check that the numerator is a subset of the denominator for the same cohort. Equal totals alone cannot establish membership.</li>
+<li>In <strong>Summary</strong>, pin up to three readings. For a success breakdown, choose <strong>Add path</strong> and select a total, an intermediate count and a final success count. For example, use <code>task/total</code>, <code>task/reach</code> and <code>task/success</code>. Add another path to examine a different condition.</li>
+<li>Choose <strong>Apply to report</strong>. All groups follow the selected step. For longer runs, enter an existing step, use the arrows or return to the latest checkpoint. Open <strong>… → Step range</strong> next to the data source to limit the interval, then choose <strong>All checkpoints</strong> to restore the full range.</li>
+</ol>
+<figure><a class="zoom" href="../assets/en-exp-arrange.webp?v=33cfa0ebe7"><img src="../assets/en-exp-arrange.webp?v=33cfa0ebe7" width="1024" height="712" loading="lazy" decoding="async" alt="Search the original tags on the left. Arrange columns on the right and inspect the live preview below."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Search the original tags on the left. Arrange columns on the right and inspect the live preview below.</figcaption></figure>
+<h3>Data, templates and export</h3>
+<p><a href="../assets/model-evaluation.csv">Example CSV</a> · <a href="../assets/model-evaluation.pdf">Sample PDF</a> · <a href="../assets/model-evaluation.xlsx">Excel report</a></p>
+<p>Open <strong>Import → Import evaluation logs</strong> for a UTF-8 file, or copy headers and rows from Excel and choose <strong>Paste table</strong>. Use <code>Step</code> followed by numeric tags in wide tables. Use <code>run_id,tag,step,value</code> for long tables. Optional fields <code>model</code>, <code>run_id</code> and <code>eval_set</code> isolate different models, runs and datasets. Add <code>step_label</code> to identify a baseline or a validation checkpoint. The app never assumes the last step is best. JSON records and JSONL can also contain nested numbers under <code>metrics</code>.</p>
+<pre><code class="language-csv">Step,step_label,model,run_id,eval_set,task/total,task/reach,task/success
+5,Best validation,Shopping,demo,validation,100,38,24
+7,,Shopping,demo,validation,100,46,21
+</code></pre>
+<ul>
+<li>Readings align at the exact step within one run. A dash indicates missing data or a zero denominator. Resolve duplicate observations before importing and keep raw values and percentages in separate columns.</li>
+<li><strong>Templates → Save layout as template</strong> keeps field names, formulas and layout. Choose a run with the required tags to reuse it. The initial layout groups tags by prefix. Additional fields are available in the editor. A report supports up to 16 groups and 12 columns per group.</li>
+<li>Desktop exports include CSV, Excel and PDF. The Definitions worksheet lists group, title, raw tag, denominator and format. PDF supports up to 400 checkpoints. Imports are limited to 16 MiB and 400,000 scalar readings.</li>
+<li>On phones and tablets open <strong>实验库 → 模型评估</strong>. Use the current dashboard snapshot, a saved archive or pasted values. Small screens open on the current step and wide windows default to a table. Choose the view separately for each group. Pasted data is released when you leave the page. Each CSV or PDF export is limited to 1 MiB.</li>
+</ul>
+<figure><a class="zoom" href="../assets/lab-evaluation-tablet.webp?v=2e33db4fe0"><img src="../assets/lab-evaluation-tablet.webp?v=2e33db4fe0" width="1040" height="1245" loading="lazy" decoding="async" alt="Touch simulation on a tablet. Both metric groups highlight the selected step from the same synthetic run."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Touch simulation on a tablet. Both metric groups highlight the selected step from the same synthetic run.</figcaption></figure>
 <h2 id="analysis">Compare a group of metrics in one view</h2>
 <p>Use <strong>Analysis → Experiments</strong> to add sources. Click <strong>Map metrics</strong> and name the view, for example <em>Performance</em>. <strong>Each row creates one chart. Each column represents one experiment.</strong> Choose the original tag separately in every cell.</p>
 <figure><a class="zoom" href="../assets/en-exp-matrix.webp?v=a399532493"><img src="../assets/en-exp-matrix.webp?v=a399532493" width="1060" height="446" loading="lazy" decoding="async" alt="Four charts for three experiments. HAPPO records success as test/success and MAPPO records loss as fit/loss."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Four charts for three experiments. HAPPO records success as test/success and MAPPO records loss as fit/loss.</figcaption></figure>

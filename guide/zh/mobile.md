@@ -2,7 +2,7 @@
 
 ## 安装与连接 {#install}
 
-训练过程中可将已读取的结果归档到本机。在服务器页点 **本机实验库 · 离线分析**，勾选来自多台主机的实验，[为每张图分别选择各实验的 Tag](experiments.html#mobile)。
+训练过程中可将已读取的结果归档到本机。在服务器页点 **本机实验库 · 离线分析**，勾选来自多台主机的实验，[为每张图分别选择各实验的 Tag](experiments.html#mobile)。要查看一个模型在每个检查点的任务数、成功率与决策情况，请打开[模型评估](experiments.html#evaluation)。
 
 [下载 Android 调试 APK](release:RemoteAnything-Android-debug.apk) · [SHA-256](release:RemoteAnything-Android-debug.apk.sha256)
 

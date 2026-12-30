@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/SuperExpertDoctor/RemoteAnything"
-VERSION = "v1.14.0"
+VERSION = "v1.15.0"
 SECTIONS = {
     0: ("入门指南", "Getting started"),
     4: ("服务器工作区", "Workspace"),
@@ -31,8 +31,8 @@ PAGES = [
      "配置三种登录方式，保存连接，批量打开服务器工作区。",
      "Sign in, save profiles and open several servers in separate tabs."),
     ("experiments", "实验中心", "Experiments",
-     "跟踪一次训练的指标、资源与日志。选择跨服务器的实验，用自定义统计表比较模型和超参数。",
-     "Track metrics, workers and logs for one run. Compare models and hyperparameters across servers in a custom statistics table."),
+     "按检查点查看同一模型的多项表现。跟踪训练、回看归档，用统计表比较不同模型和超参数。",
+     "Inspect a model checkpoint by checkpoint. Monitor training, revisit archives and compare models and hyperparameters in a statistics table."),
     ("resources", "资源监视与 GPU 雷达", "Resources & GPU radar",
      "查看利用率、网速和磁盘数据，筛选多台服务器上的空闲 GPU。",
      "Read utilization, network and storage metrics and find idle GPUs across servers."),

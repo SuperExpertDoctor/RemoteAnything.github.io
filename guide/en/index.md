@@ -1,4 +1,4 @@
-[v1.14.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.14.0) adds [custom statistics tables](experiments.html#statistics). Organize tasks, models and hyperparameters, then trace a mean or variance back to its samples. [Download the worked example](../assets/statistics-example.zip). Press **F1** for desktop help.
+[v1.15.0](https://github.com/SuperExpertDoctor/RemoteAnything/releases/tag/v1.15.0) adds [model evaluation](experiments.html#evaluation). Group metrics by checkpoint and trace a success rate back to the tasks completed, reached and ordered. [Get the example CSV](../assets/model-evaluation.csv). Use [metric statistics](experiments.html#statistics) to compare experiments. Press **F1** for desktop help.
 
 ## Choose a download {#download}
 
