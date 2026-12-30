@@ -18,6 +18,15 @@ xcrun simctl install booted RemoteAnything.app
 xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 ```
 
+## Read one checkpoint across the report {#evaluation}
+
+From the servers screen, open the **offline library → Model evaluation** and select the shopping example. At **Step 3**, 18 of 100 tasks succeeded. Tap **Step 7** to see 21 successes. Every group follows the selection, while the best validation marker stays at Step 5.
+
+- **iPhone** opens the selected step as a list of readings. Tap a value to inspect its inputs, or choose Trends to see the metric at other steps.
+- **iPad** shows both tables together. Switch the denominator from tasks that reached the target to tasks that placed an order. The conditional rate changes from 21 / 46 to 21 / 35. Overall success stays at 21 / 100.
+
+![Shopping demo on the iPhone and iPad simulators, both showing Step 7. The phone shows the selected step and the tablet shows all checkpoints.](shot:apple-evaluation)
+
 ## Build from source {#source}
 
 For device testing, download the [full project](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.15.0) and configure signing in Xcode.

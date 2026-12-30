@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css?v=efce3b65fe">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=27a11a10b8"></script>
+<script defer src="search.js?v=03fa5e2559"></script>
 <script defer src="../assets/app.js?v=da9a03b71f"></script>
 </head>
 <body>
@@ -60,11 +60,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page</h2>
-<div class="outline"><a href="#build">Download and run</a><a href="#source">Build from source</a><a href="#connect">Add an SSH server</a><a href="#resources">Monitor GPUs and host resources</a><a href="#training">Compare training runs</a><a href="#link">Open TensorBoard in the browser</a><a href="#activity">Lock Screen and Dynamic Island</a><a href="#files">Terminal and files</a><a href="#tools">More tools and notifications</a></div>
+<div class="outline"><a href="#build">Download and run</a><a href="#evaluation">Read one checkpoint across the report</a><a href="#source">Build from source</a><a href="#connect">Add an SSH server</a><a href="#resources">Monitor GPUs and host resources</a><a href="#training">Compare training runs</a><a href="#link">Open TensorBoard in the browser</a><a href="#activity">Lock Screen and Dynamic Island</a><a href="#files">Terminal and files</a><a href="#tools">More tools and notifications</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>Report an issue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">Download and run</a><a href="#source">Build from source</a><a href="#connect">Add an SSH server</a><a href="#resources">Monitor GPUs and host resources</a><a href="#training">Compare training runs</a><a href="#link">Open TensorBoard in the browser</a><a href="#activity">Lock Screen and Dynamic Island</a><a href="#files">Terminal and files</a><a href="#tools">More tools and notifications</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">Download and run</a><a href="#evaluation">Read one checkpoint across the report</a><a href="#source">Build from source</a><a href="#connect">Add an SSH server</a><a href="#resources">Monitor GPUs and host resources</a><a href="#training">Compare training runs</a><a href="#link">Open TensorBoard in the browser</a><a href="#activity">Lock Screen and Dynamic Island</a><a href="#files">Terminal and files</a><a href="#tools">More tools and notifications</a></details>
 <article>
 <figure data-frames="Resources|Training|Dark mode"><a class="zoom" href="../assets/apple-iphone.webp?v=1b750f3823"><img src="../assets/apple-iphone.webp?v=1b750f3823" width="1962" height="1421" loading="lazy" decoding="async" alt="iPhone Simulator with demo data. Resource monitoring, training charts and dark mode"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone Simulator with demo data. Resource monitoring, training charts and dark mode</figcaption></figure>
 <h2 id="build">Download and run</h2>
@@ -95,6 +95,13 @@
 <pre><code class="language-bash">xcrun simctl install booted RemoteAnything.app
 xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 </code></pre>
+<h2 id="evaluation">Read one checkpoint across the report</h2>
+<p>From the servers screen, open the <strong>offline library → Model evaluation</strong> and select the shopping example. At <strong>Step 3</strong>, 18 of 100 tasks succeeded. Tap <strong>Step 7</strong> to see 21 successes. Every group follows the selection, while the best validation marker stays at Step 5.</p>
+<ul>
+<li><strong>iPhone</strong> opens the selected step as a list of readings. Tap a value to inspect its inputs, or choose Trends to see the metric at other steps.</li>
+<li><strong>iPad</strong> shows both tables together. Switch the denominator from tasks that reached the target to tasks that placed an order. The conditional rate changes from 21 / 46 to 21 / 35. Overall success stays at 21 / 100.</li>
+</ul>
+<figure><a class="zoom" href="../assets/apple-evaluation.webp?v=accea79b9b"><img src="../assets/apple-evaluation.webp?v=accea79b9b" width="1824" height="1494" loading="lazy" decoding="async" alt="Shopping demo on the iPhone and iPad simulators, both showing Step 7. The phone shows the selected step and the tablet shows all checkpoints."><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>Shopping demo on the iPhone and iPad simulators, both showing Step 7. The phone shows the selected step and the tablet shows all checkpoints.</figcaption></figure>
 <h2 id="source">Build from source</h2>
 <p>For device testing, download the <a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.15.0">full project</a> and configure signing in Xcode.</p>
 <ol>

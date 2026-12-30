@@ -576,6 +576,12 @@ window.sections = [
     "Save loaded results to this device during training. The offline library on the servers page lets you compare runs from different hosts and pick tags separately for each chart. Open model evaluation to combine counts, rates and other readings for one run at a time. Requires iOS 17 or iPadOS 17 or later . Verify the SHA-256 checksum after downloading. Device Download How to use it iPhone or iPad simulator on a Mac Universal simulator ZIP Works on Apple silicon and Intel Macs. Extract RemoteAnything.app from the ZIP. Physical iPhone or iPad Unsigned ARM64 IPA Sign both the app and the Monitor extension before installing. Try the simulator. Start one simulator in Xcode, then open a terminal in the directory containing the extracted RemoteAnything.app . Run these commands to explore the demo without SSH credentials. xcrun simctl install booted RemoteAnything.app xcrun simctl launch booted io.remoteanything.mobile.ios -demo"
   ],
   [
+    "apple.html#evaluation",
+    "iPhone & iPad",
+    "Read one checkpoint across the report",
+    "From the servers screen, open the offline library → Model evaluation and select the shopping example. At Step 3 , 18 of 100 tasks succeeded. Tap Step 7 to see 21 successes. Every group follows the selection, while the best validation marker stays at Step 5. iPhone opens the selected step as a list of readings. Tap a value to inspect its inputs, or choose Trends to see the metric at other steps. iPad shows both tables together. Switch the denominator from tasks that reached the target to tasks that placed an order. The conditional rate changes from 21 / 46 to 21 / 35. Overall success stays at 21 / 100. Shopping demo on the iPhone and iPad simulators, both showing Step 7. The phone shows the selected step and the tablet shows all checkpoints."
+  ],
+  [
     "apple.html#source",
     "iPhone & iPad",
     "Build from source",

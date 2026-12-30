@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/style.css?v=efce3b65fe">
 <script>try{const theme=localStorage.getItem("ra-doc-theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
-<script defer src="search.js?v=199593259c"></script>
+<script defer src="search.js?v=e6c9f6cf32"></script>
 <script defer src="assets/app.js?v=da9a03b71f"></script>
 </head>
 <body>
@@ -60,11 +60,11 @@
 </div>
 <aside>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录</h2>
-<div class="outline"><a href="#build">下载与运行</a><a href="#source">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></div>
+<div class="outline"><a href="#build">下载与运行</a><a href="#evaluation">按检查点核对模型表现</a><a href="#source">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></div>
 <a href="https://github.com/SuperExpertDoctor/RemoteAnything/issues" class="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v10q0 2-2 2h-9l-6 4V5q0-2 2-2h13q2 0 2 2zM8 9h.1M12 9h.1M16 9h.1"></path></svg>反馈问题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
 </aside>
 <div class="prose">
-<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">下载与运行</a><a href="#source">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></details>
+<details class="compact"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"></path></svg>本页目录<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></summary><a href="#build">下载与运行</a><a href="#evaluation">按检查点核对模型表现</a><a href="#source">从源码构建</a><a href="#connect">添加 SSH 服务器</a><a href="#resources">监视 GPU 和主机资源</a><a href="#training">比较训练曲线</a><a href="#link">打开原版 TensorBoard</a><a href="#activity">锁屏与灵动岛</a><a href="#files">终端与文件</a><a href="#tools">更多工具与通知</a></details>
 <article>
 <figure data-frames="资源监视|训练看板|深色模式"><a class="zoom" href="assets/apple-iphone.webp?v=1b750f3823"><img src="assets/apple-iphone.webp?v=1b750f3823" width="1962" height="1421" loading="lazy" decoding="async" alt="iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 模拟器中的资源监视、训练看板和深色模式，使用演示数据</figcaption></figure>
 <h2 id="build">下载与运行</h2>
@@ -95,6 +95,13 @@
 <pre><code class="language-bash">xcrun simctl install booted RemoteAnything.app
 xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 </code></pre>
+<h2 id="evaluation">按检查点核对模型表现</h2>
+<p>在服务器页进入 <strong>本机实验库 · 离线分析 → 模型评估</strong>，选择 <strong>示例数据 · 购物任务</strong>。点 <strong>Step 3</strong>，100 个任务里有 18 个成功。点 <strong>Step 7</strong>，成功数变为 21，各组会同时切到第 7 步。表里的「最佳验证」仍标在第 5 步。</p>
+<ul>
+<li><strong>iPhone</strong> 默认展开「本步」。点任一数值核对原始指标，点「趋势」查看这列在其他步骤的变化。</li>
+<li><strong>iPad</strong> 可以同时核对两张表。把上方的「优质到达」切到「实际下单」，条件成功率会从 21 / 46 变成 21 / 35，总成功率仍是 21 / 100。</li>
+</ul>
+<figure><a class="zoom" href="assets/apple-evaluation.webp?v=accea79b9b"><img src="assets/apple-evaluation.webp?v=accea79b9b" width="1824" height="1494" loading="lazy" decoding="async" alt="iPhone 和 iPad 模拟器中的购物示例。两台设备都选中了第 7 步，手机按指标显示，平板按检查点列成表格"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></a><figcaption>iPhone 和 iPad 模拟器中的购物示例。两台设备都选中了第 7 步，手机按指标显示，平板按检查点列成表格</figcaption></figure>
 <h2 id="source">从源码构建</h2>
 <p>在真机上使用时，建议下载<a href="https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.15.0">完整工程</a>，用自己的开发团队配置签名。</p>
 <ol>

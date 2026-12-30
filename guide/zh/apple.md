@@ -18,6 +18,15 @@ xcrun simctl install booted RemoteAnything.app
 xcrun simctl launch booted io.remoteanything.mobile.ios -demo
 ```
 
+## 按检查点核对模型表现 {#evaluation}
+
+在服务器页进入 **本机实验库 · 离线分析 → 模型评估**，选择 **示例数据 · 购物任务**。点 **Step 3**，100 个任务里有 18 个成功。点 **Step 7**，成功数变为 21，各组会同时切到第 7 步。表里的「最佳验证」仍标在第 5 步。
+
+- **iPhone** 默认展开「本步」。点任一数值核对原始指标，点「趋势」查看这列在其他步骤的变化。
+- **iPad** 可以同时核对两张表。把上方的「优质到达」切到「实际下单」，条件成功率会从 21 / 46 变成 21 / 35，总成功率仍是 21 / 100。
+
+![iPhone 和 iPad 模拟器中的购物示例。两台设备都选中了第 7 步，手机按指标显示，平板按检查点列成表格](shot:apple-evaluation)
+
 ## 从源码构建 {#source}
 
 在真机上使用时，建议下载[完整工程](https://github.com/SuperExpertDoctor/RemoteAnything/tree/v1.15.0)，用自己的开发团队配置签名。

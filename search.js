@@ -576,6 +576,12 @@ window.sections = [
     "训练过程中可将已读取的结果归档到本机。在服务器页点 本机实验库 · 离线分析 ，勾选来自多台主机的实验， 为每张图分别选择各实验的 Tag 。要查看一个模型在每个检查点的任务数、成功率与决策情况，请打开 模型评估 。 适用于 iOS 17 与 iPadOS 17 及以上版本 。下载后请先 核对 SHA-256 。 设备 下载 使用方式 Mac 上的 iPhone 或 iPad 模拟器 通用模拟器 ZIP 支持 Apple 芯片和 Intel 处理器，解压后使用 RemoteAnything.app iPhone 或 iPad 真机 ARM64 未签名 IPA 主应用与 Monitor 扩展均需签名，未签名的 IPA 无法直接安装 在模拟器试用 先在 Xcode 中启动一台模拟器。在解压得到的 RemoteAnything.app 所在目录打开终端，依次运行以下命令。演示数据无需输入 SSH 凭据。 xcrun simctl install booted RemoteAnything.app xcrun simctl launch booted io.remoteanything.mobile.ios -demo"
   ],
   [
+    "apple.html#evaluation",
+    "iPhone 与 iPad",
+    "按检查点核对模型表现",
+    "在服务器页进入 本机实验库 · 离线分析 → 模型评估 ，选择 示例数据 · 购物任务 。点 Step 3 ，100 个任务里有 18 个成功。点 Step 7 ，成功数变为 21，各组会同时切到第 7 步。表里的「最佳验证」仍标在第 5 步。 iPhone 默认展开「本步」。点任一数值核对原始指标，点「趋势」查看这列在其他步骤的变化。 iPad 可以同时核对两张表。把上方的「优质到达」切到「实际下单」，条件成功率会从 21 / 46 变成 21 / 35，总成功率仍是 21 / 100。 iPhone 和 iPad 模拟器中的购物示例。两台设备都选中了第 7 步，手机按指标显示，平板按检查点列成表格"
+  ],
+  [
     "apple.html#source",
     "iPhone 与 iPad",
     "从源码构建",
